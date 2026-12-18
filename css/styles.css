@@ -1,0 +1,355 @@
+/* =========================================================
+   GRIFO × BREWDOG — Hoja de estilos propia
+   Se organiza en capas para convivir con Tailwind v4:
+   el orden se declara igual que el de Tailwind para que
+   nuestras capas no pisen ni sean pisadas por accidente.
+   ========================================================= */
+@layer theme, base, components, utilities;
+
+/* Monument Extended (Pangram Pangram, licencia de uso personal) */
+@font-face {
+  font-family: "Monument Extended";
+  src: url("../assets/fonts/MonumentExtended-Ultrabold.otf") format("opentype");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------
+   BASE
+   --------------------------------------------------------- */
+@layer base {
+  html {
+    background: #f7f6f2;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #ffef3b;
+    color: #000;
+  }
+
+  /* Foco visible y coherente con la identidad */
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #ffef3b;
+  }
+
+  img {
+    user-select: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   COMPONENTES
+   --------------------------------------------------------- */
+@layer components {
+  /* --- Texto solo con contorno --- */
+  .texto-contorno {
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+    -webkit-text-stroke-color: var(--contorno, #000);
+  }
+
+  /* --- Botones del menú (hover = fondo negro, texto blanco en negrita) --- */
+  .btn-nav {
+    background-color: #f7f6f2;
+    transition:
+      background-color 0.3s ease-out,
+      color 0.3s ease-out,
+      font-weight 0.3s ease-out;
+  }
+  .btn-nav:hover,
+  .btn-nav:focus-visible,
+  .btn-nav[aria-current="page"] {
+    background-color: #000;
+    color: #f7f6f2;
+    font-weight: 700;
+  }
+
+  /* --- Botón con relleno circular (Pruébala, Ir, Comprar pack...) ---
+     Replica el "smart animate" de Figma: un círculo negro que espera
+     fuera del botón, a la izquierda, y crece hasta cubrirlo. */
+  .btn-relleno {
+    --circulo-inicio: 85%;
+    --circulo-final: 200%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    cursor: pointer;
+    transition: color 0.3s cubic-bezier(0.14, 0.68, 0.415, 0.99);
+  }
+  .btn-relleno::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 0;
+    width: var(--circulo-inicio);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #000;
+    translate: -101% -50%;
+    transition:
+      width 0.3s cubic-bezier(0.14, 0.68, 0.415, 0.99),
+      translate 0.3s cubic-bezier(0.14, 0.68, 0.415, 0.99);
+  }
+  .btn-relleno:hover,
+  .btn-relleno:focus-visible {
+    color: #ffef3b;
+    font-weight: 700;
+  }
+  .btn-relleno:hover::before,
+  .btn-relleno:focus-visible::before {
+    width: var(--circulo-final);
+    translate: -40% -50%;
+  }
+  /* "Pruébala" es más ancho y su transición dura 0,8 s en el prototipo */
+  .btn-relleno--largo {
+    border: 1px solid transparent;
+    --circulo-inicio: 34%;
+    --circulo-final: 140%;
+    transition-duration: 0.8s;
+  }
+  .btn-relleno--largo::before {
+    transition-duration: 0.8s;
+  }
+  .btn-relleno--largo:hover::before,
+  .btn-relleno--largo:focus-visible::before {
+    translate: -25% -50%;
+  }
+  .btn-relleno--largo:hover,
+  .btn-relleno--largo:focus-visible {
+    border-color: #ffef3b;
+  }
+
+  /* --- Tarjeta de cerveza popular: la ficha sube al pasar el ratón --- */
+  .cerveza-ficha {
+    transition: translate 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
+  }
+  .cerveza:hover .cerveza-ficha,
+  .cerveza:focus-within .cerveza-ficha {
+    translate: 0 -100%;
+  }
+  @media (hover: none), (width < 64rem) {
+    .cerveza .cerveza-ficha {
+      translate: 0 -100%;
+    }
+  }
+
+  /* --- Ruleta vertical de nombres (el contenedor es un container de tamaño) --- */
+  .ruleta {
+    --paso: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 50cqh;
+    translate: 0 calc(var(--paso) * -150cqh);
+    transition: translate 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
+  }
+  .ruleta > * {
+    height: 100cqh;
+    flex: none;
+  }
+  .ruleta.sin-transicion {
+    transition: none;
+  }
+
+  /* --- Fotos "Sobre nosotros": libro animado con @keyframes --- */
+  .fotolibro img {
+    opacity: 0;
+    animation: fotolibro 1.5s steps(1, end) infinite;
+    animation-delay: calc(var(--i) * 0.3s);
+  }
+
+  /* --- Elementos del mapa posicionados en % sobre un lienzo de 1306×1052 --- */
+  .mapa-pieza {
+    position: absolute;
+    left: calc(var(--x) / 1306 * 100%);
+    top: calc(var(--y) / 1052 * 100%);
+    width: calc(var(--w) / 1306 * 100%);
+    height: calc(var(--h) / 1052 * 100%);
+  }
+  .mapa-punto {
+    position: absolute;
+    left: calc(var(--x) / 1306 * 100%);
+    top: calc(var(--y) / 1052 * 100%);
+  }
+  .mapa-pin {
+    transition: filter 0.3s ease-out;
+  }
+  .mapa-pin:hover,
+  .mapa-pin:focus-visible {
+    filter: drop-shadow(0 0 0.6cqw #ffef3b);
+  }
+  .mapa-pin.is-oculto {
+    pointer-events: none;
+  }
+  .mapa-pin .pin-activo {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+  }
+  .mapa-pin.is-activo .pin-activo {
+    opacity: 1;
+  }
+  .mapa-halo {
+    animation: halo 2.4s ease-in-out infinite;
+    transition:
+      left 0.5s cubic-bezier(0.136, 0.678, 0.407, 0.992),
+      top 0.5s cubic-bezier(0.136, 0.678, 0.407, 0.992);
+  }
+  .mapa-tooltip {
+    transition:
+      left 0.5s cubic-bezier(0.136, 0.678, 0.407, 0.992),
+      top 0.5s cubic-bezier(0.136, 0.678, 0.407, 0.992),
+      opacity 0.3s ease-out;
+  }
+  .mapa-capa {
+    transition: scale 0.6s cubic-bezier(0.136, 0.678, 0.407, 0.992);
+    transform-origin: 50% 50%;
+  }
+
+  /* --- Listado de cervecerías y chips de filtro --- */
+  .chip {
+    background-color: #f7f6f2;
+  }
+  .cerveceria,
+  .chip {
+    transition:
+      background-color 0.3s ease-out,
+      opacity 0.3s ease-out;
+  }
+  .cerveceria:hover {
+    background-color: rgb(255 239 59 / 0.45);
+  }
+  .cerveceria.is-activa,
+  .chip[aria-pressed="true"] {
+    background-color: #ffef3b;
+  }
+  .cerveceria[hidden] {
+    display: none;
+  }
+  .chip:hover {
+    background-color: #000;
+    color: #ffef3b;
+  }
+
+  /* --- Enlaces del pie con subrayado animado --- */
+  .enlace-pie {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.3s ease-out;
+  }
+  .enlace-pie:hover,
+  .enlace-pie:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  /* --- Menú móvil --- */
+  .menu-movil {
+    transition:
+      clip-path 0.45s cubic-bezier(0.136, 0.678, 0.407, 0.992),
+      visibility 0s linear 0.45s;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+  .menu-movil.is-abierto {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition:
+      clip-path 0.45s cubic-bezier(0.136, 0.678, 0.407, 0.992),
+      visibility 0s;
+  }
+  .hamburguesa span {
+    transition:
+      rotate 0.3s ease-out,
+      translate 0.3s ease-out,
+      opacity 0.2s ease-out;
+  }
+  .hamburguesa[aria-expanded="true"] span:nth-child(1) {
+    translate: 0 8px;
+    rotate: 45deg;
+  }
+  .hamburguesa[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburguesa[aria-expanded="true"] span:nth-child(3) {
+    translate: 0 -8px;
+    rotate: -45deg;
+  }
+
+  /* --- Estado inicial de los elementos que entran con GSAP --- */
+  .js-animado [data-revela] {
+    visibility: hidden;
+  }
+}
+
+/* ---------------------------------------------------------
+   ANIMACIONES PROPIAS
+   --------------------------------------------------------- */
+@keyframes fotolibro {
+  0% {
+    opacity: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 1.25;
+    opacity: 0.55;
+  }
+}
+
+@keyframes parpadeo {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-parpadeo {
+  animation: parpadeo 1.6s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------
+   MOVIMIENTO REDUCIDO: todo queda quieto y legible
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* El libro de fotos se queda en la primera imagen */
+  .fotolibro img {
+    animation: none !important;
+    opacity: 0;
+  }
+  .fotolibro img:last-of-type {
+    opacity: 1;
+  }
+
+  .js-animado [data-revela] {
+    visibility: visible;
+  }
+}
