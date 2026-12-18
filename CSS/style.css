@@ -1,0 +1,12 @@
+:root{
+
+--Yellow:#FFEF3B;
+--Paperwhite:#F7F6F2;
+--Black:#0000;
+
+}
+
+* {
+  box-sizing: border-box;
+  background-color:var(--Paperwhite);
+}
