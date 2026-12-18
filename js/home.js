@@ -2,7 +2,7 @@
    GRIFO — HOME
    1. Hero fijado (pin) con timeline que avanza con el scroll (scrub)
    2. Carrusel de cervezas populares (cada 3 s, como el prototipo)
-   3. Mapa de cervecerías: pines, listado, filtros y zoom
+   3. Mapa de cervecerías: iframe de Google Maps + listado
    ========================================================= */
 (function () {
   'use strict';
@@ -68,7 +68,7 @@
      --------------------------------------------------------- */
   const tarjetas = gsap.utils.toArray('.populares-fotos .cerveza');
   const textos = gsap.utils.toArray('.textos [data-texto]');
-  const puntos = document.querySelector('.puntos-img');
+  const puntos = gsap.utils.toArray('.puntos [data-ir]');
   const ruleta = document.querySelector('.ruleta');
   const nombresVisibles = ruleta ? ruleta.children : [];
   const NOMBRES = ['PUNK IPA', 'WINGMAN', 'HAZY JANE'];
@@ -93,7 +93,7 @@
     textos.forEach(function (p, n) {
       gsap.to(p, { autoAlpha: n === i ? 1 : 0, duration: inmediato ? 0 : 0.3, ease: 'grifoSuave' });
     });
-    if (puntos) puntos.src = puntos.dataset.srcBase + (i + 1) + '.svg';
+    puntos.forEach(function (p, n) { p.setAttribute('aria-current', String(n === i)); });
   }
 
   function moverRuleta(i) {
@@ -157,117 +157,59 @@
     zonaFotos.addEventListener('focusin', detener);
     zonaFotos.addEventListener('focusout', programar);
 
-    document.querySelectorAll('.puntos [data-ir]').forEach(function (boton) {
+    // Los puntos están dentro de la zona de fotos: mientras el ratón o el foco
+    // sigan ahí el carrusel queda en pausa; al salir, mouseleave/focusout lo reanudan.
+    puntos.forEach(function (boton) {
       boton.addEventListener('click', function () {
         irACerveza(Number(boton.dataset.ir));
-        programar();
+        if (!zonaFotos.matches(':hover, :focus-within')) programar();
       });
     });
   }
 
   /* ---------------------------------------------------------
      3. MAPA DE CERVECERÍAS
+     Sin clave de API, el iframe de Google Maps marca un sitio
+     (o una búsqueda) a la vez: muestra la cervecería activa
+     y "Ver todas" busca las cervecerías artesanas de Madrid.
      --------------------------------------------------------- */
   const mapa = document.querySelector('.mapa');
   if (mapa) {
-    const capa = mapa.querySelector('.mapa-capa');
-    const pines = Array.from(mapa.querySelectorAll('.mapa-pin'));
+    const marco = mapa.querySelector('.mapa-iframe');
     const items = Array.from(document.querySelectorAll('.cerveceria'));
-    const halo = mapa.querySelector('.mapa-halo');
-    const tooltip = mapa.querySelector('.mapa-tooltip');
-    const chips = Array.from(mapa.querySelectorAll('.chip'));
-    let zoom = 1;
 
-    const leerVar = function (el, nombre) {
-      return parseFloat(el.style.getPropertyValue(nombre));
+    const urlMapa = function (busqueda, zoom) {
+      return 'https://maps.google.com/maps?q=' + encodeURIComponent(busqueda) +
+        '&z=' + zoom + '&hl=es&output=embed';
     };
 
-    function activar(id) {
-      const pin = pines.find(function (p) { return p.dataset.id === id; });
-      const item = items.find(function (it) { return it.dataset.id === id; });
-      if (!pin || !item) return;
-
-      pines.forEach(function (p) { p.classList.toggle('is-activo', p === pin); });
+    function marcarActiva(item) {
       items.forEach(function (it) {
         const activo = it === item;
         it.classList.toggle('is-activa', activo);
         it.setAttribute('aria-pressed', String(activo));
       });
-
-      const x = leerVar(pin, '--x');
-      const y = leerVar(pin, '--y');
-      halo.style.setProperty('--x', x - 31);
-      halo.style.setProperty('--y', y - 31);
-
-      // El tooltip va a la derecha del pin; si no cabe, a la izquierda
-      const aLaIzquierda = x > 900;
-      tooltip.style.setProperty('--x', aLaIzquierda ? x - 26 : x + 74);
-      tooltip.style.setProperty('--y', y - 15);
-      tooltip.style.translate = aLaIzquierda ? '-100% 0' : '0 0';
-
-      tooltip.querySelector('.tooltip-titulo').textContent = id + ' · ' + item.querySelector('.cerveceria-nombre').textContent;
-      tooltip.querySelector('.tooltip-barrio').textContent = item.querySelector('.cerveceria-barrio').textContent;
-      tooltip.querySelector('.tooltip-texto').textContent = item.dataset.desc;
-      tooltip.hidden = false;
     }
 
-    pines.forEach(function (pin) {
-      pin.addEventListener('click', function () { activar(pin.dataset.id); });
-    });
+    function activar(item) {
+      marcarActiva(item);
+      marco.src = urlMapa(item.dataset.q, 16);
+      marco.title = 'Mapa de Google: ' + item.querySelector('.cerveceria-nombre').textContent;
+    }
+
     items.forEach(function (item) {
-      item.addEventListener('click', function () { activar(item.dataset.id); });
-    });
-
-    function filtrar(tipo) {
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filtro === tipo)); });
-      items.forEach(function (item) {
-        const visible = tipo === 'todas' || item.dataset.tipo === tipo;
-        item.parentElement.hidden = !visible;
-        item.hidden = !visible;
-        const pin = pines.find(function (p) { return p.dataset.id === item.dataset.id; });
-        pin.classList.toggle('is-oculto', !visible);
-        gsap.to(pin, { autoAlpha: visible ? 1 : 0, scale: visible ? 1 : 0.4, duration: 0.3, ease: 'grifoSuave' });
-        pin.tabIndex = visible ? 0 : -1;
-      });
-      const activo = items.find(function (it) { return it.classList.contains('is-activa'); });
-      if (!activo || activo.hidden) {
-        const primero = items.find(function (it) { return !it.hidden; });
-        if (primero) activar(primero.dataset.id);
-      }
-    }
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () { filtrar(chip.dataset.filtro); });
-    });
-
-    mapa.querySelectorAll('.mapa-zoom').forEach(function (boton) {
-      boton.addEventListener('click', function () {
-        zoom = gsap.utils.clamp(1, 2, zoom + Number(boton.dataset.zoom) * 0.25);
-        // Acercamos hacia el pin activo
-        const pin = pines.find(function (p) { return p.classList.contains('is-activo'); });
-        capa.style.transformOrigin =
-          (leerVar(pin, '--x') + 24) / 13.06 + '% ' + (leerVar(pin, '--y') + 30) / 10.52 + '%';
-        capa.style.scale = zoom;
-      });
+      item.addEventListener('click', function () { activar(item); });
     });
 
     document.querySelector('.ver-todas').addEventListener('click', function () {
-      filtrar('todas');
-      zoom = 1;
-      capa.style.scale = 1;
+      marcarActiva(null);
+      marco.src = urlMapa('cervecerías artesanas, Madrid', 13);
+      marco.title = 'Mapa de Google: cervecerías artesanas en Madrid';
       G.irA('#cervecerias');
     });
 
-    // Entrada de los pines y del listado al llegar al mapa
+    // Entrada del listado al llegar al mapa
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      gsap.fromTo(pines, { y: -40, autoAlpha: 0 }, {
-        y: 0,
-        autoAlpha: 1,
-        duration: 0.7,
-        ease: 'back.out(2)',
-        stagger: 0.12,
-        scrollTrigger: { trigger: mapa, start: 'top 70%', toggleActions: 'play none none reverse' }
-      });
       gsap.fromTo(items, { x: 60, autoAlpha: 0 }, {
         x: 0,
         autoAlpha: 1,
