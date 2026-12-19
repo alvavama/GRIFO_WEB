@@ -1,3 +1,4 @@
+const API = "https://punkapi.dev/api/v3";
 const POR_PAGINA = 30;
 
 const FILTROS = {
