@@ -1,0 +1,271 @@
+/* =========================================================
+   GRIFO × BREWDOG: tienda y detalle de un pack
+   Se carga después de catalogo-ficha.css (variables, cabecera,
+   filtros, estados y pie). Primero móvil; después 768px y 1024px
+   1. Base   2. Tienda   3. Detalle   4. Tablet   5. Escritorio
+   ========================================================= */
+
+/* ---------- 1. Base ---------- */
+body { background: var(--blanco); color: var(--negro); }
+:focus-visible { outline-color: var(--negro); }
+#contenido .estado { padding-inline: var(--margen); color: var(--negro); }
+#contenido .barra { border-color: var(--negro); }
+#contenido .barra::before { background: var(--negro); }
+#contenido .boton { border-color: var(--negro); }
+
+.boton-pack {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--negro);
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: var(--texto);
+  line-height: 1.2;
+  text-align: left;
+}
+.boton-pack:hover,
+.boton-pack:focus-visible { background: var(--negro); color: var(--amarillo); }
+.boton-pack--negro { background: var(--negro); color: var(--blanco); }
+.boton-pack--negro:hover,
+.boton-pack--negro:focus-visible { background: var(--blanco); color: var(--negro); }
+
+.aviso {
+  position: fixed;
+  right: var(--margen);
+  bottom: 24px;
+  left: var(--margen);
+  z-index: 15;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 16px 24px;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+  color: var(--negro);
+  font-weight: 700;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+.aviso--visible { visibility: visible; opacity: 1; transform: none; }
+
+/* Foto de un pack: --ancho es la parte de la celda que ocupa, como en Figma */
+.pack-foto { display: block; width: var(--ancho, 90%); }
+.pack-foto img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.pack-foto--latas {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: var(--hueco-y, 0) var(--hueco-x, 0);
+}
+.pack-foto--alcohol-free-mix-pack { --ancho: 90.3%; aspect-ratio: 1; }
+.pack-foto--mix-pack { --ancho: 92.3%; aspect-ratio: 515 / 625; }
+.pack-foto--mix-pack img { object-position: 39% 50%; }
+.pack-foto--wingman { --ancho: 82.6%; aspect-ratio: 480 / 575; }
+.pack-foto--punk-ipa { --ancho: 88%; --hueco-x: 2.84%; --hueco-y: 11.05%; aspect-ratio: 518 / 568; }
+.pack-foto--double-hazy-jane { --ancho: 84.4%; aspect-ratio: 471 / 625; }
+.pack-foto--cold-beer { --ancho: 72%; --hueco-x: 2.92%; aspect-ratio: 418 / 589; }
+.pack-foto--lost-lager { --ancho: 88.8%; --hueco-x: 2.1%; aspect-ratio: 523 / 621; }
+.pack-foto--black-heart { --ancho: 77%; aspect-ratio: 430 / 621; }
+.pack-foto--wingman-af { --ancho: 91.7%; aspect-ratio: 533 / 650; }
+
+/* ---------- 2. Tienda ---------- */
+.portada-tienda {
+  position: relative;
+  z-index: 2; /* los desplegables se abren por encima de los packs */
+  display: flex;
+  flex-direction: column;
+  padding: 40px var(--margen);
+  background: var(--negro);
+  color: var(--blanco);
+}
+.portada-tienda .filtros { scroll-margin-top: 24px; }
+.portada-tienda :focus-visible { outline-color: var(--blanco); }
+.portada-tienda h1 {
+  color: var(--amarillo);
+  font-family: var(--fuente-titulo);
+  font-size: 7.6vw;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: right;
+}
+.portada-tienda__desliza {
+  align-self: flex-end;
+  margin: 24px 0 32px;
+  padding: 8px 32px;
+  border: 1px solid #fff;
+  color: #fff;
+  font-weight: 700;
+}
+.portada-tienda__desliza:hover,
+.portada-tienda__desliza:focus-visible { background: #fff; color: var(--negro); }
+
+.packs { display: grid; overflow: hidden; border-bottom: 1px solid var(--negro); }
+.packs:empty { display: none; }
+/* La sombra dibuja las líneas de la rejilla sin duplicarlas */
+.pack { display: flex; flex-direction: column; min-width: 0; box-shadow: 0 0 0 0.5px var(--negro); }
+.pack__imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 576 / 700;
+  border-bottom: 1px solid var(--negro);
+  overflow: hidden;
+}
+.pack__imagen .pack-foto { transition: transform 0.4s cubic-bezier(0.136, 0.678, 0.407, 0.992); }
+@media (hover: hover) {
+  .pack__imagen:hover .pack-foto { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack__imagen .pack-foto,
+  .aviso { transition: none; }
+}
+.pack__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px var(--margen) 32px;
+}
+.pack__nombre { font-size: inherit; font-weight: 700; text-transform: uppercase; }
+.pack__nombre a:hover { text-decoration: underline; }
+
+/* ---------- 3. Detalle ---------- */
+.detalle { border-bottom: 1px solid var(--negro); }
+.detalle__izquierda { position: relative; border-bottom: 1px solid var(--negro); }
+.detalle__volver { position: absolute; top: 20px; left: var(--margen); z-index: 1; }
+.detalle__imagen { display: flex; justify-content: center; padding: 88px 0 48px; }
+.detalle__imagen .pack-foto { max-width: 480px; }
+.detalle__derecha { min-width: 0; padding: 40px var(--margen) 64px; line-height: 1.4; }
+.detalle__nombre { font-size: 34px; font-weight: 700; line-height: 1.15; text-transform: uppercase; }
+.detalle__descripcion { margin-top: 20px; }
+.detalle__precio { margin-top: 20px; font-size: 34px; font-weight: 700; line-height: 1.3; }
+
+.compra { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 16px; }
+.compra__titulo { margin-bottom: 8px; }
+.compra__caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  border: 1px solid var(--negro);
+}
+#total { padding: 0 16px; }
+.compra__signo { width: 48px; height: 100%; padding: 0; border: 0; background: none; font-size: 28px; line-height: 1; }
+.compra__signo:hover:not(:disabled) { background: var(--negro); color: var(--amarillo); }
+.compra__signo:disabled { opacity: 0.3; cursor: default; }
+.compra__boton {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 1px solid var(--negro);
+  background: var(--negro);
+  color: var(--blanco);
+  text-align: center;
+}
+.compra__boton:hover,
+.compra__boton:focus-visible { background: var(--amarillo); color: var(--negro); }
+.compra__boton--claro { background: none; color: var(--negro); }
+.compra__boton--claro:hover,
+.compra__boton--claro:focus-visible { background: var(--negro); color: var(--amarillo); }
+
+.bloque { display: grid; gap: 12px; margin-top: 40px; }
+.bloque h2 { font-size: inherit; font-weight: 700; }
+.bloque strong { font-weight: 600; }
+.bloque__lista li { padding-left: 1.4em; text-indent: -1.4em; }
+.bloque__lista li::before { content: "→ "; }
+.selector__botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.selector__boton { min-height: 44px; padding: 8px 14px; border: 1px solid var(--negro); background: none; }
+.selector__boton:hover { background: var(--negro); color: var(--amarillo); }
+.selector__boton[aria-pressed="true"] { background: var(--amarillo); color: var(--negro); font-weight: 700; }
+.cerveza__etiqueta { width: max-content; max-width: 100%; padding: 4px 14px; background: var(--negro); color: var(--amarillo); }
+
+.lineas { display: grid; gap: 36px; margin-top: 8px; }
+.linea__titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: inherit; font-weight: 600; }
+.linea__titulo span { font-weight: 400; }
+.linea__tramos { display: flex; margin: 16px 0; font-size: 12px; line-height: 1.2; text-align: center; }
+.linea__tramos span { flex: 1 1 0; min-width: 0; padding: 0 2px; }
+.linea__tramo--activo { font-weight: 700; }
+.linea__barra { position: relative; height: 4px; background: var(--negro); }
+/* Mismos colores que el filtro de Color, cada uno en el centro de su tramo */
+.linea__barra--color {
+  height: 14px;
+  background: linear-gradient(to right, #f7dc7c, #f2c14e 12.5%, #c8691c 37.5%, #6b2f12 62.5%, #160a06 87.5%);
+}
+.linea__punto {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--negro);
+  transform: translate(-50%, -50%);
+}
+.linea__barra--color .linea__punto { border: 4px solid var(--negro); background: var(--blanco); }
+
+/* ---------- 4. Tablet ---------- */
+@media (min-width: 768px) {
+  .packs { grid-template-columns: 1fr 1fr; }
+  .linea__tramos { font-size: 14px; }
+}
+
+/* ---------- 5. Escritorio ----------
+   1 unidad (--u) = 1 px del diseño de Figma, que mide 1728 px de ancho */
+@media (min-width: 1024px) {
+  .boton-pack { padding: calc(4 * var(--u)) calc(14 * var(--u)); }
+
+  /* Tienda */
+  .portada-tienda {
+    height: calc(999 * var(--u));
+    padding: calc(139 * var(--u)) calc(67 * var(--u)) 0;
+  }
+  .portada-tienda h1 { font-size: calc(110 * var(--u)); }
+  .portada-tienda__desliza {
+    margin: calc(14 * var(--u)) 0 0;
+    padding: calc(7 * var(--u)) calc(41 * var(--u));
+    font-size: var(--texto);
+  }
+  .portada-tienda .filtros { margin-top: calc(120 * var(--u)); }
+  .portada-tienda .seleccion { margin-top: calc(32 * var(--u)); }
+
+  .packs { grid-template-columns: 589fr 558fr 581fr; }
+  .pack__imagen { aspect-ratio: auto; height: calc(868 * var(--u)); }
+  .pack__info {
+    gap: calc(15 * var(--u));
+    padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(38 * var(--u)) calc(126 * var(--u));
+  }
+
+  /* Detalle */
+  .detalle { display: grid; grid-template-columns: 1fr 1fr; }
+  .detalle__izquierda { border-right: 1px solid var(--negro); border-bottom: 0; }
+  .detalle__volver { top: calc(40 * var(--u)); left: calc(50 * var(--u)); }
+  /* La foto acompaña al bajar por la información */
+  .detalle__imagen {
+    position: sticky;
+    top: var(--alto-cabecera);
+    align-items: center;
+    height: calc(100vh - var(--alto-cabecera));
+    max-height: calc(1266 * var(--u));
+    padding: 0;
+  }
+  .detalle__imagen .pack-foto { width: min(calc(740 * var(--u)), 62vh); max-width: none; }
+  .detalle__imagen .pack-foto--latas { width: min(calc(620 * var(--u)), 48vh); }
+  .detalle__derecha { padding: calc(149 * var(--u)) calc(108 * var(--u)) calc(120 * var(--u)) calc(73 * var(--u)); }
+  .detalle__nombre { font-size: calc(64 * var(--u)); }
+  .detalle__precio { font-size: calc(48 * var(--u)); }
+  .detalle__descripcion,
+  .detalle__precio { margin-top: calc(21 * var(--u)); }
+  .compra { gap: calc(24 * var(--u)) calc(17 * var(--u)); }
+  .compra__caja,
+  .compra__boton { height: max(40px, calc(56 * var(--u))); min-height: 0; }
+  .bloque { margin-top: calc(80 * var(--u)); }
+  .detalle .estado { padding: calc(120 * var(--u)) 0; font-size: var(--texto); }
+  .detalle .estado .boton { width: auto; }
+  .detalle .barra { width: 100%; }
+  .linea__tramos { font-size: max(11px, calc(18 * var(--u))); }
+}

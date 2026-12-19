@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pack | Tienda GRIFO × BrewDog</title>
+  <meta name="description" content="Precio, contenido y características de los packs de cerveza BrewDog.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/catalogo-ficha.css">
+  <link rel="stylesheet" href="css/tienda.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <nav class="cabecera__nav" aria-label="Principal">
+      <ul class="cabecera__enlaces">
+        <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
+        <li><a class="boton-nav" href="tienda.html" aria-current="page">Tienda</a></li>
+      </ul>
+      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+      <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <ul class="menu-movil" id="menu-movil">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="tienda.html" aria-current="page">Tienda</a></li>
+      <li><a href="custom.html">Custom</a></li>
+    </ul>
+  </header>
+
+  <main id="contenido">
+    <div class="estado" id="estado-no-encontrado" hidden>
+      <p>¡VAYA! NO HEMOS PODIDO ENCONTRAR ESTE PACK</p>
+      <a class="boton" href="tienda.html">Ir a la tienda</a>
+    </div>
+
+    <!-- El contenido se rellena en js/pack.js -->
+    <article class="detalle" id="detalle" hidden>
+      <div class="detalle__izquierda">
+        <a class="boton-pack detalle__volver" id="volver" href="tienda.html">VOLVER</a>
+        <div class="detalle__imagen" id="pack-imagen"></div>
+      </div>
+
+      <div class="detalle__derecha">
+        <h1 class="detalle__nombre" id="pack-nombre" lang="en">Pack</h1>
+        <p class="detalle__descripcion" id="pack-descripcion"></p>
+        <p class="detalle__precio" id="pack-precio"></p>
+
+        <div class="compra">
+          <div>
+            <p class="compra__titulo" id="titulo-cantidad">Cantidad</p>
+            <div class="compra__caja" role="group" aria-labelledby="titulo-cantidad">
+              <button class="compra__signo" id="menos" type="button" aria-label="Quitar uno">−</button>
+              <span id="cantidad" aria-live="polite">1</span>
+              <button class="compra__signo" id="mas" type="button" aria-label="Añadir uno">+</button>
+            </div>
+          </div>
+          <div>
+            <p class="compra__titulo">Total</p>
+            <p class="compra__caja" id="total"></p>
+          </div>
+          <button class="compra__boton" id="comprar" type="button">AÑADE AL CARRITO</button>
+          <a class="compra__boton compra__boton--claro" id="personaliza" href="custom.html" hidden>PERSONALIZA TU PACKAGING</a>
+        </div>
+
+        <section class="bloque">
+          <h2>QUÉ LLEVA</h2>
+          <ul id="pack-contenido"></ul>
+        </section>
+
+        <section class="bloque" id="selector" hidden>
+          <h2 id="titulo-selector">ELIGE UNA CERVEZA DEL PACK</h2>
+          <div class="selector__botones" id="selector-botones" role="group" aria-labelledby="titulo-selector"></div>
+        </section>
+
+        <div aria-live="polite">
+          <div class="estado" id="estado-cargando" hidden>
+            <p>ABRIENDO EL GRIFO...</p>
+            <div class="barra"></div>
+          </div>
+          <div class="estado" id="estado-error" hidden>
+            <p>No hemos podido cargar los datos de la cerveza</p>
+            <button class="boton" id="reintentar" type="button">INTÉNTALO DE NUEVO</button>
+          </div>
+        </div>
+
+        <div id="cerveza" hidden>
+          <section class="bloque">
+            <h2>LA CERVEZA</h2>
+            <p class="cerveza__etiqueta" id="cerveza-etiqueta"></p>
+            <p><strong id="cerveza-eslogan"></strong></p>
+            <p id="cerveza-descripcion"></p>
+          </section>
+
+          <section class="bloque">
+            <h2>CARACTERÍSTICAS</h2>
+            <div class="lineas" id="lineas"></div>
+          </section>
+
+          <section class="bloque">
+            <h2>MARIDAJE</h2>
+            <ul class="bloque__lista" id="cerveza-maridaje"></ul>
+          </section>
+
+          <section class="bloque">
+            <h2>INGREDIENTES</h2>
+            <p><strong>Maltas:</strong> <span id="cerveza-maltas"></span></p>
+            <p><strong>Lúpulos:</strong> <span id="cerveza-lupulos"></span></p>
+            <p><strong>Levadura:</strong> <span id="cerveza-levadura"></span></p>
+          </section>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <p class="aviso" id="aviso" role="status"></p>
+
+  <footer class="pie">
+    <div class="pie__columnas">
+      <section class="pie__columna">
+        <h2>GRIFO</h2>
+        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <form class="newsletter" novalidate>
+          <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
+          <button type="submit">SUSCRIBIRME</button>
+        </form>
+        <p class="newsletter-mensaje" role="status"></p>
+      </section>
+      <section class="pie__columna">
+        <h2>EXPLORA</h2>
+        <ul>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="catalogo.html">Marcas</a></li>
+          <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
+          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+        </ul>
+      </section>
+      <section class="pie__columna">
+        <h2>AYUDA</h2>
+        <ul>
+          <li><a href="#">Envíos y devoluciones</a></li>
+          <li><a href="custom.html">Personalización</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="mailto:hola@grifo.es">Contacto</a></li>
+        </ul>
+      </section>
+      <section class="pie__columna">
+        <h2>CONTACTO</h2>
+        <ul>
+          <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
+          <li>Madrid, España</li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="pie__legal">
+      <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
+      <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
+    </div>
+    <p class="pie__logo" aria-hidden="true">GRIFO</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/traducciones.js"></script>
+  <script src="js/packs.js"></script>
+</body>
+</html>
