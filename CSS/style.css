@@ -42,9 +42,10 @@ h1{
 
 }
 .pasos span {
- height: 5px;
+ height: 9px;
+ font-size: 40px;
  flex: 1;
- background: #d4d4d0;
+ background: rgb(195, 194, 194);
 
 }
 
@@ -56,11 +57,73 @@ h1{
  display: flex;
  justify-content: space-between;
  gap: 10px;
- font-size: 14px;
+ font-size: 13px;
  margin-bottom: 45px;
 }
 
 h2{
  font-size: 15px;
  margin: 35px 0 20px;
+}
+.formulario{
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 20px;
+}
+.campo{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+}
+
+.campoextenso{
+ grid-column: span 2;
+ font-size: 20px;
+}
+.etiq{
+ font-size: 16px; 
+ font-weight: bold;
+ 
+}
+input, select{
+ width: 100%;
+ padding: 15px;
+ border: 1px solid #c9c9c4;
+ background: transparent;
+ font-family: inherit;
+ font-size: 14px;
+ outline: none;
+
+}
+input :focus, select:focus{
+border-color: var(--Black);
+}
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  margin-top: 25px;
+}
+.checkbox input{
+  width: auto;
+}
+.continuar {
+  display: block;
+  margin: 40px auto 0;
+  padding: 18px 45px;
+  background: var(--Yellow);
+  border: 1px solid var(--Black);
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.continuar:hover {
+  background: transparent;
+  border: 1px solid var(--Black);
+  color: var(--Black);
 }
