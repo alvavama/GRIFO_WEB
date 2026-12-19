@@ -1,12 +1,33 @@
 /* =========================================================
    FICHA: datos de una cerveza, acordeones y carruseles
-   Necesita jQuery, Swiper y js/api.js
+   Necesita jQuery, Swiper, js/api.js y js/traducciones.js
    ========================================================= */
 
 /* ---------- Estados: 'cargando', 'no-encontrada', 'error' o 'ficha' ---------- */
 function mostrarVista(nombre) {
   $('.estado, #ficha').prop('hidden', true);
   $(nombre === 'ficha' ? '#ficha' : `#estado-${nombre}`).prop('hidden', false);
+}
+
+/* ---------- Traducción ---------- */
+// La API solo da los textos en inglés: se cambian por los de js/traducciones.js.
+// Si falta la traducción de una cerveza, se queda el texto original.
+function traducir(cerveza) {
+  const textos = TRADUCCIONES[cerveza.id];
+  if (!textos) return { ...cerveza, idioma: 'en' };
+  return {
+    ...cerveza,
+    idioma: 'es',
+    tagline: textos.eslogan,
+    description: textos.descripcion,
+    food_pairing: textos.maridaje,
+    brewers_tips: textos.consejo
+  };
+}
+
+// Los nombres propios (Maris Otter, Simcoe...) no están en la lista y no cambian
+function traducirIngrediente(nombre) {
+  return INGREDIENTES_ES[nombre.trim()] || nombre.trim();
 }
 
 /* ---------- Pintar ---------- */
@@ -17,19 +38,20 @@ function pintarFicha(cerveza) {
   $('#ficha-eslogan').text(cerveza.tagline);
   $('#ficha-descripcion').text(cerveza.description);
   $('#ficha-consejo').text(`“${cerveza.brewers_tips}”`);
+  $('#ficha-eslogan, #ficha-descripcion, #ficha-consejo').attr('lang', cerveza.idioma);
 }
 
-function pintarMaridaje(platos) {
+function pintarMaridaje(platos, idioma) {
   const $wrapper = $('#acordeon-maridaje .swiper-wrapper').empty();
   platos.forEach(plato => {
     $('<div class="swiper-slide slide-maridaje">')
-      .append($('<p lang="en">').text(plato))
+      .append($('<p>').attr('lang', idioma).text(plato))
       .appendTo($wrapper);
   });
 }
 
 function pintarIngredientes(ingredientes) {
-  const maltas = nombresUnicos(ingredientes.malt);
+  const maltas = [...new Set(nombresUnicos(ingredientes.malt).map(traducirIngrediente))];
   const lupulos = nombresUnicos(ingredientes.hops);
   const levadura = ingredientes.yeast;
   const $acordeon = $('#acordeon-ingredientes');
@@ -69,9 +91,9 @@ async function cargarFicha() {
   try {
     const respuesta = await fetch(`${API}/beers/${id}`);
     if (!respuesta.ok) throw new Error(`Error ${respuesta.status}`);
-    const cerveza = await respuesta.json(); // un objeto
+    const cerveza = traducir(await respuesta.json()); // un objeto
     pintarFicha(cerveza);
-    pintarMaridaje(cerveza.food_pairing);
+    pintarMaridaje(cerveza.food_pairing, cerveza.idioma);
     pintarIngredientes(cerveza.ingredients); // los carruseles se crean al abrir cada acordeón
     document.title = `${cerveza.name} | GRIFO × BrewDog`;
     mostrarVista('ficha');
