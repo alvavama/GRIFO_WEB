@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datos Personales</title>
     <link rel="stylesheet" href="CSS/style.css">
+   
 </head>
 <body>
     <header>
@@ -15,7 +16,7 @@
 
     </header>
 
-     <main>
+    <main>
         <div>
 
          <h1 id="titulo-pagina"> Finalizar compra</h1>
@@ -28,17 +29,105 @@
 
          </div>
 
-        <div class="pasos-etiq" id="pasos-etiq">
-            <span> 01. Datos personales</span>
+        <div class="pasos" id="pasos">
+            <span class="active"></span> 
+            <span></span>
+            <span></span>
+        </div>
 
-            <span> 02. Resumen</span>
+        <div class="etiq">
 
-             <span> 03. Pago</span>
+         <span>01. Datos personales</span>
+         <span>02. Resumen de pedido</span>
+         <span>03. Metodo de pago</span>
+        </div>
 
-         </div>
-     
+        <h2> Datos personales</h2>
 
+        <div class="form-grid">
+            <div class="campo">
+                <label>Nombre</label>
+                <input type="text" 
+                placeholder=" Tu nombre">
+            </div>
+             
+            <div class="campo">
+                <label>Apellidos</label>
+                <input type="text" 
+                placeholder=" Tus apellidos">
+            </div>
+
+            <div class="campo">
+                <label>Telefono</label>
+                <input type="tel" 
+                placeholder="+34 000 000 000">
+            </div>
+
+            <div class="campo">
+                <label>Correo electrónico</label>
+                <input type="email" 
+                placeholder=" tucorreo@email.com">
+            </div>
+        </div>
+
+        <div class="descuento">
+            <input type="checkbox">
+            
+            <span>Quiero recibir 10% de descuento ,
+                recibir novedades y promociones de GRIFO
+            </span>
+
+        </div>
+
+        <h2>Dirección de envío</h2>
+
+        <div class="form-grid">
+            <div class="campoextenso">
+              <label> Dirección</label>
+             <input type="text"
+             placeholder="Calle,número,etc..">
+            </div>
+
+
+            <div class="campoextenso">
+              <label> Apartamento, piso, puerta, etc.. (optional)</label>
+              <input type="text"
+              placeholder="Información adicional">
+            </div>
+
+            <div class="campo">
+              <label> Pais</label>
+                <select>
+                     <option>Selecionar país</option>
+                     <option>España</option>
+                     <option> Francia</option>
+                     <option>Italia</option>
+                     <option>Alemania</option>
+                     <option>Reino Unido</option>
+                     <option>Irlanda</option>
+                     <option>Estados Unidos</option>
+                     <option>Colombia</option>
+                     <option>Mexico</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Ciudad<label>
+                <input type="text" 
+                placeholder=" Ciudad">
+            </div>
+
+             <div class="campo">
+                <label>Codigo Postal<label>
+                <input type="text" 
+                placeholder=" 00000">
+            </div>
+
+        </div>
+
+        <button class="continuar">CONTINUAR  </button>
 
     </main>
 </body>
+
 </html>
