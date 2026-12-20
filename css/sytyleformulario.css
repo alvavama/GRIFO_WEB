@@ -472,7 +472,7 @@ button, input { font-family: inherit; }
   justify-content: center;
   min-height: 100vh;
   padding: calc(var(--alto-cabecera) + 32px) var(--margen) 32px;
-  background: #000 url("../IMAGENES/IMF%20FINALIZAR%20COMPRA.png") center / cover no-repeat;
+  background: #000 url("../img/fondo-finalizar-compra.png") center / cover no-repeat;
   color: var(--amarillo);
   text-align: center;
 }

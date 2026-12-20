@@ -11,7 +11,7 @@
    - precio: en euros
    - cervezas: latas del pack. Si "id" es un número, sus datos salen de PunkAPI.
      Si es un texto, no está en la API y salen de CERVEZAS_OFICIALES.
-   - imagen: foto del pack entero. Sale directamente de la carpeta IMAGENES: si se
+   - imagen: foto del pack entero. Sale directamente de la carpeta img: si se
      cambia allí con el mismo nombre, cambia en la web
    - personalizable: muestra el botón "Personaliza tu packaging" */
 const PACKS = [
@@ -21,7 +21,7 @@ const PACKS = [
     latas: 8,
     precio: 17.9,
     descripcion: "Las mismas ganas, sin alcohol. Cuatro AF de BrewDog, dos latas de cada, para quien conduce, entrena o simplemente no le apetece.",
-    imagen: "IMAGENES/PACK SIN ALCOHOL.png",
+    imagen: "img/pack-sin-alcohol.png",
     caja: true,
     personalizable: true,
     cervezas: [
@@ -37,7 +37,7 @@ const PACKS = [
     latas: 10,
     precio: 21.9,
     descripcion: "Cinco clásicos de BrewDog, dos latas de cada, para empezar sin pensarlo mucho y descubrir cuál es la tuya.",
-    imagen: "IMAGENES/PACK CON ALCOHOL.png",
+    imagen: "img/pack-con-alcohol.png",
     caja: true,
     personalizable: true,
     cervezas: [
@@ -54,7 +54,7 @@ const PACKS = [
     latas: 6,
     precio: 12.9,
     descripcion: "Seis latas de Session IPA: ligera, jugosa y fácil de beber. La copiloto perfecta para cualquier plan.",
-    imagen: "IMAGENES/Wingman_Grande PACK.png",
+    imagen: "img/pack-wingman.png",
     cervezas: [{ nombre: "Wingman", cantidad: 6, id: "wingman" }],
   },
   {
@@ -63,7 +63,7 @@ const PACKS = [
     latas: 6,
     precio: 12.9,
     descripcion: "Seis latas de la IPA que lo empezó todo: tropical, lupulada y con el amargor justo.",
-    imagen: "IMAGENES/PUNK IPA PACK.png",
+    imagen: "img/pack-punk-ipa.png",
     cervezas: [{ nombre: "Punk IPA", cantidad: 6, id: 2 }],
   },
   {
@@ -72,7 +72,7 @@ const PACKS = [
     latas: 6,
     precio: 15.9,
     descripcion: "Seis latas de New England IPA turbia y con más de todo: más fruta, más cuerpo y más fuerza.",
-    imagen: "IMAGENES/DOBLE HAZE PACK.png",
+    imagen: "img/pack-double-hazy.png",
     cervezas: [{ nombre: "Double Hazy Jane", cantidad: 6, id: "double-hazy-jane" }],
   },
   {
@@ -81,7 +81,7 @@ const PACKS = [
     latas: 6,
     precio: 10.9,
     descripcion: "Seis latas de lager fría, limpia y sin complicaciones. Hace justo lo que dice la lata.",
-    imagen: "IMAGENES/Cold_Beer PACK.png",
+    imagen: "img/pack-cold-beer.png",
     cervezas: [{ nombre: "Cold Beer", cantidad: 6, id: "cold-beer" }],
   },
   {
@@ -90,7 +90,7 @@ const PACKS = [
     latas: 6,
     precio: 14.9,
     descripcion: "Seis latas de IPA implacable: resinosa, cítrica y muy amarga. Solo para amantes del lúpulo.",
-    imagen: "IMAGENES/JACK HAMMER PACK.png",
+    imagen: "img/pack-jack-hammer.png",
     cervezas: [{ nombre: "Jack Hammer", cantidad: 6, id: 90 }],
   },
   {
@@ -99,7 +99,7 @@ const PACKS = [
     latas: 6,
     precio: 13.9,
     descripcion: "Seis latas de IPA festiva con piña, cítricos y papaya. La Navidad, con más lúpulo y menos turrón.",
-    imagen: "IMAGENES/HOPPY CHRISTMAS PACK.png",
+    imagen: "img/pack-hoppy-christmas.png",
     cervezas: [{ nombre: "Hoppy Christmas", cantidad: 6, id: 99 }],
   },
   {
@@ -108,7 +108,7 @@ const PACKS = [
     latas: 6,
     precio: 13.9,
     descripcion: "Seis latas de saison lupulada, especiada y afrutada, con pimienta y miel de brezo.",
-    imagen: "IMAGENES/electric indian PACK.png",
+    imagen: "img/pack-electric-india.png",
     cervezas: [{ nombre: "Electric India", cantidad: 6, id: 120 }],
   },
   {
@@ -117,7 +117,7 @@ const PACKS = [
     latas: 6,
     precio: 11.9,
     descripcion: "Seis latas de pilsner con dry hopping: crujiente, cítrica y muy refrescante.",
-    imagen: "IMAGENES/LOST LAGER PACK.png",
+    imagen: "img/pack-lost-lager.png",
     cervezas: [{ nombre: "Lost Lager", cantidad: 6, id: 366 }],
   },
   {
@@ -126,7 +126,7 @@ const PACKS = [
     latas: 6,
     precio: 13.9,
     descripcion: "Seis latas de stout negra, cremosa y tostada, con notas de café y chocolate.",
-    imagen: "IMAGENES/BLACK HEART PACK.png",
+    imagen: "img/pack-black-heart.png",
     cervezas: [{ nombre: "Black Heart", cantidad: 6, id: "black-heart" }],
   },
   {
@@ -135,7 +135,7 @@ const PACKS = [
     latas: 6,
     precio: 11.9,
     descripcion: "Seis latas de Session IPA sin alcohol. Todo el lúpulo de la Wingman, cero excusas.",
-    imagen: "IMAGENES/WINGMAN ALCOHOL FREE.png",
+    imagen: "img/pack-wingman-sin-alcohol.png",
     cervezas: [{ nombre: "Wingman AF", cantidad: 6, id: "wingman-af" }],
   },
 ];
