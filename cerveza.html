@@ -1,173 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ficha de cerveza | GRIFO × BrewDog</title>
-  <meta name="description" content="Descripción, maridaje e ingredientes de cada cerveza de BrewDog.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <!-- Icono del menú: Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <!-- Pie común a todas las páginas -->
-  <link rel="stylesheet" href="css/pie.css?v=2">
-</head>
-<body>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ficha de cerveza | GRIFO × BrewDog</title>
+    <meta
+      name="description"
+      content="Descripción, maridaje e ingredientes de cada cerveza de BrewDog."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <!-- Icono del menú: Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/catalogo-ficha.css?v=2" />
+    <!-- Pie común a todas las páginas -->
+    <link rel="stylesheet" href="css/pie.css?v=2" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <header class="cabecera">
-    <nav class="cabecera__nav" aria-label="Principal">
-      <ul class="cabecera__enlaces">
-        <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
-        <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+    <header class="cabecera">
+      <nav class="cabecera__nav" aria-label="Principal">
+        <ul class="cabecera__enlaces">
+          <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
+          <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+        </ul>
+        <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio"
+          >GRIFO</a
+        >
+        <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
+        <button
+          class="hamburguesa"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-movil"
+          aria-label="Abrir menú"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </nav>
+      <ul class="menu-movil" id="menu-movil">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="tienda.html">Tienda</a></li>
+        <li><a href="custom.html">Custom</a></li>
       </ul>
-      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
-      <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
-      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
-    </nav>
-    <ul class="menu-movil" id="menu-movil">
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="catalogo.html">Catálogo</a></li>
-      <li><a href="tienda.html">Tienda</a></li>
-      <li><a href="custom.html">Custom</a></li>
-    </ul>
-  </header>
+    </header>
 
-  <main class="pagina-ficha" id="contenido">
-    <a class="boton boton--volver" id="volver" href="catalogo.html">Volver</a>
+    <main class="pagina-ficha" id="contenido">
+      <a class="boton boton--volver" id="volver" href="catalogo.html">Volver</a>
 
-    <div aria-live="polite">
-      <div class="estado" id="estado-cargando" hidden>
-        <p>ABRIENDO EL GRIFO...</p>
-        <div class="barra"></div>
-      </div>
-      <div class="estado" id="estado-no-encontrada" hidden>
-        <p>¡VAYA! NO HEMOS PODIDO ENCONTRAR ESTA CERVEZA</p>
-        <a class="boton" href="catalogo.html">Ir al catálogo</a>
-      </div>
-      <div class="estado" id="estado-error" hidden>
-        <p>¡VAYA! PARECE QUE ESTA CERVEZA NO ESTÁ DISPONIBLE</p>
-        <button class="boton" id="reintentar" type="button">INTÉNTALO DE NUEVO</button>
-      </div>
-    </div>
-
-    <!-- El contenido se rellena en js/ficha.js -->
-    <article class="ficha" id="ficha" hidden>
-      <div class="ficha__izquierda">
-        <div class="ficha__imagen" id="ficha-imagen"></div>
-        <a class="boton" href="catalogo.html">Descubre más</a>
-        <a class="boton" href="tienda.html">Visita nuestra tienda</a>
+      <div aria-live="polite">
+        <div class="estado" id="estado-cargando" hidden>
+          <p>ABRIENDO EL GRIFO...</p>
+          <div class="barra"></div>
+        </div>
+        <div class="estado" id="estado-no-encontrada" hidden>
+          <p>¡VAYA! NO HEMOS PODIDO ENCONTRAR ESTA CERVEZA</p>
+          <a class="boton" href="catalogo.html">Ir al catálogo</a>
+        </div>
+        <div class="estado" id="estado-error" hidden>
+          <p>¡VAYA! PARECE QUE ESTA CERVEZA NO ESTÁ DISPONIBLE</p>
+          <button class="boton" id="reintentar" type="button">
+            INTÉNTALO DE NUEVO
+          </button>
+        </div>
       </div>
 
-      <div class="ficha__derecha">
-        <p class="ficha__etiqueta" id="ficha-etiqueta"></p>
-        <h1 class="ficha__nombre" id="ficha-nombre" lang="en">Cerveza</h1>
-        <p class="ficha__eslogan" id="ficha-eslogan"></p>
-        <p class="ficha__descripcion" id="ficha-descripcion"></p>
+      <!-- El contenido se rellena en js/ficha.js -->
+      <article class="ficha" id="ficha" hidden>
+        <div class="ficha__izquierda">
+          <div class="ficha__imagen" id="ficha-imagen"></div>
+          <a class="boton" href="catalogo.html">Descubre más</a>
+          <a class="boton" href="tienda.html">Visita nuestra tienda</a>
+        </div>
 
-        <section class="acordeon" id="acordeon-maridaje" data-carrusel="maridaje">
-          <h2>
-            <button class="acordeon__cabecera" type="button" aria-expanded="false" aria-controls="panel-maridaje">
-              <span class="acordeon__flecha" aria-hidden="true"></span>
-              MARIDAJE
-            </button>
-          </h2>
-          <div class="acordeon__panel" id="panel-maridaje">
-            <div class="swiper">
-              <div class="swiper-wrapper"></div>
-              <div class="swiper-pagination"></div>
-              <div class="swiper-button-prev"></div>
-              <div class="swiper-button-next"></div>
+        <div class="ficha__derecha">
+          <p class="ficha__etiqueta" id="ficha-etiqueta"></p>
+          <h1 class="ficha__nombre" id="ficha-nombre" lang="en">Cerveza</h1>
+          <p class="ficha__eslogan" id="ficha-eslogan"></p>
+          <p class="ficha__descripcion" id="ficha-descripcion"></p>
+
+          <section
+            class="acordeon"
+            id="acordeon-maridaje"
+            data-carrusel="maridaje"
+          >
+            <h2>
+              <button
+                class="acordeon__cabecera"
+                type="button"
+                aria-expanded="false"
+                aria-controls="panel-maridaje"
+              >
+                <span class="acordeon__flecha" aria-hidden="true"></span>
+                MARIDAJE
+              </button>
+            </h2>
+            <div class="acordeon__panel" id="panel-maridaje">
+              <div class="swiper">
+                <div class="swiper-wrapper"></div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="acordeon" id="acordeon-ingredientes" data-carrusel="ingredientes">
-          <h2>
-            <button class="acordeon__cabecera" type="button" aria-expanded="false" aria-controls="panel-ingredientes">
-              <span class="acordeon__flecha" aria-hidden="true"></span>
-              INGREDIENTES
-            </button>
-          </h2>
-          <div class="acordeon__panel" id="panel-ingredientes">
-            <div class="swiper">
-              <div class="swiper-wrapper"></div>
-              <div class="swiper-pagination"></div>
-              <div class="swiper-button-prev"></div>
-              <div class="swiper-button-next"></div>
+          <section
+            class="acordeon"
+            id="acordeon-ingredientes"
+            data-carrusel="ingredientes"
+          >
+            <h2>
+              <button
+                class="acordeon__cabecera"
+                type="button"
+                aria-expanded="false"
+                aria-controls="panel-ingredientes"
+              >
+                <span class="acordeon__flecha" aria-hidden="true"></span>
+                INGREDIENTES
+              </button>
+            </h2>
+            <div class="acordeon__panel" id="panel-ingredientes">
+              <div class="swiper">
+                <div class="swiper-wrapper"></div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="consejo">
-          <h2>Consejo cervecero</h2>
-          <blockquote id="ficha-consejo"></blockquote>
+          <section class="consejo">
+            <h2>Consejo cervecero</h2>
+            <blockquote id="ficha-consejo"></blockquote>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="pie">
+      <div class="pie__columnas">
+        <section class="pie__columna">
+          <h2>GRIFO</h2>
+          <p class="pie__texto">
+            Información cervecera para quien sabe lo que bebe. Y unas pocas
+            marcas que merecen la pena.
+          </p>
+          <form class="newsletter" novalidate>
+            <input
+              type="email"
+              name="email"
+              aria-label="Tu email"
+              placeholder="Tu email"
+              autocomplete="email"
+              required
+            />
+            <button type="submit">SUSCRIBIRME</button>
+          </form>
+          <p class="newsletter-mensaje" role="status"></p>
+        </section>
+        <section class="pie__columna">
+          <h2>EXPLORA</h2>
+          <ul>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="catalogo.html">Marcas</a></li>
+            <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
+            <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          </ul>
+        </section>
+        <section class="pie__columna">
+          <h2>AYUDA</h2>
+          <ul>
+            <li><a href="#">Envíos y devoluciones</a></li>
+            <li><a href="custom.html">Personalización</a></li>
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="mailto:hola@grifo.es">Contacto</a></li>
+          </ul>
+        </section>
+        <section class="pie__columna">
+          <h2>CONTACTO</h2>
+          <ul>
+            <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
+            <li>Madrid, España</li>
+            <li>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener"
+                >Instagram ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noopener"
+                >TikTok ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
+                >LinkedIn ↗</a
+              >
+            </li>
+          </ul>
         </section>
       </div>
-    </article>
-  </main>
-
-  <footer class="pie">
-    <div class="pie__columnas">
-      <section class="pie__columna">
-        <h2>GRIFO</h2>
-        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
-        <form class="newsletter" novalidate>
-          <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
-          <button type="submit">SUSCRIBIRME</button>
-        </form>
-        <p class="newsletter-mensaje" role="status"></p>
-      </section>
-      <section class="pie__columna">
-        <h2>EXPLORA</h2>
-        <ul>
-          <li><a href="catalogo.html">Catálogo</a></li>
-          <li><a href="tienda.html">Tienda</a></li>
-          <li><a href="catalogo.html">Marcas</a></li>
-          <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
-        </ul>
-      </section>
-      <section class="pie__columna">
-        <h2>AYUDA</h2>
-        <ul>
-          <li><a href="#">Envíos y devoluciones</a></li>
-          <li><a href="custom.html">Personalización</a></li>
-          <li><a href="#">Preguntas frecuentes</a></li>
-          <li><a href="mailto:hola@grifo.es">Contacto</a></li>
-        </ul>
-      </section>
-      <section class="pie__columna">
-        <h2>CONTACTO</h2>
-        <ul>
-          <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
-          <li>Madrid, España</li>
-          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
-          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></li>
-          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        </ul>
-      </section>
-    </div>
-    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
-    <div class="pie__final">
-      <p class="pie__logo" aria-hidden="true">GRIFO</p>
-      <div class="pie__legal">
-        <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
-        <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
+      <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
+      <div class="pie__final">
+        <p class="pie__logo" aria-hidden="true">GRIFO</p>
+        <div class="pie__legal">
+          <p>
+            © 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad
+            &nbsp;·&nbsp; Cookies
+          </p>
+          <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/comun.js?v=2"></script>
-  <script src="js/api.js"></script>
-  <script src="js/traducciones.js"></script>
-  <script src="js/ficha.js"></script>
-</body>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/comun.js?v=2"></script>
+    <script src="js/api.js"></script>
+    <script src="js/traducciones.js"></script>
+    <script src="js/ficha.js"></script>
+  </body>
 </html>
