@@ -6,7 +6,7 @@ $(function () {
   const ira = (url) => { window.location.href = url; };
   const val = (id) => ($('#' + id).val() || '').trim();
 
-  /* BRIEF: VALIDACIÓN DEL FORMULARIO CON JQUERY */
+  /* VALIDACIÓN DEL FORMULARIO CON JQUERY */
   const reglas = {
     nombre:    (v) => v.length >= 2 ? '' : 'Escribe tu nombre.',
     apellidos: (v) => v.length >= 2 ? '' : 'Escribe tus apellidos.',
@@ -75,7 +75,7 @@ $(function () {
     ira(paginasiguiente);
   });
 
-  /* BRIEF: MENÚ RESPONSIVE CON JQUERY */
+  /* MENÚ RESPONSIVE CON JQUERY */
   const $menu = $('.menumovil');
   const $burger = $('.hamburguesa');
   function cerrarmenu() { $menu.removeClass('menuabierto'); $burger.attr('aria-expanded', false); }

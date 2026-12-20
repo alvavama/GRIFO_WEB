@@ -25,7 +25,7 @@ function guardarestado() {
   history.replaceState(null, "", location.pathname + (consulta ? `?${consulta}` : ""));
 }
 
-/* BRIEF: PETICIÓN A LA API CON FETCH (AL FILTRAR) */
+/* PETICIÓN A LA API CON FETCH  */
 function crearurl() {
   const ids = idsapi(listapacks);
   const params = new URLSearchParams({ page: 1, per_page: porpagina, ids: ids.join(",") });
@@ -72,12 +72,12 @@ async function pedirpacks() {
   return listapacks.filter((pack) => buscarpornombre(pack).some((cerveza) => encontradas.has(cerveza.id)));
 }
 
-/* BRIEF: LIBRERÍA AOS (ANIMACIONES AL BAJAR) */
+/* LIBRERÍA AOS */
 const animar = Boolean(window.AOS);
 if (animar) AOS.init({ duration: 800, easing: "ease-out-cubic", once: false });
 
 /* PINTAR LOS PACKS */
-/* BRIEF: ESTADOS DE CARGA, ERROR Y SIN RESULTADOS */
+/* ESTADOS DE CARGA, ERROR Y SIN RESULTADOS */
 function mostrarestado(nombre) {
   $(".estado").prop("hidden", true);
   if (nombre) $(`#estado${nombre}`).prop("hidden", false);
@@ -121,7 +121,7 @@ async function cargarpacks() {
   }
 }
 
-/* BRIEF: BUSCADOR Y FILTROS CON JQUERY (CADA FILTRO HACE UNA NUEVA PETICIÓN) */
+/* BUSCADOR Y FILTROS CON JQUERY cada filtro hace una nueva petición */
 function marcarfiltros() {
   const elegidas = [];
   $(".opcion").each(function () {

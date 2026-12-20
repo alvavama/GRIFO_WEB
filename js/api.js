@@ -1,4 +1,4 @@
-/* BRIEF: API EXTERNA (PUNKAPI) */
+/* API PUNKAPI */
 const api = "https://punkapi.dev/api/v3";
 const porpagina = 30;
 

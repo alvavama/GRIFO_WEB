@@ -1,5 +1,5 @@
 $(function () {
-  /* BRIEF: MENÚ RESPONSIVE CON JQUERY */
+  /* MENÚ RESPONSIVE CON JQUERY */
   const $boton = $(".hamburguesa");
   const $menu = $("#menumovil");
 
@@ -37,7 +37,7 @@ $(function () {
     else campo.focus();
   });
 
-  /* BRIEF: BOTÓN DESLIZA CON JQUERY */
+  /* BOTÓN DESLIZA CON JQUERY */
   const tiempodesliza = 950;
 
   $(".deslizatienda, .deslizacatalogo").on("click", function (evento) {

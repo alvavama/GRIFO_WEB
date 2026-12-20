@@ -11,7 +11,7 @@ $(function () {
     $("#totalpago").prop("hidden", false).find("strong").text(formatoeuros(calculartotales().total));
   }
 
-  /* BRIEF: MENÚ RESPONSIVE CON JQUERY */
+  /* MENÚ RESPONSIVE CON JQUERY */
   const $menu = $('.menumovil');
   const $burger = $('.hamburguesa');
   function cerrarmenu() {
@@ -26,7 +26,7 @@ $(function () {
   $(window).on('resize', function () { if (window.innerWidth >= 1024) cerrarmenu(); });
   $(document).on('keydown', function (e) { if (e.key === 'Escape') cerrarmenu(); });
 
-  /* BRIEF: ELEGIR MÉTODO DE PAGO CON JQUERY */
+  /* ELEGIR MÉTODO DE PAGO CON JQUERY */
   function mostrarmetodo(valor) {
     $('.metodo').each(function () {
       $(this).toggleClass('metodoactivo', $(this).find('input[name="metodo"]').val() === valor);
@@ -49,7 +49,7 @@ $(function () {
     if (e.key === 'Backspace' && !this.value) $('#mes').trigger('focus');
   });
 
-  /* BRIEF: VALIDACIÓN DE LA TARJETA CON JQUERY */
+  /* VALIDACIÓN DE LA TARJETA CON JQUERY */
   function marcar(campo, texto) {
     $('.error[data-para="' + campo + '"]').text(texto);
     const $campo = campo === 'fecha' ? $('.fecha') : $('#' + campo);

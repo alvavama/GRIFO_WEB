@@ -1,9 +1,9 @@
 $(function () {
 
-  /* BRIEF: LIBRERÍA AOS (ANIMACIONES AL BAJAR) */
+  /* LIBRERÍA AOS */
   AOS.init({ duration: 900, easing: "ease-out-cubic", once: false, offset: 80 });
 
-  /* BRIEF: LIBRERÍA SWIPER (CERVEZAS POPULARES) */
+  /* LIBRERÍA SWIPER*/
   const nombrescervezas = ["PUNK IPA", "WINGMAN", "HAZY JANE"];
   const pasoruleta = [3, 2, 1];
   const $ruleta = $(".ruleta");
@@ -71,7 +71,7 @@ $(function () {
     }).observe(document.getElementById("populares"));
   }
 
-  /* BRIEF: MAPA DE CERVECERÍAS CON JQUERY */
+  /* MAPA DE CERVECERÍAS CON JQUERY */
   const $marco = $(".googlemaps");
   const $items = $(".bar");
 

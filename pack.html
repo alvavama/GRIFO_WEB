@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <!-- BRIEF: CSS con variables, Flexbox, Grid y media queries -->
-  <link rel="stylesheet" href="css/styles.css?v=11">
+
+  <!-- CSS con variables, Flexbox, Grid y media queries -->
+  <link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body class="paginatienda">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- CABECERA -->
+  <!-- header -->
   <header class="cabecera">
     <nav class="menu" aria-label="Principal">
       <ul class="enlaces">
@@ -28,7 +29,7 @@
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </nav>
-    <!-- BRIEF: menú responsive con jQuery -->
+    <!-- menú responsive con jQuery -->
     <ul class="menumovil" id="menumovil">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="catalogo.html">Catálogo</a></li>
@@ -38,7 +39,7 @@
   </header>
 
   <main id="contenido">
-    <!-- BRIEF: estado de pack no encontrado -->
+    <!-- estado de pack no encontrado -->
     <div class="estado" id="estadonoencontrado" hidden>
       <p>¡VAYA! NO HEMOS PODIDO ENCONTRAR ESTE PACK</p>
       <a class="boton" href="tienda.html">Ir a la tienda</a>
@@ -86,7 +87,7 @@
         </section>
 
         <div aria-live="polite">
-          <!-- BRIEF: estados de carga y error -->
+          <!-- estados de carga y error -->
           <div class="estado" id="estadocargando" hidden>
             <p>ABRIENDO EL GRIFO...</p>
             <div class="barra"></div>
@@ -97,7 +98,7 @@
           </div>
         </div>
 
-        <!-- BRIEF: información de la cerveza con los datos de la API -->
+        <!-- información de la cerveza con los datos de la API -->
         <div id="cerveza" hidden>
           <section class="bloque">
             <h2>LA CERVEZA</h2>
@@ -186,7 +187,7 @@
     </div>
   </footer>
 
-  <!-- BRIEF: jQuery desde CDN -->
+  <!--jQuery desde CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/comun.js?v=5"></script>
   <script src="js/api.js?v=2"></script>

@@ -58,7 +58,7 @@ $(function () {
     pintartotales();
   }
 
-  /* BRIEF: CAMBIAR CANTIDAD Y BORRAR CON JQUERY */
+  /* CAMBIAR CANTIDAD Y BORRAR CON JQUERY */
   $('#lineas').on('click', '.menos, .mas', function () {
     const $li = $(this).closest('.producto');
     const pack = carrito.find((p) => p.id === $li.attr('data-id'));
@@ -94,7 +94,7 @@ $(function () {
     pintartotales();
   });
 
-  /* BRIEF: MENÚ RESPONSIVE CON JQUERY */
+  /* MENÚ RESPONSIVE CON JQUERY */
   const $menu = $('.menumovil');
   const $burger = $('.hamburguesa');
   function cerrarmenu() { $menu.removeClass('menuabierto'); $burger.attr('aria-expanded', false); }

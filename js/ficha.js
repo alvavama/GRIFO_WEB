@@ -1,4 +1,4 @@
-/* BRIEF: ESTADOS DE CARGA, ERROR Y NO ENCONTRADA */
+/* ESTADOS DE CARGA, ERROR Y NO ENCONTRADA */
 function mostrarvista(nombre) {
   $('.estado, #ficha').prop('hidden', true);
   $(nombre === 'ficha' ? '#ficha' : `#estado${nombre}`).prop('hidden', false);
@@ -70,7 +70,7 @@ function pintaringredientes(ingredientes) {
   });
 }
 
-/* BRIEF: PETICIÓN A LA API CON FETCH (VISTA DE DETALLE) */
+/* PETICIÓN A LA API CON FETCH*/
 async function cargarficha() {
   const id = Number(new URLSearchParams(location.search).get('id'));
   if (!Number.isInteger(id) || id < 1 || id > 415) {
@@ -93,7 +93,7 @@ async function cargarficha() {
   }
 }
 
-/* BRIEF: ACORDEONES CON JQUERY Y CARRUSELES CON LA LIBRERÍA SWIPER */
+/* ACORDEONES CON JQUERY Y CARRUSELES CON LA LIBRERÍA SWIPER */
 const carruseles = {};
 const slidesvisibles = {
   maridaje: { slidesPerView: 1, breakpoints: { 768: { slidesPerView: 2 } } },

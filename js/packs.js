@@ -481,7 +481,7 @@ function pintarselector() {
   $("#selector").prop("hidden", false);
 }
 
-/* BRIEF: PETICIÓN A LA API CON FETCH Y ESTADOS DE CARGA Y ERROR */
+/* PETICIÓN A LA API CON FETCH Y ESTADOS DE CARGA Y ERROR */
 function mostrarcerveza(nombre) {
   $("#estadocargando, #estadoerror, #cerveza").prop("hidden", true);
   $(nombre === "cerveza" ? "#cerveza" : `#estado${nombre}`).prop("hidden", false);

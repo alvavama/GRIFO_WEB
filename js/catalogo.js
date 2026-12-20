@@ -30,7 +30,7 @@ function guardarestado() {
   );
 }
 
-/* BRIEF: PETICIÓN A LA API CON FETCH (LISTADO) */
+/* PETICIÓN A LA API CON FETCH */
 function crearurl(estado, pagina) {
   const params = new URLSearchParams({ page: pagina, per_page: porpagina });
   const busqueda = limpiartexto(estado.q || "");
@@ -56,7 +56,7 @@ async function pedircervezas(estado, pagina) {
 }
 
 /* PINTAR LAS TARJETAS */
-/* BRIEF: ESTADOS DE CARGA, ERROR Y SIN RESULTADOS */
+/* ESTADOS DE CARGA, ERROR Y SIN RESULTADOS */
 function mostrarestado(nombre) {
   $(".estado").prop("hidden", true);
   if (nombre) $(`#estado${nombre}`).prop("hidden", false);
@@ -116,7 +116,7 @@ async function cargarpagina(numero) {
   }
 }
 
-/* BRIEF: BUSCADOR Y FILTROS CON JQUERY (CADA CAMBIO HACE UNA NUEVA PETICIÓN) */
+/* BUSCADOR Y FILTROS CON JQUERY cada cambio una peticion nueva */
 function marcarfiltros() {
   const elegidas = [];
   $(".opcion").each(function () {
@@ -195,7 +195,8 @@ $("#formbuscador").on("submit", function (evento) {
 
 $(".quitarfiltros").on("click", quitarfiltros);
 $("#reintentar").on("click", () => cargarpagina(pagina));
-/* BRIEF: CARGAR MÁS (NUEVA PETICIÓN A LA API) */
+
+/* CARGAR MÁS nueva peticion */
 $("#cargarmas").on("click", () => cargarpagina(pagina + 1));
 
 /* INICIO */

@@ -1625,7 +1625,7 @@ html:has(.paginainicio, .paginacustom),
   .packs { grid-template-columns: 1fr 1fr; }
 }
 
-/* MEDIA QUERY: ordenador (desde 1024px) */
+/* MEDIA QUERY: desktop (desde 1024px) */
 @media (min-width: 1024px) {
   .portadatienda {
     --pxalto: clamp(0.3 * var(--px), (100vh - 268 * var(--px)) / 684, var(--px));
@@ -1664,7 +1664,7 @@ html:has(.paginainicio, .paginacustom),
   .infopack .botontienda { padding-inline: calc(8 * var(--px)); font-size: max(11px, calc(17 * var(--px))); }
 }
 
-/* ===== 9. FICHA DE PACK (pack.html) ===== */
+/*  FICHA DE PACK*/
 .detalle { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: var(--borde); }
 .izquierdadetalle { display: contents; }
 .volverdetalle {
@@ -1738,7 +1738,7 @@ html:has(.paginainicio, .paginacustom),
   .tramos { font-size: var(--textopequeno); }
 }
 
-/* MEDIA QUERY: ordenador (desde 1024px) */
+/* MEDIA QUERY: desktop (desde 1024px) */
 @media (min-width: 1024px) {
   .detalle { grid-template-columns: 1fr 1fr; }
   .izquierdadetalle { display: grid; align-items: start; border-right: var(--borde); }
@@ -1772,7 +1772,7 @@ html:has(.paginainicio, .paginacustom),
   .tramos { font-size: max(11px, calc(18 * var(--px))); }
 }
 
-/* ===== 10. CUSTOM (custom.html) ===== */
+/*CUSTOM*/
 .volverfijo {
   position: sticky;
   top: var(--altocabecera);
@@ -1958,18 +1958,9 @@ html:has(.paginainicio, .paginacustom),
 .color:has(input:checked) { background: var(--negro); color: var(--amarillo); }
 .color:has(input:checked) .circulocolor { border-color: var(--amarillo); }
 .color:has(input:focus-visible) { outline: 3px solid var(--amarillo); outline-offset: 2px; }
-/* MEDIA QUERY: dispositivos con ratón */
-@media (hover: hover) {
-  .color:hover { background: var(--amarillo); color: var(--negro); }
-  .color:has(input:checked):hover { background: var(--negro); color: var(--amarillo); }
-}
 
-@keyframes estampa {
-  from { opacity: 0; scale: 1.3; }
-  to { opacity: 1; scale: 1; }
-}
 
-/* MEDIA QUERY: ordenador (desde 1024px) */
+/* MEDIA QUERY: desktop (desde 1024px) */
 @media (min-width: 1024px) {
   .volvercustom {
     top: calc(40 * var(--px));
@@ -2037,7 +2028,7 @@ html:has(.paginainicio, .paginacustom),
   .textoanimado { animation: none; }
 }
 
-/* ===== 11. COMPRA (ResumenCompra, datos, metodopago y finalizar) ===== */
+/* COMPRA*/
 /* RESUMEN, DATOS Y PAGO */
 .resumen,
 .datos,
@@ -2341,7 +2332,7 @@ html:has(.paginainicio, .paginacustom),
 .recibo:hover,
 .recibo:focus-visible { background: var(--negro); color: var(--blanco); font-weight: var(--seminegrita); }
 
-/* MEDIA QUERY: ordenador (desde 1024px) */
+/* MEDIA QUERY: desktop (desde 1024px) */
 @media (min-width: 1024px) {
   .totales { width: 85%; margin-left: auto; }
 
@@ -2388,7 +2379,7 @@ html:has(.paginainicio, .paginacustom),
   .botonespago { margin-top: calc(28 * var(--px)); }
 }
 
-/* ===== 12. FOOTER ===== */
+/* FOOTER*/
 .footer {
   overflow: hidden;
   border-bottom: var(--borde);
@@ -2400,7 +2391,7 @@ html:has(.paginainicio, .paginacustom),
   --colorfoco: var(--negro);
 }
 
-/* BRIEF: Grid */
+/*Grid*/
 .columnasfooter { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
 .columnafooter {
   display: flex;
@@ -2487,7 +2478,7 @@ html:has(.paginainicio, .paginacustom),
   .columnafooter:nth-child(odd) { border-right: var(--borde); }
 }
 
-/* MEDIA QUERY: ordenador (desde 1024px) */
+/* MEDIA QUERY: desktop (desde 1024px) */
 @media (min-width: 1024px) {
   .footer {
     font-size: max(14px, calc(24 * var(--px)));

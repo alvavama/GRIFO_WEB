@@ -1,5 +1,5 @@
 $(function () {
-  /* BRIEF: LIBRERÍA AOS (ANIMACIONES AL BAJAR) */
+  /* LIBRERÍA AOS  */
   AOS.init({ duration: 800, easing: "ease-out-cubic", once: false, offset: 80 });
 
   /* BOTÓN VOLVER */
@@ -20,7 +20,7 @@ $(function () {
     }
   });
 
-  /* BRIEF: PERSONALIZACIÓN DE LA CAJA CON JQUERY */
+  /* PERSONALIZACIÓN DE LA CAJA CON JQUERY */
   $(".packcustom").each(function () {
     const $pack = $(this);
     const $packaging = $pack.find(".caja");
