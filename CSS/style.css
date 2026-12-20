@@ -1,3 +1,5 @@
+<<<<<<< Updated upstream
+=======
 
 :root{
 
@@ -13,18 +15,22 @@
   padding: 0;
   background-color:var(--Paperwhite);
 }
- .cabecera {
-  position: fixed;
+.cabecera{
+ position: fixed;
   inset: 0 0 auto;
   z-index: 10;
   height: var(--alto-cabecera);
-  border-bottom: 1px solid var(--negro);
-  background: var(--blanco);
-  color: var(--negro);
+  border-bottom: 1px solid var(--Black);
+  background: var(--Paperwhite);
+  color: var(--Black);
 }
+
 .cabecera :focus-visible,
 .pie :focus-visible,
-.portada :focus-visible { outline-color: var(--negro); }
+.portada :focus-visible {
+  outline-color: var(--Black);
+}
+
 .cabecera__nav {
   display: flex;
   align-items: center;
@@ -32,26 +38,33 @@
   height: 100%;
   padding: 0 var(--margen);
 }
+
 .cabecera__enlaces,
-.boton-nav--custom { display: none; }
+.boton-nav--custom {
+  display: none;
+}
+
 .cabecera__logo {
   font-family: var(--fuente-titulo);
   font-size: 30px;
   font-weight: 800;
   line-height: 1;
 }
+
 .boton-nav {
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--negro);
+  border: 1px solid var(--Black);
 }
+
 .boton-nav:hover,
 .boton-nav:focus-visible,
 .boton-nav[aria-current] {
-  background: var(--negro);
-  color: var(--blanco);
+  background: var(--Black);
+  color: var(--Paperwhite);
   font-weight: 700;
 }
+
 .hamburguesa {
   display: flex;
   align-items: center;
@@ -59,26 +72,39 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--negro);
+  border: 1px solid var(--Black);
   background: none;
-  color: var(--negro);
+  color: var(--Black);
   font-size: 24px;
 }
+
 .menu-movil {
   display: none;
-  border-bottom: 1px solid var(--negro);
-  background: var(--amarillo);
+  border-bottom: 1px solid var(--Black);
+  background: var(--Yellow);
   font-size: 20px;
 }
-.menu-movil--abierto { display: block; }
-.menu-movil li { border-top: 1px solid var(--negro); }
-.menu-movil a { display: block; padding: 16px var(--margen); }
+
+.menu-movil--abierto {
+  display: block;
+}
+
+.menu-movil li {
+  border-top: 1px solid var(--Black);
+}
+
+.menu-movil a {
+  display: block;
+  padding: 16px var(--margen);
+}
+
 .menu-movil a:hover,
 .menu-movil a:focus-visible,
 .menu-movil a[aria-current] {
-  background: var(--negro);
-  color: var(--amarillo);
+  background: var(--Black);
+  color: var(--Yellow);
 }
+
 body{
   font-family:'Times New Roman', Times, serif;
   background-color:var(--Paperwhite);
@@ -192,3 +218,4 @@ border-color: var(--Black);
   border: 1px solid var(--Black);
   color: var(--Black);
 }
+>>>>>>> Stashed changes
