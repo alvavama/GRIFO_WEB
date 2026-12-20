@@ -542,10 +542,93 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   padding: 16px 24px;
   border: 1px solid var(--negro);
   background: var(--amarillo);
+  color: var(--negro);
   font-weight: 700;
+}
+
+/* Cantidad y total: los mismos controles que las fichas de la tienda (tienda.css) */
+.compra { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compra__titulo { margin-bottom: 8px; font-size: 14px; }
+.compra__caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  border: 1px solid var(--negro);
+}
+.compra__total { padding: 0 16px; font-weight: 700; }
+.compra__signo {
+  width: 48px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--negro);
+  font-size: 28px;
+  line-height: 1;
+}
+.compra__signo:hover:not(:disabled) { background: var(--negro); color: var(--amarillo); }
+.compra__signo:disabled { opacity: 0.3; cursor: default; }
+
+/* Aviso de "Añadido al carrito" y cesta con el recuento (copiados de tienda.css).
+   La cesta solo se ve cuando hay algo en el carrito y lleva al resumen */
+.aviso {
+  position: fixed;
+  right: var(--margen);
+  bottom: 116px; /* en móvil, por encima de la cesta */
+  left: var(--margen);
+  z-index: 15;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 16px 24px;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+  color: var(--negro);
+  font-weight: 700;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+.aviso--visible { visibility: visible; opacity: 1; transform: none; }
+.cesta {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9; /* por debajo de la cabecera y del aviso */
+  display: none;
+  width: 68px;
+  height: 68px;
+  padding: 6px;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+}
+.cesta--visible { display: block; }
+.cesta:hover,
+.cesta:focus-visible { background: var(--blanco); }
+.cesta img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.cesta__cantidad {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: 14px;
+  background: var(--negro);
+  color: var(--amarillo);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+.cesta--salto { animation: cesta-salto 0.35s ease-out; }
+@media (min-width: 768px) {
+  .aviso { bottom: 24px; }
 }
 .pack__comprar-texto { font-size: 20px; }
 .pack__comprar-flecha { font-size: 24px; }
@@ -921,6 +1004,11 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   .pack__precio-valor { font-size: calc(48 * var(--u)); }
   .pack__precio-nota { margin-top: calc(-8 * var(--u)); font-size: max(12px, calc(16 * var(--u))); }
   .pack__comprar { padding: calc(21 * var(--u)) calc(34 * var(--u)); }
+  .compra { gap: calc(16 * var(--u)); }
+  .compra__titulo { margin-bottom: calc(8 * var(--u)); font-size: max(12px, calc(16 * var(--u))); }
+  .compra__caja { height: max(40px, calc(56 * var(--u))); }
+  .compra__total { padding: 0 calc(16 * var(--u)); font-size: calc(24 * var(--u)); }
+  .compra__signo { width: max(40px, calc(48 * var(--u))); font-size: max(22px, calc(28 * var(--u))); }
   .pack__comprar-flecha { font-size: calc(30 * var(--u)); }
   .pack__nota { font-size: calc(14 * var(--u)); }
   .personaliza { gap: calc(16 * var(--u)); }
@@ -940,6 +1028,11 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 
 /* ---------- 9. Animaciones (@keyframes) ---------- */
 /* El nombre aparece en la caja como si se estampara */
+/* La cesta salta al añadir un pack (como en la tienda) */
+@keyframes cesta-salto {
+  40% { transform: translateY(-8px) scale(1.12); }
+}
+
 @keyframes estampa {
   from { opacity: 0; scale: 1.3; }
   to { opacity: 1; scale: 1; }
@@ -1016,7 +1109,9 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 
 /* ---------- 10. Movimiento reducido: todo queda quieto y legible ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .packaging__texto--estampa { animation: none; }
+  .packaging__texto--estampa,
+  .cesta--salto { animation: none; }
+  .aviso { transition: none; }
   *,
   *::before,
   *::after {
