@@ -4,6 +4,11 @@ $(function () {
   const nombres = { apple: 'Apple Pay', google: 'Google Pay', bizum: 'Bizum', paypal: 'PayPal' };
   const soloDigitos = (v) => v.replace(/\D/g, '');
 
+  // Total de la cesta, con el envío del país elegido (js/carrito.js)
+  if (leerCarrito().length) {
+    $("#total-pago").prop("hidden", false).find("strong").text(formatoEuros(calcularTotales().total));
+  }
+
   const $menu = $('.menu-movil');
   const $burger = $('.hamburguesa');
   function cerrarMenu() {
@@ -80,6 +85,10 @@ $(function () {
     const metodo = $('input[name="metodo"]:checked').val();
     $mensaje.removeClass('mensaje--error').empty();
 
+    if (!leerCarrito().length) {
+      $mensaje.addClass("mensaje--error").text("Tu carrito está vacío.");
+      return;
+    }
     if (!metodo) {
       $mensaje.addClass('mensaje--error').text('Elige un método de pago.');
       return;
@@ -95,7 +104,8 @@ $(function () {
 
    
     setTimeout(function () {
-      $btn.prop('disabled', false);
+      vaciarCarrito();
+      $btn.hide();
       $mensaje.text('Pedido confirmado. Te hemos enviado el resumen por email.');
     }, 1200);
   });

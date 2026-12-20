@@ -64,9 +64,10 @@ body { background: var(--blanco); color: var(--negro); }
   padding: 6px;
   border: 1px solid var(--negro);
   background: var(--amarillo);
-  pointer-events: none; /* no bloquea los botones que queden debajo */
 }
 .cesta--visible { display: block; }
+.cesta:hover,
+.cesta:focus-visible { background: var(--blanco); }
 .cesta img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .cesta__cantidad {
   position: absolute;

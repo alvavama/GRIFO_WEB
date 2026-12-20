@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/sytyleformulario.css">
+  <link rel="stylesheet" href="css/sytyleformulario.css?v=2">
 </head>
 <body>
 
@@ -39,9 +39,9 @@
     <span class="active"></span><span class="active"></span><span class="active"></span>
   </div>
   <div class="etiq">
-    <span>1. Datos personales</span>
-    <span>2. Resumen de compra</span>
-    <span>3. Metodo de pago</span>
+    <span>1. Resumen de compra</span>
+    <span>2. Datos personales</span>
+    <span>3. Método de pago</span>
   </div>
 
   <section class="rapido" aria-label="Pago rápido">
@@ -124,6 +124,7 @@
       <div class="metodo__panel"><p class="metodo__aviso">Te llevaremos a PayPal para terminar el pago.</p></div>
     </div>
 
+    <p id="total-pago" class="total-pago" hidden>Total a pagar: <strong></strong></p>
     <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
     <button type="submit" class="finalizar">Finalizar compra</button>
   </form>
@@ -178,6 +179,7 @@
 </footer>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/metodo.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/metodo.js?v=2"></script>
 </body>
 </html>
