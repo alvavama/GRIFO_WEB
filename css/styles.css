@@ -508,27 +508,8 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 .pack__comprar-flecha { font-size: 24px; }
 .pack__nota { font-size: 14px; }
 
-/* ---------- Pie (frame FOOTER de Figma) ----------
-   Columnas y textos vienen de catalogo-ficha.css. Aquí solo cambia la
-   última franja: GRIFO pequeño en contorno a la izquierda y el texto
-   legal a la derecha, en la misma fila. */
-.pie { border-bottom: 1px solid var(--negro); }
-.pie__final {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px 24px;
-}
-.pie__final .pie__legal { padding: 0; border: 0; }
-.pie .pie__logo {
-  height: auto;
-  padding: 0;
-  overflow: visible; /* catalogo-ficha.css lo recorta; aquí se ve entero */
-  font-size: 18vw;
-  line-height: 1;
-  text-align: left;
-  translate: 0 0.05em; /* compensa el hueco superior de la fuente: las letras quedan centradas */
-}
+/* ---------- Pie ----------
+   El pie es igual en todas las páginas: está en css/pie.css */
 
 /* ---------- Tablet y móvil (< 1024px) ---------- */
 @media (max-width: 1023px) {
@@ -575,17 +556,6 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     width: 80%;
     height: 72%;
   }
-}
-
-/* Móvil (< 768px): el contenido del pie centrado en horizontal */
-@media (max-width: 767px) {
-  .pie__columna,
-  .pie__final {
-    align-items: center;
-    text-align: center;
-  }
-  .pie .newsletter { width: 100%; }
-  .pie .pie__logo { text-align: center; }
 }
 
 /* ---------- 8. Escritorio ---------- */
@@ -812,19 +782,6 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     padding: calc(16 * var(--u)) calc(26 * var(--u));
     font-size: calc(18 * var(--u));
   }
-
-  /* Pie */
-  .pie__columna { min-height: calc(381 * var(--u)); }
-  .pie__final {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0;
-    height: calc(140 * var(--u));
-    padding: 0 calc(40 * var(--u));
-  }
-  .pie .pie__logo { font-size: calc(118 * var(--u)); }
-  .pie__final .pie__legal { width: calc(858 * var(--u)); }
 
   /* Custom */
   .boton-volver {
