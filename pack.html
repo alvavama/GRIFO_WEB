@@ -8,29 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
-  <!-- Icono del menú: Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <link rel="stylesheet" href="css/tienda.css?v=16">
-  <!-- Pie común a todas las páginas -->
-  <link rel="stylesheet" href="css/pie.css?v=2">
+  <!-- BRIEF: CSS con variables, Flexbox, Grid y media queries -->
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
-<body>
+<body class="paginatienda">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+  <!-- CABECERA -->
   <header class="cabecera">
-    <nav class="cabecera__nav" aria-label="Principal">
-      <ul class="cabecera__enlaces">
-        <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
-        <li><a class="boton-nav" href="tienda.html" aria-current="page">Tienda</a></li>
+    <nav class="menu" aria-label="Principal">
+      <ul class="enlaces">
+        <li><a class="botonmenu" href="catalogo.html">Catálogo</a></li>
+        <li><a class="botonmenu" href="tienda.html" aria-current="page">Tienda</a></li>
       </ul>
-      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
-      <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
-      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <a class="logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+      <a class="botonmenu botoncustom" href="custom.html">Custom</a>
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menumovil" aria-label="Abrir menú">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </nav>
-    <ul class="menu-movil" id="menu-movil">
+    <!-- BRIEF: menú responsive con jQuery -->
+    <ul class="menumovil" id="menumovil">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="catalogo.html">Catálogo</a></li>
       <li><a href="tienda.html" aria-current="page">Tienda</a></li>
@@ -39,84 +38,89 @@
   </header>
 
   <main id="contenido">
-    <div class="estado" id="estado-no-encontrado" hidden>
+    <!-- BRIEF: estado de pack no encontrado -->
+    <div class="estado" id="estadonoencontrado" hidden>
       <p>¡VAYA! NO HEMOS PODIDO ENCONTRAR ESTE PACK</p>
       <a class="boton" href="tienda.html">Ir a la tienda</a>
     </div>
 
-    <!-- El contenido se rellena en js/pack.js -->
+    <!-- FICHA DE PACK -->
     <article class="detalle" id="detalle" hidden>
-      <div class="detalle__izquierda">
-        <a class="boton-pack detalle__volver" id="volver" href="tienda.html">VOLVER</a>
-        <div class="detalle__imagen" id="pack-imagen"></div>
+      <div class="izquierdadetalle">
+        <a class="botontienda volverdetalle" id="volver" href="tienda.html">VOLVER</a>
+        <div class="fotodetalle" id="packimagen"></div>
       </div>
 
-      <div class="detalle__derecha">
-        <h1 class="detalle__nombre" id="pack-nombre" lang="en">Pack</h1>
-        <p class="detalle__descripcion" id="pack-descripcion"></p>
-        <p class="detalle__precio" id="pack-precio"></p>
+      <div class="derechadetalle">
+        <h1 class="nombredetalle" id="packnombre" lang="en">Pack</h1>
+        <p class="textodetalle" id="packdescripcion"></p>
+        <p class="preciodetalle" id="packprecio"></p>
 
-        <div class="compra">
+        <div class="cantidadtotal">
           <div>
-            <p class="compra__titulo" id="titulo-cantidad">Cantidad</p>
-            <div class="compra__caja" role="group" aria-labelledby="titulo-cantidad">
-              <button class="compra__signo" id="menos" type="button" aria-label="Quitar uno">−</button>
+            <p class="titulocantidad" id="titulocantidad">Cantidad</p>
+            <div class="cajacantidad" role="group" aria-labelledby="titulocantidad">
+              <button class="signo" id="menos" type="button" aria-label="Quitar uno">−</button>
               <span id="cantidad" aria-live="polite">1</span>
-              <button class="compra__signo" id="mas" type="button" aria-label="Añadir uno">+</button>
+              <button class="signo" id="mas" type="button" aria-label="Añadir uno">+</button>
             </div>
           </div>
           <div>
-            <p class="compra__titulo">Total</p>
-            <p class="compra__caja" id="total"></p>
+            <p class="titulocantidad">Total</p>
+            <p class="cajacantidad" id="total"></p>
           </div>
-          <button class="compra__boton" id="comprar" type="button">AÑADE AL CARRITO</button>
-          <a class="compra__boton compra__boton--claro" id="personaliza" href="custom.html" hidden>PERSONALIZA TU PACKAGING</a>
+          <button class="botoncomprar" id="comprar" type="button">AÑADE AL CARRITO</button>
+          <a class="botoncomprar botonclaro" id="personaliza" href="custom.html" hidden>PERSONALIZA TU PACKAGING</a>
         </div>
 
+        <!-- QUÉ LLEVA -->
         <section class="bloque">
           <h2>QUÉ LLEVA</h2>
-          <ul id="pack-contenido"></ul>
+          <ul id="packcontenido"></ul>
         </section>
 
+        <!-- ELEGIR CERVEZA -->
         <section class="bloque" id="selector" hidden>
-          <h2 id="titulo-selector">ELIGE UNA CERVEZA DEL PACK</h2>
-          <div class="selector__botones" id="selector-botones" role="group" aria-labelledby="titulo-selector"></div>
+          <h2 id="tituloselector">ELIGE UNA CERVEZA DEL PACK</h2>
+          <div class="botonesselector" id="selectorbotones" role="group" aria-labelledby="tituloselector"></div>
         </section>
 
         <div aria-live="polite">
-          <div class="estado" id="estado-cargando" hidden>
+          <!-- BRIEF: estados de carga y error -->
+          <div class="estado" id="estadocargando" hidden>
             <p>ABRIENDO EL GRIFO...</p>
             <div class="barra"></div>
           </div>
-          <div class="estado" id="estado-error" hidden>
+          <div class="estado" id="estadoerror" hidden>
             <p>No hemos podido cargar los datos de la cerveza</p>
             <button class="boton" id="reintentar" type="button">INTÉNTALO DE NUEVO</button>
           </div>
         </div>
 
+        <!-- BRIEF: información de la cerveza con los datos de la API -->
         <div id="cerveza" hidden>
           <section class="bloque">
             <h2>LA CERVEZA</h2>
-            <p class="cerveza__etiqueta" id="cerveza-etiqueta"></p>
-            <p><strong id="cerveza-eslogan"></strong></p>
-            <p id="cerveza-descripcion"></p>
+            <p class="etiquetacerveza" id="cervezaetiqueta"></p>
+            <p><strong id="cervezaeslogan"></strong></p>
+            <p id="cervezadescripcion"></p>
           </section>
 
           <section class="bloque">
             <h2>CARACTERÍSTICAS</h2>
-            <div class="lineas" id="lineas"></div>
+            <div class="medidores" id="lineas"></div>
           </section>
 
           <section class="bloque">
             <h2>MARIDAJE</h2>
-            <ul class="bloque__lista" id="cerveza-maridaje"></ul>
+            <ul class="listabloque" id="cervezamaridaje"></ul>
           </section>
 
           <section class="bloque">
             <h2>INGREDIENTES</h2>
-            <p><strong>Maltas:</strong> <span id="cerveza-maltas"></span></p>
-            <p><strong>Lúpulos:</strong> <span id="cerveza-lupulos"></span></p>
-            <p><strong id="cerveza-resto-titulo">Levadura:</strong> <span id="cerveza-resto"></span></p>
+            <p><strong>Maltas:</strong> <span id="cervezamaltas"></span></p>
+            <p><strong>Lúpulos:</strong> <span id="cervezalupulos"></span></p>
+            <p><strong id="cervezarestotitulo">Levadura:</strong> <span id="cervezaresto"></span></p>
           </section>
 
         </div>
@@ -124,35 +128,36 @@
     </article>
   </main>
 
+  <!-- AVISO Y CESTA -->
   <p class="aviso" id="aviso" role="status"></p>
-  <!-- El recuento se rellena en js/packs.js -->
   <a class="cesta" id="cesta" href="ResumenCompra.html">
     <img src="img/icono-cesta.png" alt="Ver resumen de compra. En la cesta:" width="1254" height="1254">
-    <span class="cesta__cantidad" id="cesta-cantidad"></span>
+    <span class="numerocesta" id="cestacantidad"></span>
   </a>
 
-  <footer class="pie">
-    <div class="pie__columnas">
-      <section class="pie__columna">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="columnasfooter">
+      <section class="columnafooter">
         <h2>GRIFO</h2>
-        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <p class="textofooter">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
         <form class="newsletter" novalidate>
           <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
           <button type="submit">SUSCRIBIRME</button>
         </form>
-        <p class="newsletter-mensaje" role="status"></p>
+        <p class="mensajenewsletter" role="status"></p>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>EXPLORA</h2>
         <ul>
           <li><a href="catalogo.html">Catálogo</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="catalogo.html">Marcas</a></li>
           <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#sobrenosotros">Sobre nosotros</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>AYUDA</h2>
         <ul>
           <li><a href="#">Envíos y devoluciones</a></li>
@@ -161,7 +166,7 @@
           <li><a href="mailto:hola@grifo.es">Contacto</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>CONTACTO</h2>
         <ul>
           <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
@@ -172,21 +177,21 @@
         </ul>
       </section>
     </div>
-    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
-    <div class="pie__final">
-      <p class="pie__logo" aria-hidden="true">GRIFO</p>
-      <div class="pie__legal">
+    <div class="finalfooter">
+      <p class="logofooter" aria-hidden="true">GRIFO</p>
+      <div class="legal">
         <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
         <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
       </div>
     </div>
   </footer>
 
+  <!-- BRIEF: jQuery desde CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/comun.js?v=2"></script>
-  <script src="js/api.js"></script>
-  <script src="js/traducciones.js"></script>
-  <script src="js/carrito.js?v=3"></script>
-  <script src="js/packs.js?v=17"></script>
+  <script src="js/comun.js?v=5"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/traducciones.js?v=2"></script>
+  <script src="js/carrito.js?v=4"></script>
+  <script src="js/packs.js?v=20"></script>
 </body>
 </html>

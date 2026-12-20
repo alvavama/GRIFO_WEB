@@ -8,33 +8,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
-  <!-- Icono del menú: Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <!-- AOS: animaciones al hacer scroll -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-  <!-- Swiper: carrusel de cervezas populares -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <link rel="stylesheet" href="css/styles.css?v=4">
-  <!-- Pie común a todas las páginas (el de la home) -->
-  <link rel="stylesheet" href="css/pie.css?v=2">
+  <!-- BRIEF: CSS con variables, Flexbox, Grid y media queries -->
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
-<body>
+<body class="paginainicio">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+  <!-- CABECERA -->
   <header class="cabecera">
-    <nav class="cabecera__nav" aria-label="Principal">
-      <ul class="cabecera__enlaces">
-        <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
-        <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+    <nav class="menu" aria-label="Principal">
+      <ul class="enlaces">
+        <li><a class="botonmenu" href="catalogo.html">Catálogo</a></li>
+        <li><a class="botonmenu" href="tienda.html">Tienda</a></li>
       </ul>
-      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
-      <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
-      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <a class="logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+      <a class="botonmenu botoncustom" href="custom.html">Custom</a>
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menumovil" aria-label="Abrir menú">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </nav>
-    <ul class="menu-movil" id="menu-movil">
+    <!-- BRIEF: menú responsive con jQuery -->
+    <ul class="menumovil" id="menumovil">
       <li><a href="index.html" aria-current="page">Inicio</a></li>
       <li><a href="catalogo.html">Catálogo</a></li>
       <li><a href="tienda.html">Tienda</a></li>
@@ -44,85 +41,79 @@
 
   <main id="contenido">
 
-    <!-- =============== HERO (animación con @keyframes en css/styles.css) =============== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="herotitulo">
 
-      <!-- Panel negro: NEW IN + caja con la propuesta -->
-      <div class="hero__negro">
-        <h1 class="hero__titulo titulo-grande" id="hero-titulo">
-          <span class="sr-only">GRIFO × BrewDog: </span>
-          <span class="hero__titulo-texto">NEW IN</span>
+      <div class="heronegro">
+        <h1 class="titulohero titulogrande" id="herotitulo">
+          <span class="oculto">GRIFO × BrewDog: </span>
+          <span class="newin">NEW IN</span>
         </h1>
 
-        <div class="hero__caja">
-          <div class="hero__texto">
-            <p class="hero__lema">Dos casas, un mismo grifo.</p>
-            <p class="hero__parrafo">Del 01/01 al 28/01 de 2027, GRIFO y BrewDog se juntan en Madrid para servir algo que no vas a encontrar en ningún otro sitio. Durante 4 semanas, cervezas de edición limitada, packs personalizados y barra compartida. Cuando se acaba, se acaba.</p>
+        <div class="cajahero">
+          <div class="textohero">
+            <p class="lemahero">Dos casas, un mismo grifo.</p>
+            <p class="parrafohero">Del 01/01 al 28/01 de 2027, GRIFO y BrewDog se juntan en Madrid para servir algo que no vas a encontrar en ningún otro sitio. Durante 4 semanas, cervezas de edición limitada, packs personalizados y barra compartida. Cuando se acaba, se acaba.</p>
           </div>
-          <a class="hero__boton boton-amarillo" href="custom.html">Pruébala</a>
+          <a class="botonhero botonamarillo" href="custom.html">Pruébala</a>
         </div>
       </div>
 
-      <!-- Panel BREWDOG: se descubre con la animación -->
-      <div class="hero__brewdog">
-        <span class="linea linea--v" aria-hidden="true"></span>
+      <div class="herobrewdog">
+        <span class="raya rayavertical" aria-hidden="true"></span>
 
-        <p class="hero__marca titulo-grande" aria-hidden="true">
-          <span class="hero__vertical">BREWDOG</span>
+        <p class="marcahero titulogrande" aria-hidden="true">
+          <span class="vertical">BREWDOG</span>
         </p>
 
-        <!-- Las tres latas miden lo mismo y quedan a la misma distancia entre sí y de los bordes -->
-        <div class="hero__latas">
-          <img class="hero__lata hero__lata--1" src="img/home-hero-lata-1.webp" alt="Lata de BrewDog Cold Beer" width="288" height="669">
-          <img class="hero__lata hero__lata--2" src="img/home-hero-lata-2.webp" alt="Lata de BrewDog Wingman Session IPA" width="146" height="384">
-          <img class="hero__lata hero__lata--3" src="img/home-hero-lata-3.webp" alt="Lata de BrewDog Punk IPA" width="180" height="423">
+        <div class="latas">
+          <img class="lata lata1" src="img/home-hero-lata-1.webp" alt="Lata de BrewDog Cold Beer" width="288" height="669">
+          <img class="lata lata2" src="img/home-hero-lata-2.webp" alt="Lata de BrewDog Wingman Session IPA" width="146" height="384">
+          <img class="lata lata3" src="img/home-hero-lata-3.webp" alt="Lata de BrewDog Punk IPA" width="180" height="423">
         </div>
       </div>
     </section>
 
-    <!-- =============== CERVEZAS POPULARES =============== -->
-    <section class="populares" id="populares" aria-labelledby="populares-titulo">
-      <h2 class="populares__titulo titulo-grande" id="populares-titulo" data-aos="fade-up">CERVEZAS POPULARES</h2>
+    <!-- CERVEZAS POPULARES -->
+    <section class="populares" id="populares" aria-labelledby="popularestitulo">
+      <h2 class="titulopopulares titulogrande" id="popularestitulo" data-aos="fade-up">CERVEZAS POPULARES</h2>
 
-      <div class="populares__cuerpo">
-        <!-- Carrusel de latas con Swiper (js/home.js).
-             Estilo y graduación: los mismos que en la tienda (PunkAPI y js/packs.js) -->
-        <div class="populares__fotos swiper" aria-label="Cervezas populares">
+      <div class="cuerpopopulares">
+        <!-- BRIEF: carrusel con la librería Swiper -->
+        <div class="fotospopulares swiper" aria-label="Cervezas populares">
           <div class="swiper-wrapper">
             <article class="cerveza swiper-slide" aria-label="Punk IPA">
-              <img class="cerveza__img cerveza__img--punk" src="img/home-lata-punk-ipa.webp" alt="Lata de BrewDog Punk IPA" width="1200" height="1200">
-              <div class="cerveza__ficha">
-                <p class="cerveza__estilo">IPA</p>
-                <p class="cerveza__abv">| 5,6% ABV |</p>
-                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Punk IPA</span></a>
+              <img class="fotocerveza latapunk" src="img/home-lata-punk-ipa.webp" alt="Lata de BrewDog Punk IPA" width="1200" height="1200">
+              <div class="datoscerveza">
+                <p class="estilocerveza">IPA</p>
+                <p class="gradoscerveza">| 5,6% ABV |</p>
+                <a class="botonir botonamarillo" href="catalogo.html">Ir<span class="oculto"> a Punk IPA</span></a>
               </div>
             </article>
             <article class="cerveza swiper-slide" aria-label="Wingman">
-              <img class="cerveza__img cerveza__img--wingman" src="img/home-lata-wingman.webp" alt="Lata de BrewDog Wingman" width="800" height="800">
-              <div class="cerveza__ficha">
-                <p class="cerveza__estilo">Session IPA</p>
-                <p class="cerveza__abv">| 4,3% ABV |</p>
-                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Wingman</span></a>
+              <img class="fotocerveza latawingman" src="img/home-lata-wingman.webp" alt="Lata de BrewDog Wingman" width="800" height="800">
+              <div class="datoscerveza">
+                <p class="estilocerveza">Session IPA</p>
+                <p class="gradoscerveza">| 4,3% ABV |</p>
+                <a class="botonir botonamarillo" href="catalogo.html">Ir<span class="oculto"> a Wingman</span></a>
               </div>
             </article>
             <article class="cerveza swiper-slide" aria-label="Hazy Jane">
-              <img class="cerveza__img cerveza__img--hazy" src="img/home-lata-hazy-jane.webp" alt="Lata de BrewDog Double Hazy Jane" width="800" height="800">
-              <div class="cerveza__ficha">
-                <p class="cerveza__estilo">New England IPA</p>
-                <p class="cerveza__abv">| 7,2% ABV |</p>
-                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Hazy Jane</span></a>
+              <img class="fotocerveza latahazy" src="img/home-lata-hazy-jane.webp" alt="Lata de BrewDog Double Hazy Jane" width="800" height="800">
+              <div class="datoscerveza">
+                <p class="estilocerveza">New England IPA</p>
+                <p class="gradoscerveza">| 7,2% ABV |</p>
+                <a class="botonir botonamarillo" href="catalogo.html">Ir<span class="oculto"> a Hazy Jane</span></a>
               </div>
             </article>
           </div>
 
-          <!-- Puntos de posición: Swiper los crea dentro de este contenedor -->
           <div class="puntos" role="group" aria-label="Elegir cerveza"></div>
         </div>
 
-        <!-- Nombre + descripción -->
-        <div class="populares__info">
-          <div class="populares__cabecera">
-            <h3 class="nombres titulo-grande" aria-live="polite" aria-label="PUNK IPA">
+        <div class="infopopulares">
+          <div class="cabecerapopulares">
+            <h3 class="nombres titulogrande" aria-live="polite" aria-label="PUNK IPA">
               <span class="ruleta" style="--paso: 3">
                 <span aria-hidden="true">PUNK IPA</span>
                 <span aria-hidden="true">HAZY JANE</span>
@@ -134,125 +125,124 @@
 
           <div class="textos">
             <p data-texto="0">La cerveza con la que empezó todo, pero no como la conoces. Nuestra cerveza insignia renace… con muchísimo más lúpulo. Lúpulos frescos y un proceso de elaboración renovado dan como resultado una IPA más ligera, más atrevida y más luminosa: la evolución perfecta de la cerveza artesanal más vendida de Reino Unido.</p>
-            <p data-texto="1" class="texto--oculto">Un marco de una IPA de sesión, este es un viaje suave de frutas tropicales suaves, notas de pino y un fuerte aroma cítrico. Refrescante, infinitamente bebible y con una altitud de alcohol constante del 4,3 %, querrás mantener a Wingman a tu lado toda la noche. Preparar el control de tierra. Refresco entrante.</p>
-            <p data-texto="2" class="texto--oculto">Nueva Inglaterra desatonicó. Esta máquina de frutas de IPA contiene todo el sabor, pero menos el alcohol. Notas de piña, mango, fruta de hueso y un toque de mandarina para mezclarlo. Elaborado con avena y trigo y dejado sin filtrar para un golpe suave y jugoso.</p>
+            <p data-texto="1" class="textooculto">Un marco de una IPA de sesión, este es un viaje suave de frutas tropicales suaves, notas de pino y un fuerte aroma cítrico. Refrescante, infinitamente bebible y con una altitud de alcohol constante del 4,3 %, querrás mantener a Wingman a tu lado toda la noche. Preparar el control de tierra. Refresco entrante.</p>
+            <p data-texto="2" class="textooculto">Nueva Inglaterra desatonicó. Esta máquina de frutas de IPA contiene todo el sabor, pero menos el alcohol. Notas de piña, mango, fruta de hueso y un toque de mandarina para mezclarlo. Elaborado con avena y trigo y dejado sin filtrar para un golpe suave y jugoso.</p>
           </div>
 
-          <span class="linea linea--h" aria-hidden="true"></span>
+          <span class="raya rayahorizontal" aria-hidden="true"></span>
         </div>
       </div>
     </section>
 
-    <!-- =============== SOBRE NOSOTROS =============== -->
-    <section class="nosotros" id="sobre-nosotros" aria-labelledby="nosotros-titulo">
-      <p class="nosotros__grifo titulo-grande" data-aos="fade-up">GRIFO</p>
-      <p class="nosotros__lema" data-aos="fade-up">nace de una premisa simple: “la buena cerveza merece ser entendida”.</p>
+    <!-- SOBRE NOSOTROS -->
+    <section class="nosotros" id="sobrenosotros" aria-labelledby="nosotrostitulo">
+      <p class="grifonosotros titulogrande" data-aos="fade-up">GRIFO</p>
+      <p class="lemanosotros" data-aos="fade-up">nace de una premisa simple: “la buena cerveza merece ser entendida”.</p>
 
-      <div class="fotolibro">
-        <img class="fotolibro__1" src="img/home-nosotros-1.webp" alt="" style="--i: 4" width="2400" height="1106">
-        <img class="fotolibro__2" src="img/home-nosotros-2.webp" alt="" style="--i: 3" width="1044" height="934">
-        <img class="fotolibro__3" src="img/home-nosotros-3.webp" alt="" style="--i: 2" width="736" height="913">
-        <img class="fotolibro__4" src="img/home-nosotros-4.webp" alt="" style="--i: 1" width="736" height="1104">
-        <img class="fotolibro__5" src="img/home-nosotros-5.webp" alt="Barra de GRIFO con latas de cerveza artesana" style="--i: 0" width="800" height="1200">
-        <p class="fotolibro__marca titulo-grande texto-contorno" style="--contorno: #ffef3b" aria-hidden="true">GRIFO</p>
+      <div class="fotosnosotros">
+        <img class="foto1" src="img/home-nosotros-1.webp" alt="" style="--i: 4" width="2400" height="1106">
+        <img class="foto2" src="img/home-nosotros-2.webp" alt="" style="--i: 3" width="1044" height="934">
+        <img class="foto3" src="img/home-nosotros-3.webp" alt="" style="--i: 2" width="736" height="913">
+        <img class="foto4" src="img/home-nosotros-4.webp" alt="" style="--i: 1" width="736" height="1104">
+        <img class="foto5" src="img/home-nosotros-5.webp" alt="Barra de GRIFO con latas de cerveza artesana" style="--i: 0" width="800" height="1200">
+        <p class="logofotos titulogrande textocontorno" style="--contorno: #ffef3b" aria-hidden="true">GRIFO</p>
       </div>
 
-      <span class="linea linea--v" aria-hidden="true"></span>
+      <span class="raya rayavertical" aria-hidden="true"></span>
 
-      <div class="quienes" data-aos="fade-up">
-        <h3 class="quienes__titulo">QUIÉNES SOMOS</h3>
+      <div class="quienessomos" data-aos="fade-up">
+        <h3 class="tituloquienes">QUIÉNES SOMOS</h3>
         <hr>
         <p>Somos un punto de encuentro para quienes entienden la cerveza como algo más que una bebida.</p>
         <p>Investigamos, catamos y compartimos información rigurosa sobre estilos, procesos, ingredientes y tendencias, pensada para cerveceros, profesionales y aficionados exigentes.</p>
         <p>Además, distribuimos una selección muy cuidada de marcas en las que creemos: pocas, pero elegidas por su calidad, su carácter y la historia que hay detrás de cada lata.</p>
       </div>
 
-      <span class="linea linea--h" aria-hidden="true"></span>
-      <h2 class="nosotros__titulo titulo-grande" id="nosotros-titulo" data-aos="fade-up">SOBRE NOSOTROS</h2>
+      <span class="raya rayahorizontal" aria-hidden="true"></span>
+      <h2 class="titulonosotros titulogrande" id="nosotrostitulo" data-aos="fade-up">SOBRE NOSOTROS</h2>
     </section>
 
-    <!-- =============== MAPA DE CERVECERÍAS =============== -->
-    <section class="mapa-seccion" id="cervecerias" aria-labelledby="mapa-titulo">
-      <div class="mapa-seccion__cabecera" data-aos="fade-up">
-        <h2 class="mapa-seccion__titulo titulo-grande" id="mapa-titulo">CERVECERÍAS EN MADRID</h2>
-        <p class="mapa-seccion__subtitulo">Nuestra ruta de cervecerías de interés</p>
+    <!-- MAPA DE CERVECERÍAS -->
+    <section class="seccionmapa" id="cervecerias" aria-labelledby="mapatitulo">
+      <div class="cabeceramapa" data-aos="fade-up">
+        <h2 class="titulomapa titulogrande" id="mapatitulo">CERVECERÍAS EN MADRID</h2>
+        <p class="subtitulomapa">Nuestra ruta de cervecerías de interés</p>
       </div>
 
-      <div class="mapa-seccion__cuerpo">
-        <!-- MAPA: iframe de Google Maps con la cervecería activa (sin clave de API) -->
+      <div class="cuerpomapa">
         <div class="mapa">
-          <iframe class="mapa__iframe" src="https://maps.google.com/maps?q=F%C3%A1brica%20Maravillas%2C%20Calle%20de%20Valverde%2029%2C%20Madrid&amp;z=16&amp;hl=es&amp;output=embed" title="Mapa de Google: Fábrica Maravillas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe class="googlemaps" src="https://maps.google.com/maps?q=F%C3%A1brica%20Maravillas%2C%20Calle%20de%20Valverde%2029%2C%20Madrid&amp;z=16&amp;hl=es&amp;output=embed" title="Mapa de Google: Fábrica Maravillas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
 
-        <!-- LISTADO -->
-        <div class="listado-cervecerias">
+        <div class="listabares">
           <ul>
             <li data-aos="fade-left">
-              <button class="cerveceria cerveceria--activa" type="button" data-q="Fábrica Maravillas, Calle de Valverde 29, Madrid" aria-pressed="true">
-                <span class="cerveceria__cabecera"><span>01</span><span class="cerveceria__nombre">FÁBRICA MARAVILLAS</span></span>
-                <span class="cerveceria__barrio">Malasaña</span>
-                <span class="cerveceria__desc">Fábrica y taproom con cerveza recién hecha.</span>
+              <button class="bar baractivo" type="button" data-q="Fábrica Maravillas, Calle de Valverde 29, Madrid" aria-pressed="true">
+                <span class="titulobar"><span>01</span><span class="nombrebar">FÁBRICA MARAVILLAS</span></span>
+                <span class="barriobar">Malasaña</span>
+                <span class="textobar">Fábrica y taproom con cerveza recién hecha.</span>
               </button>
             </li>
             <li data-aos="fade-left" data-aos-delay="100">
-              <button class="cerveceria" type="button" data-q="Cervecería Santa Bárbara, Plaza de Santa Bárbara, Madrid" aria-pressed="false">
-                <span class="cerveceria__cabecera"><span>02</span><span class="cerveceria__nombre">SANTA BÁRBARA</span></span>
-                <span class="cerveceria__barrio">Alonso Martínez</span>
-                <span class="cerveceria__desc">Clásica cervecería madrileña de toda la vida.</span>
+              <button class="bar" type="button" data-q="Cervecería Santa Bárbara, Plaza de Santa Bárbara, Madrid" aria-pressed="false">
+                <span class="titulobar"><span>02</span><span class="nombrebar">SANTA BÁRBARA</span></span>
+                <span class="barriobar">Alonso Martínez</span>
+                <span class="textobar">Clásica cervecería madrileña de toda la vida.</span>
               </button>
             </li>
             <li data-aos="fade-left" data-aos-delay="200">
-              <button class="cerveceria" type="button" data-q="Beer Station, Cuesta de Santo Domingo, Madrid" aria-pressed="false">
-                <span class="cerveceria__cabecera"><span>03</span><span class="cerveceria__nombre">BEER STATION</span></span>
-                <span class="cerveceria__barrio">Santo Domingo</span>
-                <span class="cerveceria__desc">Tienda y barra con cientos de referencias.</span>
+              <button class="bar" type="button" data-q="Beer Station, Cuesta de Santo Domingo, Madrid" aria-pressed="false">
+                <span class="titulobar"><span>03</span><span class="nombrebar">BEER STATION</span></span>
+                <span class="barriobar">Santo Domingo</span>
+                <span class="textobar">Tienda y barra con cientos de referencias.</span>
               </button>
             </li>
             <li data-aos="fade-left" data-aos-delay="300">
-              <button class="cerveceria" type="button" data-q="Irreale, La Latina, Madrid" aria-pressed="false">
-                <span class="cerveceria__cabecera"><span>04</span><span class="cerveceria__nombre">IRREALE</span></span>
-                <span class="cerveceria__barrio">La Latina</span>
-                <span class="cerveceria__desc">Grifos rotativos de artesanas europeas.</span>
+              <button class="bar" type="button" data-q="Irreale, La Latina, Madrid" aria-pressed="false">
+                <span class="titulobar"><span>04</span><span class="nombrebar">IRREALE</span></span>
+                <span class="barriobar">La Latina</span>
+                <span class="textobar">Grifos rotativos de artesanas europeas.</span>
               </button>
             </li>
             <li data-aos="fade-left" data-aos-delay="400">
-              <button class="cerveceria" type="button" data-q="El Pedal, Calle de Argumosa, Lavapiés, Madrid" aria-pressed="false">
-                <span class="cerveceria__cabecera"><span>05</span><span class="cerveceria__nombre">EL PEDAL</span></span>
-                <span class="cerveceria__barrio">Lavapiés</span>
-                <span class="cerveceria__desc">Bar de barrio con artesanas nacionales.</span>
+              <button class="bar" type="button" data-q="El Pedal, Calle de Argumosa, Lavapiés, Madrid" aria-pressed="false">
+                <span class="titulobar"><span>05</span><span class="nombrebar">EL PEDAL</span></span>
+                <span class="barriobar">Lavapiés</span>
+                <span class="textobar">Bar de barrio con artesanas nacionales.</span>
               </button>
             </li>
           </ul>
-          <div class="listado-cervecerias__pie">
-            <button class="ver-todas boton-amarillo" type="button">VER TODAS LAS CERVECERÍAS →</button>
+          <div class="finalbares">
+            <button class="vertodas botonamarillo" type="button">VER TODAS LAS CERVECERÍAS →</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie">
-    <div class="pie__columnas">
-      <section class="pie__columna">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="columnasfooter">
+      <section class="columnafooter">
         <h2>GRIFO</h2>
-        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <p class="textofooter">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
         <form class="newsletter" novalidate>
           <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
           <button type="submit">SUSCRIBIRME</button>
         </form>
-        <p class="newsletter-mensaje" role="status"></p>
+        <p class="mensajenewsletter" role="status"></p>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>EXPLORA</h2>
         <ul>
           <li><a href="catalogo.html">Catálogo</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="catalogo.html">Marcas</a></li>
           <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#sobrenosotros">Sobre nosotros</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>AYUDA</h2>
         <ul>
           <li><a href="#">Envíos y devoluciones</a></li>
@@ -261,7 +251,7 @@
           <li><a href="mailto:hola@grifo.es">Contacto</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>CONTACTO</h2>
         <ul>
           <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
@@ -272,20 +262,22 @@
         </ul>
       </section>
     </div>
-    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
-    <div class="pie__final">
-      <p class="pie__logo" aria-hidden="true">GRIFO</p>
-      <div class="pie__legal">
+    <div class="finalfooter">
+      <p class="logofooter" aria-hidden="true">GRIFO</p>
+      <div class="legal">
         <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
         <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
       </div>
     </div>
   </footer>
 
+  <!-- BRIEF: jQuery desde CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- BRIEF: librería AOS (animaciones al bajar) -->
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <!-- BRIEF: librería Swiper (carruseles) -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/comun.js?v=2"></script>
-  <script src="js/home.js?v=2"></script>
+  <script src="js/comun.js?v=5"></script>
+  <script src="js/home.js?v=4"></script>
 </body>
 </html>

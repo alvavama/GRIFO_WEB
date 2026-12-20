@@ -8,25 +8,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/sytyleformulario.css?v=15">
-  <!-- Pie común a todas las páginas -->
-  <link rel="stylesheet" href="css/pie.css?v=2">
+  <!-- BRIEF: CSS con variables, Flexbox, Grid y media queries -->
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
-<body>
+<body class="paginacompra">
 
+<!-- CABECERA -->
 <header class="cabecera">
-  <nav class="cabecera__nav" aria-label="Principal">
-    <ul class="cabecera__enlaces">
-      <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
-      <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+  <nav class="menu" aria-label="Principal">
+    <ul class="enlaces">
+      <li><a class="botonmenu" href="catalogo.html">Catálogo</a></li>
+      <li><a class="botonmenu" href="tienda.html">Tienda</a></li>
     </ul>
-    <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
-    <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
-    <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+    <a class="logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+    <a class="botonmenu botoncustom" href="custom.html">Custom</a>
+    <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menumovil" aria-label="Abrir menú">
       <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
   </nav>
-  <ul class="menu-movil" id="menu-movil">
+  <!-- BRIEF: menú responsive con jQuery -->
+  <ul class="menumovil" id="menumovil">
     <li><a href="index.html">Inicio</a></li>
     <li><a href="catalogo.html">Catálogo</a></li>
     <li><a href="tienda.html">Tienda</a></li>
@@ -34,56 +35,60 @@
   </ul>
 </header>
 
+<!-- RESUMEN DE COMPRA -->
 <main class="resumen">
-  <h1 class="pago-titulo">Resumen</h1>
+  <h1 class="titulocompra">Resumen</h1>
 
   <div class="pasos" aria-hidden="true">
-    <span class="active"></span><span></span><span></span>
+    <span class="pasoactivo"></span><span></span><span></span>
   </div>
-  <div class="etiq">
+  <div class="nombrespasos">
     <span>1. Resumen de compra</span>
     <span>2. Datos personales</span>
     <span>3. Método de pago</span>
   </div>
 
+  <!-- CARRITO VACÍO -->
   <div id="vacio" class="vacio" hidden>
     <p>Tu carrito está vacío. Echa un vistazo a la tienda y vuelve cuando quieras.</p>
-    <a class="boton" href="tienda.html">Ir a la tienda</a>
+    <a class="botoncompra" href="tienda.html">Ir a la tienda</a>
   </div>
 
+  <!-- PRODUCTOS -->
   <section id="carrito" aria-label="Tu pedido" hidden>
-    <div class="lineas__cabecera" aria-hidden="true">
+    <div class="titulosproductos" aria-hidden="true">
       <span>Producto</span><span>Cantidad</span><span>Precio</span><span>Subtotal</span><span></span>
     </div>
-    <!-- Los packs se pintan en js/resumen.js -->
-    <ul id="lineas" class="lineas"></ul>
+    <ul id="lineas" class="listaproductos"></ul>
 
-    <div class="resumen__pie">
-      <form id="form-cupon" class="cupon" novalidate>
+    <div class="finalresumen">
+      <!-- CUPÓN -->
+      <form id="formcupon" class="cupon" novalidate>
         <h2>¿Tienes un cupón?</h2>
         <p>Agrega el código del cupón para un descuento.</p>
-        <div class="cupon__campo">
+        <div class="campocupon">
           <input id="cupon" type="text" aria-label="Código del cupón" placeholder="Código" autocomplete="off">
           <button type="submit">Aplicar</button>
         </div>
-        <p id="cupon-msg" class="cupon__msg" role="status"></p>
+        <p id="cuponmensaje" class="mensajecupon" role="status"></p>
       </form>
 
-      <div class="resumen__totales">
-        <dl class="desglose">
-          <div class="desglose__fila"><dt>Subtotal</dt><dd id="t-subtotal"></dd></div>
-          <div class="desglose__fila" id="f-desc" hidden><dt>Descuento</dt><dd id="t-desc"></dd></div>
-          <div class="desglose__fila"><dt><label><input type="radio" name="envio" value="nacional"> Envío nacional</label></dt><dd id="t-nac"></dd></div>
-          <div class="desglose__fila"><dt><label><input type="radio" name="envio" value="internacional"> Envío internacional</label></dt><dd id="t-int"></dd></div>
-          <div class="desglose__fila desglose__fila--iva"><dt>Impuestos</dt><dd id="t-iva"></dd></div>
+      <!-- TOTALES -->
+      <div class="totales">
+        <dl class="precios">
+          <div class="filaprecio"><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div class="filaprecio" id="filadescuento" hidden><dt>Descuento</dt><dd id="descuento"></dd></div>
+          <div class="filaprecio"><dt><label><input type="radio" name="envio" value="nacional"> Envío nacional</label></dt><dd id="envionacional"></dd></div>
+          <div class="filaprecio"><dt><label><input type="radio" name="envio" value="internacional"> Envío internacional</label></dt><dd id="enviointernacional"></dd></div>
+          <div class="filaprecio filaiva"><dt>Impuestos</dt><dd id="iva"></dd></div>
         </dl>
         <div class="total" aria-live="polite">
-          <p class="total__titulo">Total</p>
-          <p class="total__valor" id="t-total"></p>
+          <p class="titulototal">Total</p>
+          <p class="numerototal" id="totalfinal"></p>
         </div>
         <div class="acciones">
-          <a class="boton" href="custom.html">Personaliza tu pack</a>
-          <a class="boton" href="datos.html" id="continuar">Continuar</a>
+          <a class="botoncompra" href="custom.html">Personaliza tu pack</a>
+          <a class="botoncompra" href="datos.html" id="continuar">Continuar</a>
         </div>
       </div>
     </div>
@@ -91,28 +96,29 @@
   </section>
 </main>
 
-  <footer class="pie">
-    <div class="pie__columnas">
-      <section class="pie__columna">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="columnasfooter">
+      <section class="columnafooter">
         <h2>GRIFO</h2>
-        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <p class="textofooter">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
         <form class="newsletter" novalidate>
           <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
           <button type="submit">SUSCRIBIRME</button>
         </form>
-        <p class="newsletter-mensaje" role="status"></p>
+        <p class="mensajenewsletter" role="status"></p>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>EXPLORA</h2>
         <ul>
           <li><a href="catalogo.html">Catálogo</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="catalogo.html">Marcas</a></li>
           <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#sobrenosotros">Sobre nosotros</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>AYUDA</h2>
         <ul>
           <li><a href="#">Envíos y devoluciones</a></li>
@@ -121,7 +127,7 @@
           <li><a href="mailto:hola@grifo.es">Contacto</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>CONTACTO</h2>
         <ul>
           <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
@@ -132,18 +138,18 @@
         </ul>
       </section>
     </div>
-    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
-    <div class="pie__final">
-      <p class="pie__logo" aria-hidden="true">GRIFO</p>
-      <div class="pie__legal">
+    <div class="finalfooter">
+      <p class="logofooter" aria-hidden="true">GRIFO</p>
+      <div class="legal">
         <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
         <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
       </div>
     </div>
   </footer>
 
+<!-- BRIEF: jQuery desde CDN -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/carrito.js?v=3"></script>
-<script src="js/resumen.js?v=5"></script>
+<script src="js/carrito.js?v=4"></script>
+<script src="js/resumen.js?v=7"></script>
 </body>
 </html>

@@ -1,8 +1,5 @@
-/* =========================================================
-   TRADUCCIONES AL ESPAÑOL de los textos de PunkAPI
-   La clave es el id de la cerveza. Si falta una, la ficha muestra el inglés.
-   ========================================================= */
-const TRADUCCIONES = {
+/* TEXTOS DE LAS CERVEZAS EN ESPAÑOL */
+const textosespanol = {
   1: {
     eslogan: "Clásico posmoderno. Punzante. Tropical. Lupulado.",
     descripcion: "Nuestra cerveza insignia, la que puso en marcha la revolución de la cerveza artesana. Es la versión original de James y Martin de una IPA americana, subvertida con contundentes lúpulos de Nueva Zelanda. Capas de lúpulos del nuevo mundo crean un auténtico alboroto de pomelo, piña y lichi antes de un final amargo y punzante que hace fruncir los labios.",
@@ -2495,8 +2492,8 @@ const TRADUCCIONES = {
   }
 };
 
-// Solo los ingredientes con traducción clara; el resto son nombres propios
-const INGREDIENTES_ES = {
+/* INGREDIENTES EN ESPAÑOL */
+const ingredienteses = {
   "Acidulated Malt": "Malta acidulada",
   "Acidulated Malt for kettle souring": "Malta acidulada (para acidificar)",
   "Amber": "Malta ámbar",

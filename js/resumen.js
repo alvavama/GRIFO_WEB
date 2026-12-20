@@ -1,123 +1,119 @@
-/* =========================================================
-   RESUMEN DE COMPRA: pinta la cesta de la tienda
-   Necesita jQuery y js/carrito.js
-   ========================================================= */
 $(function () {
-  let carrito = leerCarrito();
+  let carrito = leercarrito();
 
-  /* ---------- Pintar ---------- */
-  function crearLinea(pack) {
+  /* PRODUCTOS Y TOTALES */
+  function crearlinea(pack) {
     const $li = $(
-      '<li class="linea">' +
-        '<div class="linea__producto">' +
-          '<div class="linea__foto"></div>' +
-          '<div><h2 class="linea__nombre" lang="en"></h2><p class="linea__estilo"></p></div>' +
+      '<li class="producto">' +
+        '<div class="infoproducto">' +
+          '<div class="fotoproducto"></div>' +
+          '<div><h2 class="nombreproducto" lang="en"></h2><p class="latasproducto"></p></div>' +
         '</div>' +
         '<div class="cantidad">' +
           '<button type="button" class="menos"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>' +
-          '<output class="cantidad__valor" aria-live="polite"></output>' +
+          '<output class="numeroproducto" aria-live="polite"></output>' +
           '<button type="button" class="mas"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>' +
         '</div>' +
-        '<p class="linea__precio"></p>' +
-        '<p class="linea__subtotal"></p>' +
+        '<p class="precioproducto"></p>' +
+        '<p class="subtotalproducto"></p>' +
         '<button type="button" class="borrar"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>' +
       '</li>'
     ).attr('data-id', pack.id);
 
-    $li.find('.linea__foto').append($('<img>').attr({ src: pack.imagen, alt: '' }));
-    $li.find('.linea__nombre').text(pack.nombre);
-    $li.find('.linea__estilo').text(pack.latas ? pack.latas + ' latas' : '');
-    $li.find('.linea__precio').text(formatoEuros(pack.precio) + '/Und');
+    $li.find('.fotoproducto').append($('<img>').attr({ src: pack.imagen, alt: '' }));
+    $li.find('.nombreproducto').text(pack.nombre);
+    $li.find('.latasproducto').text(pack.latas ? pack.latas + ' latas' : '');
+    $li.find('.precioproducto').text(formatoeuros(pack.precio) + '/Und');
     $li.find('.menos').attr('aria-label', 'Quitar una unidad de ' + pack.nombre);
     $li.find('.mas').attr('aria-label', 'Añadir una unidad de ' + pack.nombre);
     $li.find('.borrar').attr('aria-label', 'Eliminar ' + pack.nombre);
-    actualizarLinea($li, pack);
+    actualizarlinea($li, pack);
     return $li;
   }
 
-  function actualizarLinea($li, pack) {
-    $li.find('.cantidad__valor').text(pack.cantidad);
-    $li.find('.linea__subtotal').text(formatoEuros(pack.precio * pack.cantidad));
+  function actualizarlinea($li, pack) {
+    $li.find('.numeroproducto').text(pack.cantidad);
+    $li.find('.subtotalproducto').text(formatoeuros(pack.precio * pack.cantidad));
     $li.find('.menos').prop('disabled', pack.cantidad <= 1);
-    $li.find('.mas').prop('disabled', pack.cantidad >= CANTIDAD_MAXIMA);
+    $li.find('.mas').prop('disabled', pack.cantidad >= maximo);
   }
 
-  function pintarTotales() {
-    const t = calcularTotales();
-    $('#t-subtotal').text(formatoEuros(t.subtotal));
-    $('#t-desc').text('−' + formatoEuros(t.descuento));
-    $('#f-desc').prop('hidden', !t.descuento);
-    $('#t-nac').text(formatoEuros(ENVIO.nacional));
-    $('#t-int').text(formatoEuros(ENVIO.internacional));
-    $('input[name="envio"]').each(function () { this.checked = this.value === leerEnvio(); });
-    $('#t-iva').text(IVA * 100 + '% incl.');
-    $('#t-total').text(formatoEuros(t.total));
+  function pintartotales() {
+    const t = calculartotales();
+    $('#subtotal').text(formatoeuros(t.subtotal));
+    $('#descuento').text('−' + formatoeuros(t.descuento));
+    $('#filadescuento').prop('hidden', !t.descuento);
+    $('#envionacional').text(formatoeuros(precioenvio.nacional));
+    $('#enviointernacional').text(formatoeuros(precioenvio.internacional));
+    $('input[name="envio"]').each(function () { this.checked = this.value === leerenvio(); });
+    $('#iva').text(impuesto * 100 + '% incl.');
+    $('#totalfinal').text(formatoeuros(t.total));
   }
 
   function pintar() {
     const hay = carrito.length > 0;
     $('#vacio').prop('hidden', hay);
     $('#carrito').prop('hidden', !hay);
-    $('#lineas').empty().append(carrito.map(crearLinea));
-    pintarTotales();
+    $('#lineas').empty().append(carrito.map(crearlinea));
+    pintartotales();
   }
 
-  /* ---------- Cantidad y borrar ---------- */
+  /* BRIEF: CAMBIAR CANTIDAD Y BORRAR CON JQUERY */
   $('#lineas').on('click', '.menos, .mas', function () {
-    const $li = $(this).closest('.linea');
+    const $li = $(this).closest('.producto');
     const pack = carrito.find((p) => p.id === $li.attr('data-id'));
     const nueva = pack.cantidad + ($(this).hasClass('mas') ? 1 : -1);
-    if (nueva < 1 || nueva > CANTIDAD_MAXIMA) return;
+    if (nueva < 1 || nueva > maximo) return;
     pack.cantidad = nueva;
-    guardarCarrito(carrito);
-    actualizarLinea($li, pack);
-    pintarTotales();
+    guardarcarrito(carrito);
+    actualizarlinea($li, pack);
+    pintartotales();
   });
 
   $('#lineas').on('click', '.borrar', function () {
-    const id = $(this).closest('.linea').attr('data-id');
+    const id = $(this).closest('.producto').attr('data-id');
     carrito = carrito.filter((pack) => pack.id !== id);
-    guardarCarrito(carrito);
+    guardarcarrito(carrito);
     pintar();
   });
 
-  /* ---------- Envío y cupón ---------- */
+  /* ENVÍO Y CUPÓN */
   $('input[name="envio"]').on('change', function () {
-    localStorage.setItem('grifo_envio', this.value);
-    pintarTotales();
+    localStorage.setItem('envio', this.value);
+    pintartotales();
   });
 
-  $('#form-cupon').on('submit', function (e) {
+  $('#formcupon').on('submit', function (e) {
     e.preventDefault();
     const codigo = $('#cupon').val().trim().toUpperCase();
-    const valido = Object.hasOwn(CUPONES, codigo);
+    const valido = Object.hasOwn(listacupones, codigo);
     if (valido) sessionStorage.setItem('cupon', codigo);
-    $('#cupon-msg')
-      .toggleClass('cupon__msg--error', !valido)
+    $('#cuponmensaje')
+      .toggleClass('errorcupon', !valido)
       .text(valido ? 'Cupón aplicado.' : codigo ? 'Ese código no es válido.' : 'Escribe un código.');
-    pintarTotales();
+    pintartotales();
   });
 
-  /* ---------- Menú móvil y newsletter ---------- */
-  const $menu = $('.menu-movil');
+  /* BRIEF: MENÚ RESPONSIVE CON JQUERY */
+  const $menu = $('.menumovil');
   const $burger = $('.hamburguesa');
-  function cerrarMenu() { $menu.removeClass('menu-movil--abierto'); $burger.attr('aria-expanded', false); }
+  function cerrarmenu() { $menu.removeClass('menuabierto'); $burger.attr('aria-expanded', false); }
   $burger.on('click', function () {
-    $(this).attr('aria-expanded', $menu.toggleClass('menu-movil--abierto').hasClass('menu-movil--abierto'));
+    $(this).attr('aria-expanded', $menu.toggleClass('menuabierto').hasClass('menuabierto'));
   });
-  $menu.on('click', 'a', cerrarMenu);
-  $(window).on('resize', function () { if (window.innerWidth >= 768) cerrarMenu(); });
+  $menu.on('click', 'a', cerrarmenu);
+  $(window).on('resize', function () { if (window.innerWidth >= 1024) cerrarmenu(); });
 
+  /* NEWSLETTER */
   $('.newsletter').on('submit', function (e) {
     e.preventDefault();
     const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(($(this).find('input[type="email"]').val() || '').trim());
-    $('.newsletter-mensaje').text(valido ? '¡Gracias! Te avisaremos de lo próximo que salga del grifo.' : 'Escribe un email válido.');
+    $('.mensajenewsletter').text(valido ? '¡Gracias! Te avisaremos de lo próximo que salga del grifo.' : 'Escribe un email válido.');
     if (valido) this.reset();
   });
 
-  /* ---------- Inicio ---------- */
-  // Al volver con el botón "atrás" la página puede venir de memoria: se vuelve a leer la cesta
-  $(window).on('pageshow', function () { carrito = leerCarrito(); pintar(); });
+  /* INICIO */
+  $(window).on('pageshow', function () { carrito = leercarrito(); pintar(); });
   $('#cupon').val(sessionStorage.getItem('cupon') || '');
   pintar();
 });

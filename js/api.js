@@ -1,7 +1,9 @@
-const API = "https://punkapi.dev/api/v3";
-const POR_PAGINA = 30;
+/* BRIEF: API EXTERNA (PUNKAPI) */
+const api = "https://punkapi.dev/api/v3";
+const porpagina = 30;
 
-const FILTROS = {
+/* FILTROS DE LA API */
+const listafiltros = {
   alcohol: {
     suave: { abv_lt: 4.6 },
     ligera: { abv_gt: 4.5, abv_lt: 6.1 },
@@ -34,13 +36,12 @@ const FILTROS = {
   },
 };
 
-// URL completa de la imagen a partir del campo "image"
-function urlImagen(nombreArchivo) {
-  return `${API}/images/${nombreArchivo}`;
+/* FUNCIONES COMUNES */
+function urlimagen(nombrearchivo) {
+  return `${api}/images/${nombrearchivo}`;
 }
 
-// Mismos límites que el filtro de Color
-function etiquetaColor(ebc) {
+function etiquetacolor(ebc) {
   if (ebc === null || ebc === undefined) return null;
   if (ebc < 16) return "Rubia";
   if (ebc < 40) return "Ámbar";
@@ -48,29 +49,25 @@ function etiquetaColor(ebc) {
   return "Negra";
 }
 
-// 6 -> "6%", 4.5 -> "4,5%"
-function formatoGrados(abv) {
+function formatogrados(abv) {
   return `${abv.toLocaleString("es-ES")}%`;
 }
 
-// Texto de la etiqueta, p. ej. "RUBIA 6% 60 IBU". Omite lo que llegue a null
-function textoEtiqueta(cerveza) {
+function textoetiqueta(cerveza) {
   const partes = [];
-  const color = etiquetaColor(cerveza.ebc);
+  const color = etiquetacolor(cerveza.ebc);
   if (color) partes.push(color);
-  partes.push(formatoGrados(cerveza.abv));
+  partes.push(formatogrados(cerveza.abv));
   if (cerveza.ibu !== null && cerveza.ibu !== undefined)
     partes.push(`${cerveza.ibu} IBU`);
   return partes.join(" ").toUpperCase();
 }
 
-// Nombres de maltas o lúpulos sin repetir, en el orden en que llegan
-function nombresUnicos(lista) {
+function sinrepetir(lista) {
   return [...new Set((lista || []).map((item) => item.name))];
 }
 
-// Texto del buscador -> valor de beer_name: sin espacios extremos, sin tildes, espacios como "_"
-function normalizarBusqueda(texto) {
+function limpiartexto(texto) {
   return texto
     .trim()
     .normalize("NFD")
@@ -78,11 +75,10 @@ function normalizarBusqueda(texto) {
     .replace(/\s+/g, "_");
 }
 
-// Crea el <img> de una cerveza. Si no carga, muestra la imagen local
-function crearImagen(cerveza) {
+function crearimagen(cerveza) {
   return $("<img>")
     .one("error", function () {
       this.src = "img/sin-imagen.png";
     })
-    .attr({ alt: cerveza.name, src: urlImagen(cerveza.image) });
+    .attr({ alt: cerveza.name, src: urlimagen(cerveza.image) });
 }

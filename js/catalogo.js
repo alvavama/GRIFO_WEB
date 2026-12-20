@@ -1,23 +1,23 @@
-const TIPOS = ["alcohol", "amargor", "color", "maridaje"];
-const TARJETAS_POR_MOSAICO = 12; // el mosaico de Figma se repite cada 12 tarjetas
+const tiposfiltro = ["alcohol", "amargor", "color", "maridaje"];
+const tarjetasmosaico = 12;
 
-let estado = leerEstado(); // { q, alcohol, amargor, color, maridaje }
-let pagina = 1; // última página pedida
-let controlador = null; // permite cancelar la petición en curso
-let espera = null; // temporizador del buscador
+let estado = leerestado();
+let pagina = 1;
+let controlador = null;
+let espera = null;
 
-/* ---------- Estado <-> URL ---------- */
-function leerEstado() {
+/* FILTROS EN LA URL */
+function leerestado() {
   const params = new URLSearchParams(location.search);
   const leido = { q: params.get("q") || "" };
-  TIPOS.forEach((tipo) => {
+  tiposfiltro.forEach((tipo) => {
     const valor = params.get(tipo);
-    leido[tipo] = Object.hasOwn(FILTROS[tipo], valor) ? valor : ""; // ignora valores inventados
+    leido[tipo] = Object.hasOwn(listafiltros[tipo], valor) ? valor : "";
   });
   return leido;
 }
 
-function guardarEstado() {
+function guardarestado() {
   const params = new URLSearchParams();
   Object.entries(estado).forEach(([clave, valor]) => {
     if (valor.trim()) params.set(clave, valor.trim());
@@ -30,96 +30,94 @@ function guardarEstado() {
   );
 }
 
-/* ---------- Petición a la API ---------- */
-function construirURL(estado, pagina) {
-  const params = new URLSearchParams({ page: pagina, per_page: POR_PAGINA });
-  const busqueda = normalizarBusqueda(estado.q || "");
+/* BRIEF: PETICIÓN A LA API CON FETCH (LISTADO) */
+function crearurl(estado, pagina) {
+  const params = new URLSearchParams({ page: pagina, per_page: porpagina });
+  const busqueda = limpiartexto(estado.q || "");
   if (busqueda) params.set("beer_name", busqueda);
-  for (const tipo of TIPOS) {
-    const opcion = FILTROS[tipo][estado[tipo]];
+  for (const tipo of tiposfiltro) {
+    const opcion = listafiltros[tipo][estado[tipo]];
     if (opcion) {
       for (const [clave, valor] of Object.entries(opcion))
         params.set(clave, valor);
     }
   }
-  return `${API}/beers?${params}`;
+  return `${api}/beers?${params}`;
 }
 
-async function pedirCervezas(estado, pagina) {
-  if (controlador) controlador.abort(); // cancela la petición anterior si sigue en curso
+async function pedircervezas(estado, pagina) {
+  if (controlador) controlador.abort();
   controlador = new AbortController();
-  const respuesta = await fetch(construirURL(estado, pagina), {
+  const respuesta = await fetch(crearurl(estado, pagina), {
     signal: controlador.signal,
   });
   if (!respuesta.ok) throw new Error(`Error ${respuesta.status}`);
-  return respuesta.json(); // siempre un array
+  return respuesta.json();
 }
 
-/* ---------- Pintar ---------- */
-// Muestra solo uno de los estados ('cargando', 'vacio', 'error') o ninguno
-function mostrarEstado(nombre) {
+/* PINTAR LAS TARJETAS */
+/* BRIEF: ESTADOS DE CARGA, ERROR Y SIN RESULTADOS */
+function mostrarestado(nombre) {
   $(".estado").prop("hidden", true);
-  if (nombre) $(`#estado-${nombre}`).prop("hidden", false);
+  if (nombre) $(`#estado${nombre}`).prop("hidden", false);
 }
 
-function crearTarjeta(cerveza) {
+function creartarjeta(cerveza) {
   return $('<a class="tarjeta">')
     .attr("href", `cerveza.html?id=${cerveza.id}`)
     .append(
-      $('<span class="tarjeta__imagen">').append(
-        crearImagen(cerveza).attr("loading", "lazy"),
+      $('<span class="fototarjeta">').append(
+        crearimagen(cerveza).attr("loading", "lazy"),
       ),
-      $('<span class="tarjeta__nombre" lang="en">').text(cerveza.name),
-      $('<span class="tarjeta__etiqueta">').text(textoEtiqueta(cerveza)),
-      $('<span class="tarjeta__hover" aria-hidden="true">').text("DESCÚBREME"),
+      $('<span class="nombretarjeta" lang="en">').text(cerveza.name),
+      $('<span class="datostarjeta">').text(textoetiqueta(cerveza)),
+      $('<span class="hovertarjeta" aria-hidden="true">').text("DESCÚBREME"),
     );
 }
 
-// Añade las tarjetas rellenando mosaicos de 12
-function pintarTarjetas(cervezas) {
+function pintartarjetas(cervezas) {
   const $rejilla = $("#rejilla");
   let $mosaico = $rejilla.children().last();
   cervezas.forEach((cerveza) => {
     if (
       !$mosaico.length ||
-      $mosaico.children().length === TARJETAS_POR_MOSAICO
+      $mosaico.children().length === tarjetasmosaico
     ) {
       $mosaico = $('<div class="mosaico">').appendTo($rejilla);
     }
-    $mosaico.append(crearTarjeta(cerveza));
+    $mosaico.append(creartarjeta(cerveza));
   });
 }
 
-async function cargarPagina(numero) {
-  const $cargarMas = $("#cargar-mas");
+async function cargarpagina(numero) {
+  const $cargarmas = $("#cargarmas");
   pagina = numero;
 
   if (pagina === 1) {
     $("#rejilla").empty();
-    $cargarMas.prop("hidden", true);
-    mostrarEstado("cargando");
+    $cargarmas.prop("hidden", true);
+    mostrarestado("cargando");
   } else {
-    mostrarEstado(null);
-    $cargarMas.prop({ hidden: false, disabled: true }).text("Cargando…");
+    mostrarestado(null);
+    $cargarmas.prop({ hidden: false, disabled: true }).text("Cargando…");
   }
 
   try {
-    const cervezas = await pedirCervezas(estado, pagina);
-    pintarTarjetas(cervezas);
-    mostrarEstado(pagina === 1 && cervezas.length === 0 ? "vacio" : null);
-    // 30 cervezas: puede haber más. Menos de 30: es el final de la lista
-    $cargarMas
-      .prop({ hidden: cervezas.length < POR_PAGINA, disabled: false })
+    const cervezas = await pedircervezas(estado, pagina);
+    pintartarjetas(cervezas);
+    mostrarestado(pagina === 1 && cervezas.length === 0 ? "vacio" : null);
+    $cargarmas
+      .prop({ hidden: cervezas.length < porpagina, disabled: false })
       .text("Cargar más");
   } catch (error) {
-    if (error.name === "AbortError") return; // la ha sustituido otra petición
-    $cargarMas.prop("hidden", true);
-    mostrarEstado("error");
+    if (error.name === "AbortError") return;
+    $cargarmas.prop("hidden", true);
+    mostrarestado("error");
   }
 }
 
-/* ---------- Filtros y buscador ---------- */
-function marcarFiltros() {
+/* BRIEF: BUSCADOR Y FILTROS CON JQUERY (CADA CAMBIO HACE UNA NUEVA PETICIÓN) */
+function marcarfiltros() {
   const elegidas = [];
   $(".opcion").each(function () {
     const $opcion = $(this);
@@ -127,83 +125,80 @@ function marcarFiltros() {
     $opcion.attr("aria-pressed", String(activa));
     if (activa) elegidas.push($opcion.data("nombre"));
   });
-  TIPOS.forEach((tipo) => {
+  tiposfiltro.forEach((tipo) => {
     $(`.filtro[data-filtro="${tipo}"]`).toggleClass(
-      "filtro--activo",
+      "filtroactivo",
       Boolean(estado[tipo]),
     );
   });
   if (estado.q.trim()) elegidas.unshift(`«${estado.q.trim()}»`);
-  $("#seleccion-texto").text(elegidas.join(" · "));
+  $("#selecciontexto").text(elegidas.join(" · "));
   $("#seleccion").prop("hidden", elegidas.length === 0);
 }
 
-function aplicarCambios() {
+function aplicarcambios() {
   clearTimeout(espera);
-  guardarEstado();
-  marcarFiltros();
-  cargarPagina(1);
+  guardarestado();
+  marcarfiltros();
+  cargarpagina(1);
 }
 
-function quitarFiltros() {
+function quitarfiltros() {
   estado = { q: "", alcohol: "", amargor: "", color: "", maridaje: "" };
   $("#buscador").val("");
-  aplicarCambios();
+  aplicarcambios();
 }
 
-// Abre un desplegable y cierra los demás. Sin argumento, los cierra todos
-function abrirFiltro($filtro) {
+function abrirfiltro($filtro) {
   $(".filtro").each(function () {
     const abrir = Boolean($filtro) && $filtro.is(this);
     $(this)
-      .toggleClass("filtro--abierto", abrir)
-      .find(".filtro__boton")
+      .toggleClass("filtroabierto", abrir)
+      .find(".botonfiltro")
       .attr("aria-expanded", String(abrir));
   });
 }
 
-$(".filtro__boton").on("click", function () {
+$(".botonfiltro").on("click", function () {
   const $filtro = $(this).closest(".filtro");
-  abrirFiltro($filtro.hasClass("filtro--abierto") ? null : $filtro);
+  abrirfiltro($filtro.hasClass("filtroabierto") ? null : $filtro);
 });
 
-// Una opción por filtro. Pulsar la que ya está elegida la quita
 $(".opcion").on("click", function () {
   const tipo = $(this).data("tipo");
   const valor = $(this).data("valor");
   estado[tipo] = estado[tipo] === valor ? "" : valor;
-  $(this).closest(".filtro").find(".filtro__boton").trigger("focus");
-  abrirFiltro(null);
-  aplicarCambios();
+  $(this).closest(".filtro").find(".botonfiltro").trigger("focus");
+  abrirfiltro(null);
+  aplicarcambios();
 });
 
-// Clic fuera o Escape: se cierra el desplegable
 $(document).on("click", function (evento) {
-  if (!$(evento.target).closest(".filtro").length) abrirFiltro(null);
+  if (!$(evento.target).closest(".filtro").length) abrirfiltro(null);
 });
 $(document).on("keydown", function (evento) {
-  const $abierto = $(".filtro--abierto");
+  const $abierto = $(".filtroabierto");
   if (evento.key !== "Escape" || !$abierto.length) return;
-  abrirFiltro(null);
-  $abierto.find(".filtro__boton").trigger("focus");
+  abrirfiltro(null);
+  $abierto.find(".botonfiltro").trigger("focus");
 });
 
-// El buscador espera 400 ms desde la última tecla
 $("#buscador").on("input", function () {
   estado.q = this.value;
   clearTimeout(espera);
-  espera = setTimeout(aplicarCambios, 400);
+  espera = setTimeout(aplicarcambios, 400);
 });
-$("#form-buscador").on("submit", function (evento) {
+$("#formbuscador").on("submit", function (evento) {
   evento.preventDefault();
-  aplicarCambios();
+  aplicarcambios();
 });
 
-$(".quitar-filtros").on("click", quitarFiltros);
-$("#reintentar").on("click", () => cargarPagina(pagina)); // repite la misma petición
-$("#cargar-mas").on("click", () => cargarPagina(pagina + 1));
+$(".quitarfiltros").on("click", quitarfiltros);
+$("#reintentar").on("click", () => cargarpagina(pagina));
+/* BRIEF: CARGAR MÁS (NUEVA PETICIÓN A LA API) */
+$("#cargarmas").on("click", () => cargarpagina(pagina + 1));
 
-/* ---------- Inicio ---------- */
+/* INICIO */
 $("#buscador").val(estado.q);
-marcarFiltros();
-cargarPagina(1);
+marcarfiltros();
+cargarpagina(1);

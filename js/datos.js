@@ -1,11 +1,12 @@
 $(function () {
-  const $form = $('#form-datos');
-  if (!$form.length) { console.error('datos.js: no existe <form id="form-datos">. Revisa el HTML.'); return; }
-  const CLAVE = 'grifo_datos';
-  const SIGUIENTE = 'metodopago.html'; // después de los datos va el pago
-  const irA = (url) => { window.location.href = url; };
+  const $form = $('#formdatos');
+  if (!$form.length) { console.error('datos.js: no existe <form id="formdatos">. Revisa el HTML.'); return; }
+  const clavedatos = 'datoscliente';
+  const paginasiguiente = 'metodopago.html';
+  const ira = (url) => { window.location.href = url; };
   const val = (id) => ($('#' + id).val() || '').trim();
 
+  /* BRIEF: VALIDACIÓN DEL FORMULARIO CON JQUERY */
   const reglas = {
     nombre:    (v) => v.length >= 2 ? '' : 'Escribe tu nombre.',
     apellidos: (v) => v.length >= 2 ? '' : 'Escribe tus apellidos.',
@@ -24,7 +25,7 @@ $(function () {
 
   function validar(id) {
     const texto = reglas[id](val(id));
-    $('#e-' + id).text(texto);
+    $('#error' + id).text(texto);
     $('#' + id).attr('aria-invalid', texto ? 'true' : 'false');
     return !texto;
   }
@@ -34,13 +35,13 @@ $(function () {
   });
   $form.on('input change', 'input, select', function () {
     if (!reglas[this.id]) return;
-    $('#e-' + this.id).text('');
+    $('#error' + this.id).text('');
     $(this).attr('aria-invalid', 'false');
   });
   $('#pais').on('change', function () { if (val('cp')) validar('cp'); });
 
   try {
-    const guardado = JSON.parse(sessionStorage.getItem(CLAVE) || 'null');
+    const guardado = JSON.parse(sessionStorage.getItem(clavedatos) || 'null');
     if (guardado) {
       Object.keys(guardado).forEach(function (k) {
         const $c = $('#' + k);
@@ -53,11 +54,11 @@ $(function () {
 
   $form.on('submit', function (e) {
     e.preventDefault();
-    const $msg = $('#mensaje').removeClass('mensaje--error').empty();
+    const $msg = $('#mensaje').removeClass('mensajeerror').empty();
 
-    const resultados = Object.keys(reglas).map(validar); // valida todos, no se detiene en el primero
+    const resultados = Object.keys(reglas).map(validar);
     if (!resultados.every(Boolean)) {
-      $msg.addClass('mensaje--error').text('Revisa los campos marcados.');
+      $msg.addClass('mensajeerror').text('Revisa los campos marcados.');
       $form.find('[aria-invalid="true"]').first().trigger('focus');
       return;
     }
@@ -67,26 +68,28 @@ $(function () {
     datos.newsletter = $('#newsletter').is(':checked');
 
     try {
-      sessionStorage.setItem(CLAVE, JSON.stringify(datos));
-      localStorage.setItem('grifo_envio', datos.pais === 'ES' ? 'nacional' : 'internacional');
+      sessionStorage.setItem(clavedatos, JSON.stringify(datos));
+      localStorage.setItem('envio', datos.pais === 'ES' ? 'nacional' : 'internacional');
     } catch (err) {}
 
-    irA(SIGUIENTE);
+    ira(paginasiguiente);
   });
 
-  const $menu = $('.menu-movil');
+  /* BRIEF: MENÚ RESPONSIVE CON JQUERY */
+  const $menu = $('.menumovil');
   const $burger = $('.hamburguesa');
-  function cerrarMenu() { $menu.removeClass('menu-movil--abierto'); $burger.attr('aria-expanded', false); }
+  function cerrarmenu() { $menu.removeClass('menuabierto'); $burger.attr('aria-expanded', false); }
   $burger.on('click', function () {
-    $(this).attr('aria-expanded', $menu.toggleClass('menu-movil--abierto').hasClass('menu-movil--abierto'));
+    $(this).attr('aria-expanded', $menu.toggleClass('menuabierto').hasClass('menuabierto'));
   });
-  $menu.on('click', 'a', cerrarMenu);
-  $(window).on('resize', function () { if (window.innerWidth >= 768) cerrarMenu(); });
+  $menu.on('click', 'a', cerrarmenu);
+  $(window).on('resize', function () { if (window.innerWidth >= 1024) cerrarmenu(); });
 
+  /* NEWSLETTER */
   $('.newsletter').on('submit', function (e) {
     e.preventDefault();
     const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(($(this).find('input[type="email"]').val() || '').trim());
-    $('.newsletter-mensaje').text(valido ? '¡Gracias! Te avisaremos de lo próximo que salga del grifo.' : 'Escribe un email válido.');
+    $('.mensajenewsletter').text(valido ? '¡Gracias! Te avisaremos de lo próximo que salga del grifo.' : 'Escribe un email válido.');
     if (valido) this.reset();
   });
 });

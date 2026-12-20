@@ -8,28 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap">
-  <!-- Icono del menú: Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <!-- Pie común a todas las páginas -->
-  <link rel="stylesheet" href="css/pie.css?v=2">
+  <!-- BRIEF: CSS con variables, Flexbox, Grid y media queries -->
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
-<body>
+<body class="paginaoscura">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+  <!-- CABECERA -->
   <header class="cabecera">
-    <nav class="cabecera__nav" aria-label="Principal">
-      <ul class="cabecera__enlaces">
-        <li><a class="boton-nav" href="catalogo.html" aria-current="page">Catálogo</a></li>
-        <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+    <nav class="menu" aria-label="Principal">
+      <ul class="enlaces">
+        <li><a class="botonmenu" href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a class="botonmenu" href="tienda.html">Tienda</a></li>
       </ul>
-      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
-      <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
-      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <a class="logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+      <a class="botonmenu botoncustom" href="custom.html">Custom</a>
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menumovil" aria-label="Abrir menú">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </nav>
-    <ul class="menu-movil" id="menu-movil">
+    <!-- BRIEF: menú responsive con jQuery -->
+    <ul class="menumovil" id="menumovil">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
       <li><a href="tienda.html">Tienda</a></li>
@@ -37,21 +37,25 @@
     </ul>
   </header>
 
-  <main class="pagina-catalogo" id="contenido">
-    <section class="portada">
+  <main class="paginacatalogo" id="contenido">
+    <!-- PORTADA -->
+    <section class="portadacatalogo">
       <h1>DESCUBRE <br>TODAS <br>NUESTRAS <br>CERVEZAS</h1>
-      <a class="portada__desliza" href="#catalogo">Desliza</a>
+      <a class="deslizacatalogo" href="#catalogo">Desliza</a>
     </section>
 
+    <!-- CATÁLOGO -->
     <section class="catalogo" id="catalogo" aria-label="Catálogo de cervezas">
-      <form class="buscador" id="form-buscador" role="search">
+      <!-- BRIEF: buscador, hace una nueva petición a la API -->
+      <form class="buscador" id="formbuscador" role="search">
         <input type="text" id="buscador" aria-label="Buscar cerveza por nombre" placeholder="Busca por nombre" autocomplete="off">
       </form>
 
+      <!-- BRIEF: filtros, hacen una nueva petición a la API -->
       <div class="filtros">
         <div class="filtro" data-filtro="alcohol">
-          <button class="filtro__boton" type="button" aria-expanded="false" aria-controls="opciones-alcohol"><span class="filtro__flecha"></span>Grados</button>
-          <ul class="filtro__panel" id="opciones-alcohol">
+          <button class="botonfiltro" type="button" aria-expanded="false" aria-controls="opcionesalcohol"><span class="flechafiltro"></span>Grados</button>
+          <ul class="opciones" id="opcionesalcohol">
             <li><button class="opcion" type="button" data-tipo="alcohol" data-valor="suave" data-nombre="Suave">Suave (hasta 4,5%)</button></li>
             <li><button class="opcion" type="button" data-tipo="alcohol" data-valor="ligera" data-nombre="Ligera">Ligera (4,6-6%)</button></li>
             <li><button class="opcion" type="button" data-tipo="alcohol" data-valor="media" data-nombre="Media">Media (6,1-8%)</button></li>
@@ -61,8 +65,8 @@
         </div>
 
         <div class="filtro" data-filtro="amargor">
-          <button class="filtro__boton" type="button" aria-expanded="false" aria-controls="opciones-amargor"><span class="filtro__flecha"></span>Amargor</button>
-          <ul class="filtro__panel" id="opciones-amargor">
+          <button class="botonfiltro" type="button" aria-expanded="false" aria-controls="opcionesamargor"><span class="flechafiltro"></span>Amargor</button>
+          <ul class="opciones" id="opcionesamargor">
             <li><button class="opcion" type="button" data-tipo="amargor" data-valor="poco-amarga" data-nombre="Poco amarga">Poco amarga (hasta 24 IBU)</button></li>
             <li><button class="opcion" type="button" data-tipo="amargor" data-valor="equilibrada" data-nombre="Equilibrada">Equilibrada (25-49 IBU)</button></li>
             <li><button class="opcion" type="button" data-tipo="amargor" data-valor="amarga" data-nombre="Amarga">Amarga (50-79 IBU)</button></li>
@@ -71,18 +75,18 @@
         </div>
 
         <div class="filtro" data-filtro="color">
-          <button class="filtro__boton" type="button" aria-expanded="false" aria-controls="opciones-color"><span class="filtro__flecha"></span>Color</button>
-          <ul class="filtro__panel" id="opciones-color">
-            <li><button class="opcion" type="button" data-tipo="color" data-valor="rubia" data-nombre="Rubia"><span class="opcion__muestra opcion__muestra--rubia"></span>Rubia (hasta 15 EBC)</button></li>
-            <li><button class="opcion" type="button" data-tipo="color" data-valor="ambar" data-nombre="Ámbar"><span class="opcion__muestra opcion__muestra--ambar"></span>Ámbar (16-39 EBC)</button></li>
-            <li><button class="opcion" type="button" data-tipo="color" data-valor="tostada" data-nombre="Tostada"><span class="opcion__muestra opcion__muestra--tostada"></span>Tostada (40-79 EBC)</button></li>
-            <li><button class="opcion" type="button" data-tipo="color" data-valor="negra" data-nombre="Negra"><span class="opcion__muestra opcion__muestra--negra"></span>Negra (80 EBC o más)</button></li>
+          <button class="botonfiltro" type="button" aria-expanded="false" aria-controls="opcionescolor"><span class="flechafiltro"></span>Color</button>
+          <ul class="opciones" id="opcionescolor">
+            <li><button class="opcion" type="button" data-tipo="color" data-valor="rubia" data-nombre="Rubia"><span class="muestra rubia"></span>Rubia (hasta 15 EBC)</button></li>
+            <li><button class="opcion" type="button" data-tipo="color" data-valor="ambar" data-nombre="Ámbar"><span class="muestra ambar"></span>Ámbar (16-39 EBC)</button></li>
+            <li><button class="opcion" type="button" data-tipo="color" data-valor="tostada" data-nombre="Tostada"><span class="muestra tostada"></span>Tostada (40-79 EBC)</button></li>
+            <li><button class="opcion" type="button" data-tipo="color" data-valor="negra" data-nombre="Negra"><span class="muestra negra"></span>Negra (80 EBC o más)</button></li>
           </ul>
         </div>
 
         <div class="filtro" data-filtro="maridaje">
-          <button class="filtro__boton" type="button" aria-expanded="false" aria-controls="opciones-maridaje"><span class="filtro__flecha"></span>Maridaje</button>
-          <ul class="filtro__panel" id="opciones-maridaje">
+          <button class="botonfiltro" type="button" aria-expanded="false" aria-controls="opcionesmaridaje"><span class="flechafiltro"></span>Maridaje</button>
+          <ul class="opciones" id="opcionesmaridaje">
             <li><button class="opcion" type="button" data-tipo="maridaje" data-valor="pollo" data-nombre="Pollo">Pollo</button></li>
             <li><button class="opcion" type="button" data-tipo="maridaje" data-valor="carne-roja" data-nombre="Carne roja">Carne roja</button></li>
             <li><button class="opcion" type="button" data-tipo="maridaje" data-valor="cerdo" data-nombre="Cerdo">Cerdo</button></li>
@@ -97,54 +101,56 @@
       </div>
 
       <div class="seleccion" id="seleccion" hidden>
-        <p id="seleccion-texto"></p>
-        <button class="quitar-filtros seleccion__quitar" type="button">Quitar filtros</button>
+        <p id="selecciontexto"></p>
+        <button class="quitarfiltros quitar" type="button">Quitar filtros</button>
       </div>
 
-      <!-- Las tarjetas se crean en js/catalogo.js -->
+      <!-- BRIEF: listado de la API -->
       <div id="rejilla"></div>
 
       <div aria-live="polite">
-        <div class="estado" id="estado-cargando" hidden>
+        <!-- BRIEF: estados de carga, error y sin resultados -->
+        <div class="estado" id="estadocargando" hidden>
           <p>SACANDO CERVEZAS DE LA CÁMARA…</p>
           <div class="barra"></div>
         </div>
-        <div class="estado" id="estado-vacio" hidden>
+        <div class="estado" id="estadovacio" hidden>
           <p><strong>Ni en la trastienda.</strong><br>No encontramos nada con esa búsqueda.<br>Prueba con otros filtros ;)</p>
-          <button class="boton quitar-filtros" type="button">Quitar filtros</button>
+          <button class="boton quitarfiltros" type="button">Quitar filtros</button>
         </div>
-        <div class="estado" id="estado-error" hidden>
+        <div class="estado" id="estadoerror" hidden>
           <p>Ha habido un error, inténtalo otra vez</p>
           <button class="boton" id="reintentar" type="button">Reintentar</button>
         </div>
       </div>
 
-      <button class="boton boton--cargar" id="cargar-mas" type="button" hidden>Cargar más</button>
+      <button class="boton botoncargar" id="cargarmas" type="button" hidden>Cargar más</button>
     </section>
   </main>
 
-  <footer class="pie">
-    <div class="pie__columnas">
-      <section class="pie__columna">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="columnasfooter">
+      <section class="columnafooter">
         <h2>GRIFO</h2>
-        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <p class="textofooter">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
         <form class="newsletter" novalidate>
           <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
           <button type="submit">SUSCRIBIRME</button>
         </form>
-        <p class="newsletter-mensaje" role="status"></p>
+        <p class="mensajenewsletter" role="status"></p>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>EXPLORA</h2>
         <ul>
           <li><a href="catalogo.html">Catálogo</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="catalogo.html">Marcas</a></li>
           <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#sobrenosotros">Sobre nosotros</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>AYUDA</h2>
         <ul>
           <li><a href="#">Envíos y devoluciones</a></li>
@@ -153,7 +159,7 @@
           <li><a href="mailto:hola@grifo.es">Contacto</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>CONTACTO</h2>
         <ul>
           <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
@@ -164,19 +170,19 @@
         </ul>
       </section>
     </div>
-    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
-    <div class="pie__final">
-      <p class="pie__logo" aria-hidden="true">GRIFO</p>
-      <div class="pie__legal">
+    <div class="finalfooter">
+      <p class="logofooter" aria-hidden="true">GRIFO</p>
+      <div class="legal">
         <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
         <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
       </div>
     </div>
   </footer>
 
+  <!-- BRIEF: jQuery desde CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/comun.js?v=2"></script>
-  <script src="js/api.js"></script>
-  <script src="js/catalogo.js"></script>
+  <script src="js/comun.js?v=5"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/catalogo.js?v=2"></script>
 </body>
 </html>

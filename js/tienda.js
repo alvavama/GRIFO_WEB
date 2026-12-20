@@ -1,139 +1,128 @@
-/* =========================================================
-   TIENDA: lista de packs, buscador y filtros
-   Necesita jQuery, AOS, js/api.js (FILTROS, normalizarBusqueda) y js/packs.js
-   ========================================================= */
-const TIPOS = ["alcohol", "amargor", "color", "maridaje"];
+const tiposfiltro = ["alcohol", "amargor", "color", "maridaje"];
 
-let estado = leerEstado(); // { q, alcohol, amargor, color, maridaje }
-let controlador = null; // permite cancelar la petición en curso
-let espera = null; // temporizador del buscador
+let estado = leerestado();
+let controlador = null;
+let espera = null;
 
-/* ---------- Estado <-> URL ---------- */
-function leerEstado() {
+/* FILTROS EN LA URL */
+function leerestado() {
   const params = new URLSearchParams(location.search);
   const leido = { q: params.get("q") || "" };
-  TIPOS.forEach((tipo) => {
+  tiposfiltro.forEach((tipo) => {
     const valor = params.get(tipo);
-    leido[tipo] = Object.hasOwn(FILTROS[tipo], valor) ? valor : ""; // ignora valores inventados
+    leido[tipo] = Object.hasOwn(listafiltros[tipo], valor) ? valor : "";
   });
   return leido;
 }
 
-function guardarEstado() {
+function guardarestado() {
   const params = new URLSearchParams();
   if (estado.q.trim()) params.set("q", estado.q.trim());
-  TIPOS.forEach((tipo) => {
+  tiposfiltro.forEach((tipo) => {
     if (estado[tipo]) params.set(tipo, estado[tipo]);
   });
   const consulta = params.toString();
   history.replaceState(null, "", location.pathname + (consulta ? `?${consulta}` : ""));
 }
 
-/* ---------- Petición a la API ---------- */
-// Pide solo las cervezas de los packs que están en la API y cumplen los filtros elegidos
-function construirURL() {
-  const ids = idsDeLaAPI(PACKS);
-  const params = new URLSearchParams({ page: 1, per_page: POR_PAGINA, ids: ids.join(",") });
-  TIPOS.forEach((tipo) => {
-    Object.entries(FILTROS[tipo][estado[tipo]] || {}).forEach(([clave, valor]) =>
+/* BRIEF: PETICIÓN A LA API CON FETCH (AL FILTRAR) */
+function crearurl() {
+  const ids = idsapi(listapacks);
+  const params = new URLSearchParams({ page: 1, per_page: porpagina, ids: ids.join(",") });
+  tiposfiltro.forEach((tipo) => {
+    Object.entries(listafiltros[tipo][estado[tipo]] || {}).forEach(([clave, valor]) =>
       params.set(clave, valor),
     );
   });
-  return `${API}/beers?${params}`;
+  return `${api}/beers?${params}`;
 }
 
-// Las cervezas que no están en la API se filtran aquí, con los mismos tramos
-function cumpleFiltros(cerveza) {
-  const { abv_gt = -1, abv_lt = Infinity } = FILTROS.alcohol[estado.alcohol] || {};
-  const enTramo = (tipo) =>
-    !estado[tipo] || Object.keys(FILTROS[tipo])[tramoOficial(cerveza[tipo])] === estado[tipo];
+function cumplefiltros(cerveza) {
+  const { abv_gt = -1, abv_lt = Infinity } = listafiltros.alcohol[estado.alcohol] || {};
+  const entramo = (tipo) =>
+    !estado[tipo] || Object.keys(listafiltros[tipo])[tramooficial(cerveza[tipo])] === estado[tipo];
   return (
     cerveza.abv > abv_gt &&
     cerveza.abv < abv_lt &&
-    enTramo("amargor") &&
-    enTramo("color") &&
+    entramo("amargor") &&
+    entramo("color") &&
     (!estado.maridaje || cerveza.platos.includes(estado.maridaje))
   );
 }
 
-// Busca en el nombre del pack y en el de sus cervezas, sin distinguir tildes ni mayúsculas
-function buscarPorNombre(pack) {
+function buscarpornombre(pack) {
   const contiene = ({ nombre }) =>
-    normalizarBusqueda(nombre).toLowerCase().includes(normalizarBusqueda(estado.q).toLowerCase());
+    limpiartexto(nombre).toLowerCase().includes(limpiartexto(estado.q).toLowerCase());
   return contiene(pack) ? pack.cervezas : pack.cervezas.filter(contiene);
 }
 
-// Un pack sale si alguna de las cervezas que coinciden con la búsqueda cumple todos los filtros
-async function pedirPacks() {
-  if (controlador) controlador.abort(); // cancela la petición anterior si sigue en curso
-  // Sin filtros no hace falta la API: los nombres están en packs.js
-  if (!TIPOS.some((tipo) => estado[tipo])) {
-    return PACKS.filter((pack) => buscarPorNombre(pack).length);
+async function pedirpacks() {
+  if (controlador) controlador.abort();
+  if (!tiposfiltro.some((tipo) => estado[tipo])) {
+    return listapacks.filter((pack) => buscarpornombre(pack).length);
   }
 
   controlador = new AbortController();
-  const respuesta = await fetch(construirURL(), { signal: controlador.signal });
+  const respuesta = await fetch(crearurl(), { signal: controlador.signal });
   if (!respuesta.ok) throw new Error(`Error ${respuesta.status}`);
   const encontradas = new Set((await respuesta.json()).map((cerveza) => cerveza.id));
-  Object.entries(CERVEZAS_OFICIALES).forEach(([id, cerveza]) => {
-    if (cumpleFiltros(cerveza)) encontradas.add(id);
+  Object.entries(otrascervezas).forEach(([id, cerveza]) => {
+    if (cumplefiltros(cerveza)) encontradas.add(id);
   });
-  return PACKS.filter((pack) => buscarPorNombre(pack).some((cerveza) => encontradas.has(cerveza.id)));
+  return listapacks.filter((pack) => buscarpornombre(pack).some((cerveza) => encontradas.has(cerveza.id)));
 }
 
-/* ---------- Aparición al bajar (AOS) ---------- */
-// Sin la librería, o si la persona prefiere menos movimiento, los packs salen sin animar
-const ANIMAR = window.AOS && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (ANIMAR) AOS.init({ duration: 800, easing: "ease-out-cubic", once: false }); // once: se repite al subir y volver a bajar
+/* BRIEF: LIBRERÍA AOS (ANIMACIONES AL BAJAR) */
+const animar = Boolean(window.AOS);
+if (animar) AOS.init({ duration: 800, easing: "ease-out-cubic", once: false });
 
-/* ---------- Pintar ---------- */
-// Muestra solo uno de los estados ('cargando', 'vacio', 'error') o ninguno
-function mostrarEstado(nombre) {
+/* PINTAR LOS PACKS */
+/* BRIEF: ESTADOS DE CARGA, ERROR Y SIN RESULTADOS */
+function mostrarestado(nombre) {
   $(".estado").prop("hidden", true);
-  if (nombre) $(`#estado-${nombre}`).prop("hidden", false);
+  if (nombre) $(`#estado${nombre}`).prop("hidden", false);
 }
 
-function crearPack(pack) {
+function crearpack(pack) {
   const url = `pack.html?id=${pack.id}`;
-  const $info = $('<div class="pack__info">').append(
-    $('<h2 class="pack__nombre" lang="en">').append($("<a>").attr("href", url).text(pack.nombre)),
-    $('<p class="pack__datos">').text(`${pack.latas} latas · ${formatoPrecio(pack.precio)}`),
-    $('<button class="boton-pack" type="button">')
+  const $info = $('<div class="infopack">').append(
+    $('<h2 class="nombrepack" lang="en">').append($("<a>").attr("href", url).text(pack.nombre)),
+    $('<p class="datospack">').text(`${pack.latas} latas · ${formatoprecio(pack.precio)}`),
+    $('<button class="botontienda" type="button">')
       .text("AÑADE AL CARRITO")
       .attr("aria-label", `Añade al carrito ${pack.nombre}`)
-      .on("click", () => anadirAlCarrito(pack, 1)),
+      .on("click", () => anadiralcarrito(pack, 1)),
   );
   if (pack.personalizable) {
     $info.append(
-      $('<a class="boton-pack boton-pack--negro" href="custom.html">').text("PERSONALIZA TU PACKAGING"),
+      $('<a class="botontienda botonnegro" href="custom.html">').text("PERSONALIZA TU PACKAGING"),
     );
   }
-  // La foto repite el enlace del nombre: se oculta al teclado y a los lectores de pantalla
-  return $('<article class="pack">').attr("data-aos", ANIMAR ? "fade-up" : null).append(
-    $('<a class="pack__imagen" tabindex="-1" aria-hidden="true">')
+  return $('<article class="pack">').attr("data-aos", animar ? "fade-up" : null).append(
+    $('<a class="fototienda" tabindex="-1" aria-hidden="true">')
       .attr("href", url)
-      .append(crearImagenPack(pack)),
+      .append(crearimagenpack(pack)),
     $info,
   );
 }
 
-async function cargarPacks() {
+async function cargarpacks() {
   const $packs = $("#packs");
   $packs.empty();
-  mostrarEstado("cargando");
+  mostrarestado("cargando");
   try {
-    const packs = await pedirPacks();
-    $packs.empty().append(packs.map(crearPack));
-    if (ANIMAR) AOS.refreshHard(); // los packs acaban de crearse: AOS tiene que volver a buscarlos
-    mostrarEstado(packs.length ? null : "vacio");
+    const packs = await pedirpacks();
+    $packs.empty().append(packs.map(crearpack));
+    if (animar) AOS.refreshHard();
+    mostrarestado(packs.length ? null : "vacio");
   } catch (error) {
-    if (error.name === "AbortError") return; // la ha sustituido otra petición
-    mostrarEstado("error");
+    if (error.name === "AbortError") return;
+    mostrarestado("error");
   }
 }
 
-/* ---------- Filtros y buscador ---------- */
-function marcarFiltros() {
+/* BRIEF: BUSCADOR Y FILTROS CON JQUERY (CADA FILTRO HACE UNA NUEVA PETICIÓN) */
+function marcarfiltros() {
   const elegidas = [];
   $(".opcion").each(function () {
     const $opcion = $(this);
@@ -141,106 +130,84 @@ function marcarFiltros() {
     $opcion.attr("aria-pressed", String(activa));
     if (activa) elegidas.push($opcion.data("nombre"));
   });
-  TIPOS.forEach((tipo) => {
-    $(`.filtro[data-filtro="${tipo}"]`).toggleClass("filtro--activo", Boolean(estado[tipo]));
+  tiposfiltro.forEach((tipo) => {
+    $(`.filtro[data-filtro="${tipo}"]`).toggleClass("filtroactivo", Boolean(estado[tipo]));
   });
   if (estado.q.trim()) elegidas.unshift(`«${estado.q.trim()}»`);
-  $("#seleccion-texto").text(elegidas.join(" · "));
+  $("#selecciontexto").text(elegidas.join(" · "));
   $("#seleccion").prop("hidden", elegidas.length === 0);
 }
 
-function aplicarCambios() {
+function aplicarcambios() {
   clearTimeout(espera);
-  guardarEstado();
-  marcarFiltros();
-  cargarPacks();
+  guardarestado();
+  marcarfiltros();
+  cargarpacks();
 }
 
-// Sube un elemento de la portada para que los resultados queden a la vista
-function subirHasta(selector) {
-  const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $(selector)[0].scrollIntoView({ behavior: suave ? "smooth" : "auto" });
+function subirhasta(selector) {
+  $(selector)[0].scrollIntoView({ behavior: "smooth" });
 }
 
 function buscar() {
-  aplicarCambios();
-  if (estado.q.trim()) subirHasta(".buscador");
+  aplicarcambios();
+  if (estado.q.trim()) subirhasta(".buscador");
 }
 
-// Abre un desplegable y cierra los demás. Sin argumento, los cierra todos
-function abrirFiltro($filtro) {
+function abrirfiltro($filtro) {
   $(".filtro").each(function () {
     const abrir = Boolean($filtro) && $filtro.is(this);
     $(this)
-      .toggleClass("filtro--abierto", abrir)
-      .find(".filtro__boton")
+      .toggleClass("filtroabierto", abrir)
+      .find(".botonfiltro")
       .attr("aria-expanded", String(abrir));
   });
 }
 
-$(".filtro__boton").on("click", function () {
+$(".botonfiltro").on("click", function () {
   const $filtro = $(this).closest(".filtro");
-  abrirFiltro($filtro.hasClass("filtro--abierto") ? null : $filtro);
+  abrirfiltro($filtro.hasClass("filtroabierto") ? null : $filtro);
 });
 
-// Una opción por filtro. Pulsar la que ya está elegida la quita
 $(".opcion").on("click", function () {
   const tipo = $(this).data("tipo");
   const valor = $(this).data("valor");
   estado[tipo] = estado[tipo] === valor ? "" : valor;
-  $(this).closest(".filtro").find(".filtro__boton").trigger("focus");
-  abrirFiltro(null);
-  aplicarCambios();
-  subirHasta(".filtros");
+  $(this).closest(".filtro").find(".botonfiltro").trigger("focus");
+  abrirfiltro(null);
+  aplicarcambios();
+  subirhasta(".filtros");
 });
 
-// Clic fuera o Escape: se cierra el desplegable
 $(document).on("click", function (evento) {
-  if (!$(evento.target).closest(".filtro").length) abrirFiltro(null);
+  if (!$(evento.target).closest(".filtro").length) abrirfiltro(null);
 });
 $(document).on("keydown", function (evento) {
-  const $abierto = $(".filtro--abierto");
+  const $abierto = $(".filtroabierto");
   if (evento.key !== "Escape" || !$abierto.length) return;
-  abrirFiltro(null);
-  $abierto.find(".filtro__boton").trigger("focus");
+  abrirfiltro(null);
+  $abierto.find(".botonfiltro").trigger("focus");
 });
 
-// El buscador espera 400 ms desde la última tecla
 $("#buscador").on("input", function () {
   estado.q = this.value;
   clearTimeout(espera);
   espera = setTimeout(buscar, 400);
 });
-$("#form-buscador").on("submit", function (evento) {
+$("#formbuscador").on("submit", function (evento) {
   evento.preventDefault();
   buscar();
 });
 
-$(".quitar-filtros").on("click", function () {
+$(".quitarfiltros").on("click", function () {
   estado.q = "";
   $("#buscador").val("");
-  TIPOS.forEach((tipo) => (estado[tipo] = ""));
-  aplicarCambios();
+  tiposfiltro.forEach((tipo) => (estado[tipo] = ""));
+  aplicarcambios();
 });
-$("#reintentar").on("click", cargarPacks);
+$("#reintentar").on("click", cargarpacks);
 
-/* ---------- Desliza ---------- */
-const DURACION_DESLIZA = 950; // milisegundos que tarda en bajar hasta los packs
-
-$(".portada-tienda__desliza").on("click", function (evento) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; // salto normal del enlace
-  evento.preventDefault();
-  const destino = $("#packs-tienda").offset().top - $(".cabecera").outerHeight();
-  $("html")
-    .stop()
-    .animate({ scrollTop: destino }, DURACION_DESLIZA, "swing", () => {
-      location.hash = "packs-tienda"; // el teclado sigue desde los packs
-    });
-});
-// Si la persona mueve la página durante la bajada, manda ella
-$(window).on("wheel touchstart keydown mousedown", () => $("html").stop());
-
-/* ---------- Inicio ---------- */
+/* INICIO */
 $("#buscador").val(estado.q);
-marcarFiltros();
-cargarPacks();
+marcarfiltros();
+cargarpacks();

@@ -1,9 +1,10 @@
 $(function () {
+  /* BRIEF: MENÚ RESPONSIVE CON JQUERY */
   const $boton = $(".hamburguesa");
-  const $menu = $("#menu-movil");
+  const $menu = $("#menumovil");
 
-  function abrirMenu(abrir) {
-    $menu.toggleClass("menu-movil--abierto", abrir);
+  function abrirmenu(abrir) {
+    $menu.toggleClass("menuabierto", abrir);
     $boton.attr({
       "aria-expanded": String(abrir),
       "aria-label": abrir ? "Cerrar menú" : "Abrir menú",
@@ -12,22 +13,22 @@ $(function () {
   }
 
   $boton.on("click", function () {
-    abrirMenu($boton.attr("aria-expanded") !== "true");
+    abrirmenu($boton.attr("aria-expanded") !== "true");
   });
 
   $(document).on("keydown", function (evento) {
     if (evento.key === "Escape" && $boton.attr("aria-expanded") === "true") {
-      abrirMenu(false);
+      abrirmenu(false);
       $boton.trigger("focus");
     }
   });
 
-  // Newsletter: solo valida el email, no hay envío real
+  /* NEWSLETTER */
   $(".newsletter").on("submit", function (evento) {
     evento.preventDefault();
     const campo = $(this).find("input")[0];
     const valido = campo.checkValidity();
-    $(".newsletter-mensaje").text(
+    $(".mensajenewsletter").text(
       valido
         ? "¡Gracias! Te avisaremos de lo próximo que salga del grifo."
         : "Escribe un email válido.",
@@ -35,4 +36,19 @@ $(function () {
     if (valido) this.reset();
     else campo.focus();
   });
+
+  /* BRIEF: BOTÓN DESLIZA CON JQUERY */
+  const tiempodesliza = 950;
+
+  $(".deslizatienda, .deslizacatalogo").on("click", function (evento) {
+    evento.preventDefault();
+    const seccion = this.hash;
+    const destino = $(seccion).offset().top - $(".cabecera").outerHeight();
+    $("html")
+      .stop()
+      .animate({ scrollTop: destino }, tiempodesliza, "swing", () => {
+        location.hash = seccion;
+      });
+  });
+  $(window).on("wheel touchstart keydown mousedown", () => $("html").stop());
 });

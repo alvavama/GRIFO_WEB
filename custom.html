@@ -8,33 +8,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
-  <!-- Icono del menú: Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <!-- AOS: animaciones al hacer scroll -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-  <!-- Swiper: mismas librerías que la home -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <link rel="stylesheet" href="css/styles.css?v=8">
-  <!-- Pie común a todas las páginas (el de la home) -->
-  <link rel="stylesheet" href="css/pie.css?v=2">
+  <!-- BRIEF: CSS con variables, Flexbox, Grid y media queries -->
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
-<body>
+<body class="paginacustom">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+  <!-- CABECERA -->
   <header class="cabecera">
-    <nav class="cabecera__nav" aria-label="Principal">
-      <ul class="cabecera__enlaces">
-        <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
-        <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+    <nav class="menu" aria-label="Principal">
+      <ul class="enlaces">
+        <li><a class="botonmenu" href="catalogo.html">Catálogo</a></li>
+        <li><a class="botonmenu" href="tienda.html">Tienda</a></li>
       </ul>
-      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
-      <a class="boton-nav boton-nav--custom" href="custom.html" aria-current="page">Custom</a>
-      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <a class="logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+      <a class="botonmenu botoncustom" href="custom.html" aria-current="page">Custom</a>
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menumovil" aria-label="Abrir menú">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </nav>
-    <ul class="menu-movil" id="menu-movil">
+    <!-- BRIEF: menú responsive con jQuery -->
+    <ul class="menumovil" id="menumovil">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="catalogo.html">Catálogo</a></li>
       <li><a href="tienda.html">Tienda</a></li>
@@ -43,269 +40,260 @@
   </header>
 
   <main id="contenido">
-    <!-- Volver: como en las fichas de la tienda (pack.html). Lleva a la página
-         de la que venías; si no hay ninguna, a la tienda (js/custom.js) -->
-    <div class="volver-fijo">
-      <a class="boton-volver" id="volver" href="tienda.html">VOLVER</a>
+    <div class="volverfijo">
+      <a class="volvercustom" id="volver" href="tienda.html">VOLVER</a>
     </div>
 
-    <!-- =============== PACK 01 · MIX PACK =============== -->
-    <!-- data-*: lo que se guarda en el carrito (mismo formato que la tienda, js/carrito.js).
-         El precio es el de la tienda + 3 € por la personalización -->
-    <section class="pack" id="pack-01" aria-labelledby="pack-01-titulo" data-id="mix-pack" data-nombre="Mix Pack" data-precio="24.9" data-latas="10">
-      <div class="pack__foto" data-aos="fade-right">
-        <!-- Packaging personalizable: dos fotos (una por color) y encima el
-             nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
-        <div class="packaging packaging--mix" data-color="amarillo">
-          <img class="packaging__foto packaging__foto--amarillo" src="img/custom-mix-amarillo.webp" alt="Caja Mix Pack GRIFO × BrewDog en amarillo con latas de Wingman, Hazy Jane, Punk IPA, Elvis Juice y Hazy Jane Tropical" width="1250" height="1250">
-          <img class="packaging__foto packaging__foto--negro" src="img/custom-mix-negro.webp" alt="Caja Mix Pack GRIFO × BrewDog en negro" width="1250" height="1250" loading="lazy">
-          <p class="packaging__nombre" aria-hidden="true"><span class="packaging__texto">TU NOMBRE</span></p>
+    <!-- MIX PACK -->
+    <section class="packcustom" id="pack1" aria-labelledby="pack1titulo" data-id="mixpack" data-nombre="Mix Pack" data-precio="24.9" data-latas="10">
+      <div class="fotocustom" data-aos="fade-right">
+        <div class="caja cajamix" data-color="amarillo">
+          <img class="fotocaja cajaamarillo" src="img/custom-mix-amarillo.webp" alt="Caja Mix Pack GRIFO × BrewDog en amarillo con latas de Wingman, Hazy Jane, Punk IPA, Elvis Juice y Hazy Jane Tropical" width="1250" height="1250">
+          <img class="fotocaja cajanegro" src="img/custom-mix-negro.webp" alt="Caja Mix Pack GRIFO × BrewDog en negro" width="1250" height="1250" loading="lazy">
+          <p class="nombrecaja" aria-hidden="true"><span class="textocaja">TU NOMBRE</span></p>
         </div>
       </div>
-      <article class="pack__info">
-        <div class="pack__bloque" data-aos="fade-up">
-          <div class="pack__etiquetas">
-            <span class="etiqueta etiqueta--negra">PACK 01</span>
+      <article class="infocustom">
+        <div class="bloquecustom" data-aos="fade-up">
+          <div class="etiquetas">
+            <span class="etiqueta etiquetanegra">PACK 01</span>
             <span class="etiqueta">10 latas × 330 ml</span>
           </div>
-          <p class="pack__marca">GRIFO × BREWDOG</p>
-          <h2 class="pack__titulo" id="pack-01-titulo">MIX PACK</h2>
-          <p class="pack__desc">Cinco clásicos de BrewDog, dos latas de cada, para empezar sin pensarlo mucho y descubrir cuál es la tuya.</p>
+          <p class="marcacustom">GRIFO × BREWDOG</p>
+          <h2 class="titulocustom" id="pack1titulo">MIX PACK</h2>
+          <p class="textocustom">Cinco clásicos de BrewDog, dos latas de cada, para empezar sin pensarlo mucho y descubrir cuál es la tuya.</p>
         </div>
 
         <div data-aos="fade-up" data-aos-delay="120">
-          <p class="pack__lista-cabecera" aria-hidden="true"><span>QUÉ LLEVA</span><span>ALC.</span></p>
+          <p class="titulolista" aria-hidden="true"><span>QUÉ LLEVA</span><span>ALC.</span></p>
           <ul aria-label="Qué lleva el pack (cerveza, estilo y graduación)">
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="100">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Wingman</span>
-                <span class="pack__estilo">Session IPA · Rubia</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="100">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Wingman</span>
+                <span class="estilocustom">Session IPA · Rubia</span>
               </span>
-              <span class="pack__alc">4,3 %</span>
+              <span class="gradoscustom">4,3 %</span>
             </li>
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="180">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Hazy Jane</span>
-                <span class="pack__estilo">New England IPA · Rubia · 30 IBU</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="180">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Hazy Jane</span>
+                <span class="estilocustom">New England IPA · Rubia · 30 IBU</span>
               </span>
-              <span class="pack__alc">7,2 %</span>
+              <span class="gradoscustom">7,2 %</span>
             </li>
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="260">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Punk IPA</span>
-                <span class="pack__estilo">Clásico posmoderno. Punzante. Tropical. Lupulado · Rubia · 40 IBU</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="260">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Punk IPA</span>
+                <span class="estilocustom">Clásico posmoderno. Punzante. Tropical. Lupulado · Rubia · 40 IBU</span>
               </span>
-              <span class="pack__alc">5,6 %</span>
+              <span class="gradoscustom">5,6 %</span>
             </li>
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="340">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Elvis Juice</span>
-                <span class="pack__estilo">IPA infusionada con cítricos · Ámbar · 60 IBU</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="340">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Elvis Juice</span>
+                <span class="estilocustom">IPA infusionada con cítricos · Ámbar · 60 IBU</span>
               </span>
-              <span class="pack__alc">6,5 %</span>
+              <span class="gradoscustom">6,5 %</span>
             </li>
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="420">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Hazy Jane Tropical</span>
-                <span class="pack__estilo">Hazy IPA con maracuyá y mango · Rubia</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="420">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Hazy Jane Tropical</span>
+                <span class="estilocustom">Hazy IPA con maracuyá y mango · Rubia</span>
               </span>
-              <span class="pack__alc">5,0 %</span>
+              <span class="gradoscustom">5,0 %</span>
             </li>
           </ul>
         </div>
 
-        <!-- Personalización: nombre en el packaging y color de la caja -->
+        <!-- BRIEF: personalización con jQuery -->
         <div class="personaliza" data-aos="fade-up" data-aos-delay="180">
-          <p class="personaliza__titulo">PERSONALIZA TU PACKAGING</p>
-          <div class="personaliza__campo">
-            <label class="personaliza__etiqueta" for="nombre-01">Brewdog para...</label>
-            <input class="personaliza__input" id="nombre-01" name="nombre-01" type="text" maxlength="14" placeholder="Tu nombre" autocomplete="given-name" spellcheck="false">
+          <p class="titulopersonaliza">PERSONALIZA TU PACKAGING</p>
+          <div class="campopersonaliza">
+            <label class="etiquetapersonaliza" for="nombre1">Brewdog para...</label>
+            <input class="inputpersonaliza" id="nombre1" name="nombre-01" type="text" maxlength="14" placeholder="Tu nombre" autocomplete="given-name" spellcheck="false">
           </div>
-          <fieldset class="personaliza__colores">
-            <legend class="personaliza__etiqueta">Color del pack</legend>
+          <fieldset class="colores">
+            <legend class="etiquetapersonaliza">Color del pack</legend>
             <label class="color">
               <input type="radio" name="color-01" value="amarillo" checked>
-              <span class="color__muestra color__muestra--amarillo" aria-hidden="true"></span>
+              <span class="circulocolor circuloamarillo" aria-hidden="true"></span>
               <span>Amarillo</span>
             </label>
             <label class="color">
               <input type="radio" name="color-01" value="negro">
-              <span class="color__muestra color__muestra--negro" aria-hidden="true"></span>
+              <span class="circulocolor circulonegro" aria-hidden="true"></span>
               <span>Negro</span>
             </label>
           </fieldset>
         </div>
 
-        <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
-          <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor">24,90 €</span></p>
-          <p class="pack__precio-nota">21,90 € en tienda + 3,00 € por personalizar el packaging</p>
-          <!-- Cantidad y total, como en las fichas de la tienda (pack.html) -->
-          <div class="compra">
+        <div class="bloquecustom" data-aos="fade-up" data-aos-delay="240">
+          <p class="preciocustom"><span class="textoprecio">PRECIO</span><span class="numeroprecio">24,90 €</span></p>
+          <p class="notaprecio">21,90 € en tienda + 3,00 € por personalizar el packaging</p>
+          <div class="cantidadtotal">
             <div>
-              <p class="compra__titulo" id="titulo-cantidad-01">Cantidad</p>
-              <div class="compra__caja" role="group" aria-labelledby="titulo-cantidad-01">
-                <button class="compra__signo compra__menos" type="button" aria-label="Quitar uno">−</button>
-                <span class="compra__cantidad" aria-live="polite">1</span>
-                <button class="compra__signo compra__mas" type="button" aria-label="Añadir uno">+</button>
+              <p class="titulocantidad" id="titulocantidad1">Cantidad</p>
+              <div class="cajacantidad" role="group" aria-labelledby="titulocantidad1">
+                <button class="signo restar" type="button" aria-label="Quitar uno">−</button>
+                <span class="numerocantidad" aria-live="polite">1</span>
+                <button class="signo sumar" type="button" aria-label="Añadir uno">+</button>
               </div>
             </div>
             <div>
-              <p class="compra__titulo">Total</p>
-              <p class="compra__caja compra__total"></p>
+              <p class="titulocantidad">Total</p>
+              <p class="cajacantidad cajatotal"></p>
             </div>
           </div>
-          <button class="pack__comprar boton-amarillo" type="button">
-            <span class="pack__comprar-texto">COMPRAR PACK</span><span class="pack__comprar-flecha" aria-hidden="true">→</span>
+          <button class="comprarcustom botonamarillo" type="button">
+            <span class="textocomprar">COMPRAR PACK</span><span class="flechacomprar" aria-hidden="true">→</span>
           </button>
-          <p class="pack__nota">Envío en 24/48 h · Solo mayores de 18 años</p>
+          <p class="notacustom">Envío en 24/48 h · Solo mayores de 18 años</p>
         </div>
       </article>
     </section>
 
-    <!-- =============== PACK 02 · ALCOHOL FREE MIX PACK =============== -->
-    <section class="pack" id="pack-02" aria-labelledby="pack-02-titulo" data-id="alcohol-free-mix-pack" data-nombre="Alcohol Free Mix Pack" data-precio="20.9" data-latas="8">
-      <div class="pack__foto" data-aos="fade-right">
-        <!-- Packaging personalizable: dos fotos (una por color) y encima el
-             nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
-        <div class="packaging packaging--af" data-color="amarillo">
-          <img class="packaging__foto packaging__foto--amarillo" src="img/custom-af-amarillo.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en amarillo con latas de Wingman AF, Hazy Jane AF, Punk AF y Lost AF" width="600" height="600">
-          <img class="packaging__foto packaging__foto--negro" src="img/custom-af-negro.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en negro" width="600" height="600" loading="lazy">
-          <p class="packaging__nombre" aria-hidden="true"><span class="packaging__texto">TU NOMBRE</span></p>
+    <!-- ALCOHOL FREE MIX PACK -->
+    <section class="packcustom" id="pack2" aria-labelledby="pack2titulo" data-id="alcoholfreemixpack" data-nombre="Alcohol Free Mix Pack" data-precio="20.9" data-latas="8">
+      <div class="fotocustom" data-aos="fade-right">
+        <div class="caja cajasin" data-color="amarillo">
+          <img class="fotocaja cajaamarillo" src="img/custom-af-amarillo.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en amarillo con latas de Wingman AF, Hazy Jane AF, Punk AF y Lost AF" width="600" height="600">
+          <img class="fotocaja cajanegro" src="img/custom-af-negro.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en negro" width="600" height="600" loading="lazy">
+          <p class="nombrecaja" aria-hidden="true"><span class="textocaja">TU NOMBRE</span></p>
         </div>
       </div>
-      <article class="pack__info pack__info--02">
-        <div class="pack__bloque" data-aos="fade-up">
-          <div class="pack__etiquetas">
-            <span class="etiqueta etiqueta--negra">PACK 02</span>
+      <article class="infocustom infocustom2">
+        <div class="bloquecustom" data-aos="fade-up">
+          <div class="etiquetas">
+            <span class="etiqueta etiquetanegra">PACK 02</span>
             <span class="etiqueta">8 latas × 330 ml</span>
           </div>
-          <p class="pack__marca">GRIFO × BREWDOG</p>
-          <h2 class="pack__titulo" id="pack-02-titulo">ALCOHOL FREE MIX PACK</h2>
-          <p class="pack__desc">Las mismas ganas, sin alcohol. Cuatro AF de BrewDog, dos latas de cada, para quien conduce, entrena o simplemente no le apetece.</p>
+          <p class="marcacustom">GRIFO × BREWDOG</p>
+          <h2 class="titulocustom" id="pack2titulo">ALCOHOL FREE MIX PACK</h2>
+          <p class="textocustom">Las mismas ganas, sin alcohol. Cuatro AF de BrewDog, dos latas de cada, para quien conduce, entrena o simplemente no le apetece.</p>
         </div>
 
         <div data-aos="fade-up" data-aos-delay="120">
-          <p class="pack__lista-cabecera" aria-hidden="true"><span>QUÉ LLEVA</span><span>ALC.</span></p>
+          <p class="titulolista" aria-hidden="true"><span>QUÉ LLEVA</span><span>ALC.</span></p>
           <ul aria-label="Qué lleva el pack (cerveza, estilo y graduación)">
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="100">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Wingman AF</span>
-                <span class="pack__estilo">Session IPA sin alcohol · Rubia</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="100">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Wingman AF</span>
+                <span class="estilocustom">Session IPA sin alcohol · Rubia</span>
               </span>
-              <span class="pack__alc">0,5 %</span>
+              <span class="gradoscustom">0,5 %</span>
             </li>
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="180">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Hazy Jane AF</span>
-                <span class="pack__estilo">New England IPA sin alcohol</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="180">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Hazy Jane AF</span>
+                <span class="estilocustom">New England IPA sin alcohol</span>
               </span>
-              <span class="pack__alc">0,5 %</span>
+              <span class="gradoscustom">0,5 %</span>
             </li>
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="260">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Punk AF</span>
-                <span class="pack__estilo">IPA sin alcohol · Rubia</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="260">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Punk AF</span>
+                <span class="estilocustom">IPA sin alcohol · Rubia</span>
               </span>
-              <span class="pack__alc">0,5 %</span>
+              <span class="gradoscustom">0,5 %</span>
             </li>
-            <li class="pack__fila" data-aos="fade-left" data-aos-delay="340">
-              <span class="pack__cantidad">2×</span>
-              <span class="pack__cerveza">
-                <span class="pack__nombre" lang="en">Lost AF</span>
-                <span class="pack__estilo">Lager sin alcohol · Rubia</span>
+            <li class="filacustom" data-aos="fade-left" data-aos-delay="340">
+              <span class="cantidadcustom">2×</span>
+              <span class="cervezacustom">
+                <span class="nombrecustom" lang="en">Lost AF</span>
+                <span class="estilocustom">Lager sin alcohol · Rubia</span>
               </span>
-              <span class="pack__alc">0,5 %</span>
+              <span class="gradoscustom">0,5 %</span>
             </li>
           </ul>
         </div>
 
-        <!-- Personalización: nombre en el packaging y color de la caja -->
+        <!-- BRIEF: personalización con jQuery -->
         <div class="personaliza" data-aos="fade-up" data-aos-delay="180">
-          <p class="personaliza__titulo">PERSONALIZA TU PACKAGING</p>
-          <div class="personaliza__campo">
-            <label class="personaliza__etiqueta" for="nombre-02">Brewdog para...</label>
-            <input class="personaliza__input" id="nombre-02" name="nombre-02" type="text" maxlength="14" placeholder="Tu nombre" autocomplete="given-name" spellcheck="false">
+          <p class="titulopersonaliza">PERSONALIZA TU PACKAGING</p>
+          <div class="campopersonaliza">
+            <label class="etiquetapersonaliza" for="nombre2">Brewdog para...</label>
+            <input class="inputpersonaliza" id="nombre2" name="nombre-02" type="text" maxlength="14" placeholder="Tu nombre" autocomplete="given-name" spellcheck="false">
           </div>
-          <fieldset class="personaliza__colores">
-            <legend class="personaliza__etiqueta">Color del pack</legend>
+          <fieldset class="colores">
+            <legend class="etiquetapersonaliza">Color del pack</legend>
             <label class="color">
               <input type="radio" name="color-02" value="amarillo" checked>
-              <span class="color__muestra color__muestra--amarillo" aria-hidden="true"></span>
+              <span class="circulocolor circuloamarillo" aria-hidden="true"></span>
               <span>Amarillo</span>
             </label>
             <label class="color">
               <input type="radio" name="color-02" value="negro">
-              <span class="color__muestra color__muestra--negro" aria-hidden="true"></span>
+              <span class="circulocolor circulonegro" aria-hidden="true"></span>
               <span>Negro</span>
             </label>
           </fieldset>
         </div>
 
-        <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
-          <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor">20,90 €</span></p>
-          <p class="pack__precio-nota">17,90 € en tienda + 3,00 € por personalizar el packaging</p>
-          <!-- Cantidad y total, como en las fichas de la tienda (pack.html) -->
-          <div class="compra">
+        <div class="bloquecustom" data-aos="fade-up" data-aos-delay="240">
+          <p class="preciocustom"><span class="textoprecio">PRECIO</span><span class="numeroprecio">20,90 €</span></p>
+          <p class="notaprecio">17,90 € en tienda + 3,00 € por personalizar el packaging</p>
+          <div class="cantidadtotal">
             <div>
-              <p class="compra__titulo" id="titulo-cantidad-02">Cantidad</p>
-              <div class="compra__caja" role="group" aria-labelledby="titulo-cantidad-02">
-                <button class="compra__signo compra__menos" type="button" aria-label="Quitar uno">−</button>
-                <span class="compra__cantidad" aria-live="polite">1</span>
-                <button class="compra__signo compra__mas" type="button" aria-label="Añadir uno">+</button>
+              <p class="titulocantidad" id="titulocantidad2">Cantidad</p>
+              <div class="cajacantidad" role="group" aria-labelledby="titulocantidad2">
+                <button class="signo restar" type="button" aria-label="Quitar uno">−</button>
+                <span class="numerocantidad" aria-live="polite">1</span>
+                <button class="signo sumar" type="button" aria-label="Añadir uno">+</button>
               </div>
             </div>
             <div>
-              <p class="compra__titulo">Total</p>
-              <p class="compra__caja compra__total"></p>
+              <p class="titulocantidad">Total</p>
+              <p class="cajacantidad cajatotal"></p>
             </div>
           </div>
-          <button class="pack__comprar boton-amarillo" type="button">
-            <span class="pack__comprar-texto">COMPRAR PACK</span><span class="pack__comprar-flecha" aria-hidden="true">→</span>
+          <button class="comprarcustom botonamarillo" type="button">
+            <span class="textocomprar">COMPRAR PACK</span><span class="flechacomprar" aria-hidden="true">→</span>
           </button>
-          <p class="pack__nota">Envío en 24/48 h · Solo mayores de 18 años</p>
+          <p class="notacustom">Envío en 24/48 h · Solo mayores de 18 años</p>
         </div>
       </article>
     </section>
   </main>
 
-  <!-- Aviso y cesta, igual que en la tienda: la cesta lleva al resumen de compra -->
+  <!-- AVISO Y CESTA -->
   <p class="aviso" id="aviso" role="status"></p>
 
   <a class="cesta" id="cesta" href="ResumenCompra.html">
     <img src="img/icono-cesta.png" alt="Ver resumen de compra. En la cesta:" width="1254" height="1254">
-    <span class="cesta__cantidad" id="cesta-cantidad"></span>
+    <span class="numerocesta" id="cestacantidad"></span>
   </a>
 
-  <footer class="pie">
-    <div class="pie__columnas">
-      <section class="pie__columna">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="columnasfooter">
+      <section class="columnafooter">
         <h2>GRIFO</h2>
-        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <p class="textofooter">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
         <form class="newsletter" novalidate>
           <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
           <button type="submit">SUSCRIBIRME</button>
         </form>
-        <p class="newsletter-mensaje" role="status"></p>
+        <p class="mensajenewsletter" role="status"></p>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>EXPLORA</h2>
         <ul>
           <li><a href="catalogo.html">Catálogo</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="catalogo.html">Marcas</a></li>
           <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#sobrenosotros">Sobre nosotros</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>AYUDA</h2>
         <ul>
           <li><a href="#">Envíos y devoluciones</a></li>
@@ -314,7 +302,7 @@
           <li><a href="mailto:hola@grifo.es">Contacto</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>CONTACTO</h2>
         <ul>
           <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
@@ -325,21 +313,22 @@
         </ul>
       </section>
     </div>
-    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
-    <div class="pie__final">
-      <p class="pie__logo" aria-hidden="true">GRIFO</p>
-      <div class="pie__legal">
+    <div class="finalfooter">
+      <p class="logofooter" aria-hidden="true">GRIFO</p>
+      <div class="legal">
         <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
         <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
       </div>
     </div>
   </footer>
 
+  <!-- BRIEF: jQuery desde CDN -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- BRIEF: librería AOS (animaciones al bajar) -->
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/comun.js?v=2"></script>
-  <script src="js/carrito.js"></script>
-  <script src="js/custom.js?v=6"></script>
+  <script src="js/comun.js?v=5"></script>
+  <script src="js/carrito.js?v=4"></script>
+  <script src="js/custom.js?v=9"></script>
 </body>
 </html>

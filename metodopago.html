@@ -8,25 +8,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/sytyleformulario.css?v=15">
-  <!-- Pie común a todas las páginas -->
-  <link rel="stylesheet" href="css/pie.css?v=2">
+  <!-- BRIEF: CSS con variables, Flexbox, Grid y media queries -->
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
-<body>
+<body class="paginacompra">
 
+<!-- CABECERA -->
 <header class="cabecera">
-  <nav class="cabecera__nav" aria-label="Principal">
-    <ul class="cabecera__enlaces">
-      <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
-      <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+  <nav class="menu" aria-label="Principal">
+    <ul class="enlaces">
+      <li><a class="botonmenu" href="catalogo.html">Catálogo</a></li>
+      <li><a class="botonmenu" href="tienda.html">Tienda</a></li>
     </ul>
-    <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
-    <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
-    <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+    <a class="logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+    <a class="botonmenu botoncustom" href="custom.html">Custom</a>
+    <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menumovil" aria-label="Abrir menú">
       <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
   </nav>
-  <ul class="menu-movil" id="menu-movil">
+  <!-- BRIEF: menú responsive con jQuery -->
+  <ul class="menumovil" id="menumovil">
     <li><a href="index.html">Inicio</a></li>
     <li><a href="catalogo.html">Catálogo</a></li>
     <li><a href="tienda.html">Tienda</a></li>
@@ -35,49 +36,51 @@
 </header>
 
 <main class="pago">
-  <h1 class="pago-titulo">Método de Pago</h1>
+  <h1 class="titulocompra">Método de Pago</h1>
 
   <div class="pasos" aria-hidden="true">
-    <span class="active"></span><span class="active"></span><span class="active"></span>
+    <span class="pasoactivo"></span><span class="pasoactivo"></span><span class="pasoactivo"></span>
   </div>
-  <div class="etiq">
+  <div class="nombrespasos">
     <span>1. Resumen de compra</span>
     <span>2. Datos personales</span>
     <span>3. Método de pago</span>
   </div>
 
-  <section class="rapido" aria-label="Pago rápido">
-    <button type="button" class="wallet" data-metodo="google">
+  <!-- PAGO RÁPIDO -->
+  <section class="pagorapido" aria-label="Pago rápido">
+    <button type="button" class="botonwallet" data-metodo="google">
       <img src="img/pago-google-pay.png" alt="Pagar con Google Pay" width="494" height="103">
     </button>
-    <button type="button" class="wallet" data-metodo="apple">
+    <button type="button" class="botonwallet" data-metodo="apple">
       <img src="img/pago-apple-pay.png" alt="Pagar con Apple Pay" width="494" height="103">
     </button>
   </section>
 
   <p class="separador"><span>Otros métodos</span></p>
 
-  <h2 class="pago-sub">Pago</h2>
-  <p class="pago-intro">La dirección de facturación de su método de pago debe coincidir con la dirección de envío. Todas las transacciones son seguras y están encriptadas.</p>
+  <h2 class="subtitulopago">Pago</h2>
+  <p class="textopago">La dirección de facturación de su método de pago debe coincidir con la dirección de envío. Todas las transacciones son seguras y están encriptadas.</p>
 
-  <form id="form-pago" class="metodos" novalidate>
+  <!-- BRIEF: métodos de pago con jQuery -->
+  <form id="formpago" class="metodos" novalidate>
 
-    <div class="metodo metodo--activo">
-      <label class="metodo__cabecera">
+    <div class="metodo metodoactivo">
+      <label class="titulometodo">
         <input type="radio" name="metodo" value="tarjeta" checked>
-        <span class="metodo__nombre">Tarjeta de Crédito/Débito</span>
+        <span class="nombremetodo">Tarjeta de Crédito/Débito</span>
       </label>
-      <div class="metodo__panel">
-        <div class="campo campo--completo">
+      <div class="contenidometodo">
+        <div class="campo campocompleto">
           <input id="numero" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="Número de tarjeta" aria-label="Número de tarjeta" maxlength="19">
           <span class="error" data-para="numero"></span>
         </div>
         <div class="fila">
           <div class="campo">
             <div class="fecha">
-              <span class="fecha__texto">Fecha de caducidad</span>
+              <span class="textofecha">Fecha de caducidad</span>
               <input id="mes" type="text" inputmode="numeric" autocomplete="cc-exp-month" placeholder="MM" maxlength="2" aria-label="Mes de expiración">
-              <span class="fecha__barra">/</span>
+              <span class="barrafecha">/</span>
               <input id="anio" type="text" inputmode="numeric" autocomplete="cc-exp-year" placeholder="AA" maxlength="2" aria-label="Año de expiración">
             </div>
             <span class="error" data-para="fecha"></span>
@@ -87,7 +90,7 @@
             <span class="error" data-para="cvv"></span>
           </div>
         </div>
-        <div class="campo campo--completo">
+        <div class="campo campocompleto">
           <input id="titular" type="text" autocomplete="cc-name" placeholder="Nombre de la tarjeta" aria-label="Nombre de la tarjeta">
           <span class="error" data-para="titular"></span>
         </div>
@@ -96,68 +99,69 @@
     </div>
 
     <div class="metodo">
-      <label class="metodo__cabecera">
+      <label class="titulometodo">
         <input type="radio" name="metodo" value="apple">
-        <span class="metodo__nombre">Apple Pay</span>
+        <span class="nombremetodo">Apple Pay</span>
       </label>
-      <div class="metodo__panel"><p class="metodo__aviso">Confirmarás el pago con Face ID o Touch ID.</p></div>
+      <div class="contenidometodo"><p class="textometodo">Confirmarás el pago con Face ID o Touch ID.</p></div>
     </div>
 
     <div class="metodo">
-      <label class="metodo__cabecera">
+      <label class="titulometodo">
         <input type="radio" name="metodo" value="google">
-        <span class="metodo__nombre">Google Pay</span>
+        <span class="nombremetodo">Google Pay</span>
       </label>
-      <div class="metodo__panel"><p class="metodo__aviso">Pagarás con la tarjeta guardada en tu cuenta de Google.</p></div>
+      <div class="contenidometodo"><p class="textometodo">Pagarás con la tarjeta guardada en tu cuenta de Google.</p></div>
     </div>
 
     <div class="metodo">
-      <label class="metodo__cabecera">
+      <label class="titulometodo">
         <input type="radio" name="metodo" value="bizum">
-        <span class="metodo__nombre">Bizum<small>Solo para dentro de la UE</small></span>
+        <span class="nombremetodo">Bizum<small>Solo para dentro de la UE</small></span>
       </label>
-      <div class="metodo__panel"><p class="metodo__aviso">Recibirás la solicitud de pago en tu app del banco.</p></div>
+      <div class="contenidometodo"><p class="textometodo">Recibirás la solicitud de pago en tu app del banco.</p></div>
     </div>
 
     <div class="metodo">
-      <label class="metodo__cabecera">
+      <label class="titulometodo">
         <input type="radio" name="metodo" value="paypal">
-        <span class="metodo__nombre">PayPal</span>
+        <span class="nombremetodo">PayPal</span>
       </label>
-      <div class="metodo__panel"><p class="metodo__aviso">Te llevaremos a PayPal para terminar el pago.</p></div>
+      <div class="contenidometodo"><p class="textometodo">Te llevaremos a PayPal para terminar el pago.</p></div>
     </div>
 
-    <p id="total-pago" class="total-pago" hidden>Total a pagar: <strong></strong></p>
+    <p id="totalpago" class="totalpago" hidden>Total a pagar: <strong></strong></p>
     <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
-    <div class="pago__botones">
+    <div class="botonespago">
       <a class="finalizar" href="datos.html">Volver atrás</a>
       <button type="submit" class="finalizar">Finalizar Compra</button>
     </div>
   </form>
 </main>
 
-  <footer class="pie">
-    <div class="pie__columnas">
-      <section class="pie__columna">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="columnasfooter">
+      <section class="columnafooter">
         <h2>GRIFO</h2>
-        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <p class="textofooter">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
         <form class="newsletter" novalidate>
           <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
           <button type="submit">SUSCRIBIRME</button>
         </form>
-        <p class="newsletter-mensaje" role="status"></p>
+        <p class="mensajenewsletter" role="status"></p>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>EXPLORA</h2>
         <ul>
           <li><a href="catalogo.html">Catálogo</a></li>
           <li><a href="tienda.html">Tienda</a></li>
           <li><a href="catalogo.html">Marcas</a></li>
           <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#sobrenosotros">Sobre nosotros</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>AYUDA</h2>
         <ul>
           <li><a href="#">Envíos y devoluciones</a></li>
@@ -166,7 +170,7 @@
           <li><a href="mailto:hola@grifo.es">Contacto</a></li>
         </ul>
       </section>
-      <section class="pie__columna">
+      <section class="columnafooter">
         <h2>CONTACTO</h2>
         <ul>
           <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
@@ -177,18 +181,18 @@
         </ul>
       </section>
     </div>
-    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
-    <div class="pie__final">
-      <p class="pie__logo" aria-hidden="true">GRIFO</p>
-      <div class="pie__legal">
+    <div class="finalfooter">
+      <p class="logofooter" aria-hidden="true">GRIFO</p>
+      <div class="legal">
         <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
         <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
       </div>
     </div>
   </footer>
 
+<!-- BRIEF: jQuery desde CDN -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/carrito.js?v=3"></script>
-<script src="js/metodo.js?v=6"></script>
+<script src="js/carrito.js?v=4"></script>
+<script src="js/metodo.js?v=8"></script>
 </body>
 </html>
