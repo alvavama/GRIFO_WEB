@@ -8,13 +8,25 @@
    
 </head>
 <body>
-    <header>
-        
-     <h2>GRIFO</h2>
-
-
-
-    </header>
+   <header class="cabecera">
+    <nav class="cabecera__nav" aria-label="Principal">
+      <ul class="cabecera__enlaces">
+        <li><a class="boton-nav" href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+      </ul>
+      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+      <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </nav>
+    <ul class="menu-movil" id="menu-movil">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a href="custom.html">Custom</a></li>
+    </ul>
+  </header>
 
     <main>
         <div>
