@@ -86,4 +86,97 @@ $(function () {
     $(window).on("resize", ajustar);
     if (document.fonts) document.fonts.ready.then(ajustar);
   });
+
+  /* ---------- Compra: mismo proceso que la tienda ----------
+     Como en las fichas de la tienda (js/packs.js):
+     · +/- elige la cantidad (de 1 a CANTIDAD_MAXIMA) y el total se recalcula
+     · COMPRAR PACK lo guarda en el carrito (js/carrito.js), sale el aviso y
+       aparece la cesta, que lleva al resumen de compra (ResumenCompra.html)
+     Cada personalización (nombre + color) es una línea distinta del carrito */
+  let esperaAviso = null;
+  function avisar(texto) {
+    clearTimeout(esperaAviso);
+    $("#aviso").text(texto).addClass("aviso--visible");
+    esperaAviso = setTimeout(() => $("#aviso").removeClass("aviso--visible"), 3000);
+  }
+
+  // Cesta de abajo a la derecha: suma las unidades de todos los packs
+  function pintarCesta(conSalto) {
+    const total = leerCarrito().reduce((suma, linea) => suma + linea.cantidad, 0);
+    $("#cesta-cantidad").text(total);
+    const $cesta = $("#cesta").toggleClass("cesta--visible", total > 0).removeClass("cesta--salto");
+    if (conSalto) {
+      void $cesta[0].offsetWidth; // repite la animación aunque se pulse seguido
+      $cesta.addClass("cesta--salto");
+    }
+  }
+
+  function anadirAlCarrito(producto, cantidad) {
+    const carrito = leerCarrito();
+    const linea = carrito.find((item) => item.id === producto.id);
+    // Si con lo que ya hay se pasa del máximo, añade solo lo que cabe
+    const hueco = CANTIDAD_MAXIMA - (linea ? linea.cantidad : 0);
+    if (hueco <= 0) {
+      avisar(`Ya tienes el máximo de ${CANTIDAD_MAXIMA} × ${producto.nombre}`);
+      return;
+    }
+    const anadidos = Math.min(cantidad, hueco);
+    if (linea) linea.cantidad += anadidos;
+    else carrito.push({ ...producto, cantidad: anadidos });
+    try {
+      guardarCarrito(carrito);
+      pintarCesta(true);
+      const tope = anadidos < cantidad ? ` (máximo ${CANTIDAD_MAXIMA})` : "";
+      avisar(`Añadido al carrito: ${anadidos} × ${producto.nombre}${tope}`);
+    } catch (error) {
+      avisar("No se ha podido guardar en el carrito");
+    }
+  }
+
+  $(".pack").each(function () {
+    const $pack = $(this);
+    const datos = $pack.data(); // data-id, data-nombre, data-precio, data-latas
+    let cantidad = 1;
+
+    function cambiarCantidad(nueva) {
+      cantidad = Math.min(Math.max(nueva, 1), CANTIDAD_MAXIMA);
+      $pack.find(".compra__cantidad").text(cantidad);
+      $pack.find(".compra__total").text(formatoEuros(datos.precio * cantidad));
+      $pack.find(".compra__menos").prop("disabled", cantidad === 1);
+      $pack.find(".compra__mas").prop("disabled", cantidad === CANTIDAD_MAXIMA);
+    }
+
+    $pack.find(".compra__menos").on("click", () => cambiarCantidad(cantidad - 1));
+    $pack.find(".compra__mas").on("click", () => cambiarCantidad(cantidad + 1));
+
+    $pack.find(".pack__comprar").on("click", function () {
+      const nombre = $pack.find(".personaliza__input").val().trim().toUpperCase();
+      const color = $pack.find('input[type="radio"]:checked').val();
+      const caja = color === "negro" ? "Caja negra" : "Caja amarilla";
+      anadirAlCarrito(
+        {
+          // id distinto para cada personalización: así no se mezclan en el carrito
+          id: `custom-${datos.id}-${color}-${nombre || "sin-nombre"}`,
+          nombre: [`${datos.nombre} personalizado`, nombre && `Brewdog para ${nombre}`, caja].filter(Boolean).join(" · "),
+          precio: datos.precio,
+          imagen: $pack.find(`.packaging__foto--${color}`).attr("src"),
+          latas: datos.latas,
+          personalizacion: { nombre, color },
+        },
+        cantidad,
+      );
+    });
+
+    cambiarCantidad(1);
+  });
+
+  // Al cargar la página y también al volver con el botón "atrás"
+  $(window).on("pageshow", () => pintarCesta(false));
+  pintarCesta(false);
 });
+
+/* Igual que en la tienda: el carrito dura mientras se navega por la web;
+   al recargar la página, empieza vacío */
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  sessionStorage.removeItem("carrito");
+}
