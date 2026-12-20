@@ -483,47 +483,24 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 .pack__comprar-flecha { font-size: 24px; }
 .pack__nota { font-size: 14px; }
 
-/* ---------- Pie a pantalla completa ----------
-   El pie (catalogo-ficha.css) mide siempre el alto de la pantalla
-   (menos la cabecera fija, que queda por encima al llegar al final):
-   la palabra GRIFO del final ocupa el hueco que dejan las columnas
-   y se ajusta a él (unidades de contenedor: cqw de ancho, cqh de alto). */
-.pie {
+/* ---------- Pie (frame FOOTER de Figma) ----------
+   Columnas y textos vienen de catalogo-ficha.css. Aquí solo cambia la
+   última franja: GRIFO pequeño en contorno a la izquierda y el texto
+   legal a la derecha, en la misma fila. */
+.pie { border-bottom: 1px solid var(--negro); }
+.pie__final {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--alto-cabecera));
-  min-height: calc(100svh - var(--alto-cabecera));
+  gap: 16px;
+  padding: 20px 24px;
 }
-.pie__columnas,
-.pie__legal { flex: none; }
+.pie__final .pie__legal { padding: 0; border: 0; }
 .pie .pie__logo {
-  display: flex;
-  flex: 1 1 0;
-  align-items: flex-end; /* la palabra se apoya en el borde inferior, como en Figma */
-  justify-content: center;
-  min-height: 18vw;
   height: auto;
   padding: 0;
-  container-type: size;
-}
-.pie__logo span {
-  font-size: min(27cqw, 128cqh);
-  line-height: 0.78;
-}
-/* En móvil el pie se compacta en dos columnas para que quepa en una pantalla */
-@media (max-width: 767px) {
-  .pie__columnas { grid-template-columns: 1fr 1fr; }
-  .pie__columna { gap: 10px; padding: 16px var(--margen); }
-  .pie__columna:first-child,
-  .pie__columna:last-child { grid-column: 1 / -1; }
-  .pie__columna:nth-child(2) { border-right: 1px solid var(--negro); }
-  .pie__columna:last-child ul { columns: 2; column-gap: 16px; }
-  .pie__columna:last-child li { break-inside: avoid; }
-  .pie h2 { font-size: 20px; }
-  .pie li + li { margin-top: 6px; }
-  .pie__columna:last-child li,
-  .pie__columna:last-child li + li { margin: 0; padding-bottom: 6px; }
-  .pie__legal { padding: 12px var(--margen); font-size: 12px; }
+  font-size: 22vw;
+  line-height: 0.75;
+  text-align: left;
 }
 
 /* ---------- 8. Escritorio ---------- */
@@ -750,6 +727,19 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     padding: calc(16 * var(--u)) calc(26 * var(--u));
     font-size: calc(18 * var(--u));
   }
+
+  /* Pie */
+  .pie__columna { min-height: calc(381 * var(--u)); }
+  .pie__final {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    height: calc(140 * var(--u));
+    padding: 0 calc(40 * var(--u));
+  }
+  .pie .pie__logo { font-size: calc(139 * var(--u)); }
+  .pie__final .pie__legal { width: calc(858 * var(--u)); }
 
   /* Custom */
   .pack { height: calc(1195 * var(--u)); }
