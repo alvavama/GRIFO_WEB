@@ -6,9 +6,9 @@
   <title>Método de pago · GRIFO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;300;400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/sytyleformulario.css?v=2">
+  <link rel="stylesheet" href="css/sytyleformulario.css?v=14">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
 </header>
 
 <main class="pago">
-  <h1 class="pago-titulo">Metodo de Pago</h1>
+  <h1 class="pago-titulo">Método de Pago</h1>
 
   <div class="pasos" aria-hidden="true">
     <span class="active"></span><span class="active"></span><span class="active"></span>
@@ -45,11 +45,11 @@
   </div>
 
   <section class="rapido" aria-label="Pago rápido">
-    <button type="button" class="wallet wallet--google" data-metodo="google">
-      <span class="wallet__g" aria-hidden="true">G</span> PAY
+    <button type="button" class="wallet" data-metodo="google">
+      <img src="IMAGENES/GOOGLE%20PAY.png" alt="Pagar con Google Pay" width="494" height="103">
     </button>
-    <button type="button" class="wallet wallet--apple" data-metodo="apple">
-      <span aria-hidden="true">&#63743;</span>PAY
+    <button type="button" class="wallet" data-metodo="apple">
+      <img src="IMAGENES/APPLE%20PAY.png" alt="Pagar con Apple Pay" width="494" height="103">
     </button>
   </section>
 
@@ -67,12 +67,13 @@
       </label>
       <div class="metodo__panel">
         <div class="campo campo--completo">
-          <input id="numero" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="Número de tarjeta" maxlength="23">
+          <input id="numero" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="Número de tarjeta" aria-label="Número de tarjeta" maxlength="19">
           <span class="error" data-para="numero"></span>
         </div>
         <div class="fila">
           <div class="campo">
             <div class="fecha">
+              <span class="fecha__texto">Fecha de caducidad</span>
               <input id="mes" type="text" inputmode="numeric" autocomplete="cc-exp-month" placeholder="MM" maxlength="2" aria-label="Mes de expiración">
               <span class="fecha__barra">/</span>
               <input id="anio" type="text" inputmode="numeric" autocomplete="cc-exp-year" placeholder="AA" maxlength="2" aria-label="Año de expiración">
@@ -80,12 +81,12 @@
             <span class="error" data-para="fecha"></span>
           </div>
           <div class="campo">
-            <input id="cvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="Código de seguridad" maxlength="4">
+            <input id="cvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="Código de seguridad" aria-label="Código de seguridad" maxlength="4">
             <span class="error" data-para="cvv"></span>
           </div>
         </div>
         <div class="campo campo--completo">
-          <input id="titular" type="text" autocomplete="cc-name" placeholder="Nombre de la tarjeta">
+          <input id="titular" type="text" autocomplete="cc-name" placeholder="Nombre de la tarjeta" aria-label="Nombre de la tarjeta">
           <span class="error" data-para="titular"></span>
         </div>
         <label class="guardar"><input type="checkbox" id="guardar"> Guardar tarjeta</label>
@@ -126,7 +127,10 @@
 
     <p id="total-pago" class="total-pago" hidden>Total a pagar: <strong></strong></p>
     <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
-    <button type="submit" class="finalizar">Finalizar compra</button>
+    <div class="pago__botones">
+      <a class="finalizar" href="datos.html">Volver atrás</a>
+      <button type="submit" class="finalizar">Finalizar Compra</button>
+    </div>
   </form>
 </main>
 
@@ -179,7 +183,7 @@
 </footer>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/carrito.js"></script>
-<script src="js/metodo.js?v=2"></script>
+<script src="js/carrito.js?v=3"></script>
+<script src="js/metodo.js?v=5"></script>
 </body>
 </html>

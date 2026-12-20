@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/sytyleformulario.css?v=7">
+  <link rel="stylesheet" href="css/sytyleformulario.css?v=14">
 </head>
 <body>
 
@@ -71,6 +71,7 @@
         <dl class="desglose">
           <div class="desglose__fila"><dt>Subtotal</dt><dd id="t-subtotal"></dd></div>
           <div class="desglose__fila" id="f-desc" hidden><dt>Descuento</dt><dd id="t-desc"></dd></div>
+          <div class="desglose__fila"><dt>Personalización</dt><dd>0,00 €</dd></div>
           <div class="desglose__fila"><dt><label><input type="radio" name="envio" value="nacional"> Envío nacional</label></dt><dd id="t-nac"></dd></div>
           <div class="desglose__fila"><dt><label><input type="radio" name="envio" value="internacional"> Envío internacional</label></dt><dd id="t-int"></dd></div>
           <div class="desglose__fila desglose__fila--iva"><dt>Impuestos</dt><dd id="t-iva"></dd></div>
@@ -79,13 +80,13 @@
           <p class="total__titulo">Total</p>
           <p class="total__valor" id="t-total"></p>
         </div>
+        <div class="acciones">
+          <a class="boton" href="custom.html">Personaliza tu pack</a>
+          <a class="boton" href="datos.html" id="continuar">Continuar</a>
+        </div>
       </div>
     </div>
 
-    <div class="acciones">
-      <a class="boton" href="custom.html">¿Quieres personalizar tu pack?</a>
-      <a class="boton" href="datos.html" id="continuar">Continuar</a>
-    </div>
   </section>
 </main>
 
@@ -138,7 +139,7 @@
 </footer>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/carrito.js"></script>
+<script src="js/carrito.js?v=3"></script>
 <script src="js/resumen.js?v=4"></script>
 </body>
 </html>
