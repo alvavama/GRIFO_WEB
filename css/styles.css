@@ -505,6 +505,64 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   translate: 0 0.05em; /* compensa el hueco superior de la fuente: las letras quedan centradas */
 }
 
+/* ---------- Tablet y móvil (< 1024px) ---------- */
+@media (max-width: 1023px) {
+  /* Hero: NEW IN y, justo debajo, BREWDOG en blanco, los dos centrados.
+     Los paneles no generan caja (display: contents) para poder ordenar
+     sus hijos; el texto y las latas quedan abajo de la sección. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    background: var(--negro);
+    container-type: inline-size;
+  }
+  .hero__negro,
+  .hero__brewdog { display: contents; }
+  .hero__titulo {
+    order: 1;
+    padding: 40px var(--margen) 0;
+    text-align: center;
+  }
+  .hero__marca {
+    order: 2;
+    padding: 0.15em var(--margen) 0;
+    color: var(--blanco);
+    /* BREWDOG mide 6,67 em de ancho: así ocupa el hueco entre márgenes sin cortarse */
+    font-size: calc((100cqw - 2 * var(--margen)) / 6.8);
+  }
+  .hero__caja {
+    order: 3;
+    margin: 40px var(--margen);
+  }
+  .hero__latas {
+    order: 4;
+    margin-top: 0;
+    padding: 40px var(--margen);
+    border-top: 1px solid var(--negro);
+    background: var(--blanco);
+  }
+
+  /* Cervezas populares: la ficha (el hover de escritorio) se queda fija abajo,
+     así que la lata se hace más pequeña y sube para verse entera encima */
+  .populares__fotos .cerveza__img {
+    top: 4%;
+    left: 10%;
+    width: 80%;
+    height: 72%;
+  }
+}
+
+/* Móvil (< 768px): el contenido del pie centrado en horizontal */
+@media (max-width: 767px) {
+  .pie__columna,
+  .pie__final {
+    align-items: center;
+    text-align: center;
+  }
+  .pie .newsletter { width: 100%; }
+  .pie .pie__logo { text-align: center; }
+}
+
 /* ---------- 8. Escritorio ---------- */
 @media (hover: none), (max-width: 1023px) {
   .cerveza .cerveza__ficha { translate: 0 -100%; }
