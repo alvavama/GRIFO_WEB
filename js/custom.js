@@ -65,11 +65,11 @@ $(function () {
       const estabaVacio = $nombre.hasClass("packaging__nombre--vacio");
       $texto.text(valor || "TU NOMBRE");
       $nombre.toggleClass("packaging__nombre--vacio", !valor);
-      // Al empezar a escribir, el nombre "se pega" en la caja
+      // Al empezar a escribir, el nombre se estampa en la caja
       if (valor && estabaVacio) {
-        $texto.removeClass("packaging__texto--pega");
+        $texto.removeClass("packaging__texto--estampa");
         void $texto[0].offsetWidth; // reinicia la animación
-        $texto.addClass("packaging__texto--pega");
+        $texto.addClass("packaging__texto--estampa");
       }
       ajustar();
     }

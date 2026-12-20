@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custom — Packs GRIFO × BrewDog</title>
-  <meta name="description" content="Packs personalizados GRIFO × BrewDog: Mix Pack y Alcohol Free Mix Pack, 8 latas de 330 ml.">
+  <meta name="description" content="Packs personalizados GRIFO × BrewDog: Mix Pack (10 latas) y Alcohol Free Mix Pack (8 latas), con tu nombre y el color de la caja.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
@@ -15,7 +15,7 @@
   <!-- Swiper: mismas librerías que la home -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
   <!-- Pie común a todas las páginas (el de la home) -->
   <link rel="stylesheet" href="css/pie.css?v=1">
 </head>
@@ -55,7 +55,7 @@
         <!-- Packaging personalizable: dos fotos (una por color) y encima el
              nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
         <div class="packaging packaging--mix" data-color="amarillo">
-          <img class="packaging__foto packaging__foto--amarillo" src="assets/img/custom/mix-amarillo.webp" alt="Caja Mix Pack GRIFO × BrewDog en amarillo" width="1250" height="1250">
+          <img class="packaging__foto packaging__foto--amarillo" src="assets/img/custom/mix-amarillo.webp" alt="Caja Mix Pack GRIFO × BrewDog en amarillo con latas de Wingman, Hazy Jane, Punk IPA, Elvis Juice y Hazy Jane Tropical" width="1250" height="1250">
           <img class="packaging__foto packaging__foto--negro" src="assets/img/custom/mix-negro.webp" alt="Caja Mix Pack GRIFO × BrewDog en negro" width="1250" height="1250" loading="lazy">
           <p class="packaging__nombre" aria-hidden="true"><span class="packaging__texto">TU NOMBRE</span></p>
         </div>
@@ -64,11 +64,11 @@
         <div class="pack__bloque" data-aos="fade-up">
           <div class="pack__etiquetas">
             <span class="etiqueta etiqueta--negra">PACK 01</span>
-            <span class="etiqueta">8 latas × 330 ml</span>
+            <span class="etiqueta">10 latas × 330 ml</span>
           </div>
           <p class="pack__marca">GRIFO × BREWDOG</p>
           <h2 class="pack__titulo" id="pack-01-titulo">MIX PACK</h2>
-          <p class="pack__desc">Cuatro clásicos de BrewDog, dos de cada, elegidos por GRIFO para empezar sin pensarlo mucho.</p>
+          <p class="pack__desc">Cinco clásicos de BrewDog, dos latas de cada, para empezar sin pensarlo mucho y descubrir cuál es la tuya.</p>
         </div>
 
         <div data-aos="fade-up" data-aos-delay="120">
@@ -77,34 +77,42 @@
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="100">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Wingman</span>
-                <span class="pack__estilo">Session IPA</span>
+                <span class="pack__nombre" lang="en">Wingman</span>
+                <span class="pack__estilo">Session IPA · Rubia</span>
               </span>
               <span class="pack__alc">4,3 %</span>
             </li>
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="180">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Hazy Jane</span>
-                <span class="pack__estilo">New England IPA</span>
+                <span class="pack__nombre" lang="en">Hazy Jane</span>
+                <span class="pack__estilo">New England IPA · Rubia · 30 IBU</span>
               </span>
-              <span class="pack__alc">5,0 %</span>
+              <span class="pack__alc">7,2 %</span>
             </li>
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="260">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Punk IPA</span>
-                <span class="pack__estilo">Post Modern Classic</span>
+                <span class="pack__nombre" lang="en">Punk IPA</span>
+                <span class="pack__estilo">Clásico posmoderno. Punzante. Tropical. Lupulado · Rubia · 40 IBU</span>
               </span>
-              <span class="pack__alc">5,4 %</span>
+              <span class="pack__alc">5,6 %</span>
             </li>
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="340">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Elvis Juice</span>
-                <span class="pack__estilo">Grapefruit IPA</span>
+                <span class="pack__nombre" lang="en">Elvis Juice</span>
+                <span class="pack__estilo">IPA infusionada con cítricos · Ámbar · 60 IBU</span>
               </span>
               <span class="pack__alc">6,5 %</span>
+            </li>
+            <li class="pack__fila" data-aos="fade-left" data-aos-delay="420">
+              <span class="pack__cantidad">2×</span>
+              <span class="pack__cerveza">
+                <span class="pack__nombre" lang="en">Hazy Jane Tropical</span>
+                <span class="pack__estilo">Hazy IPA con maracuyá y mango · Rubia</span>
+              </span>
+              <span class="pack__alc">5,0 %</span>
             </li>
           </ul>
         </div>
@@ -132,7 +140,8 @@
         </div>
 
         <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
-          <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor" data-precio>--,-- €</span></p>
+          <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor">24,90 €</span></p>
+          <p class="pack__precio-nota">21,90 € en tienda + 3,00 € por personalizar el packaging</p>
           <a class="pack__comprar boton-amarillo" href="tienda.html">
             <span class="pack__comprar-texto">COMPRAR PACK</span><span class="pack__comprar-flecha" aria-hidden="true">→</span>
           </a>
@@ -147,7 +156,7 @@
         <!-- Packaging personalizable: dos fotos (una por color) y encima el
              nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
         <div class="packaging packaging--af" data-color="amarillo">
-          <img class="packaging__foto packaging__foto--amarillo" src="assets/img/custom/af-amarillo.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en amarillo" width="600" height="600">
+          <img class="packaging__foto packaging__foto--amarillo" src="assets/img/custom/af-amarillo.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en amarillo con latas de Wingman AF, Hazy Jane AF, Punk AF y Lost AF" width="600" height="600">
           <img class="packaging__foto packaging__foto--negro" src="assets/img/custom/af-negro.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en negro" width="600" height="600" loading="lazy">
           <p class="packaging__nombre" aria-hidden="true"><span class="packaging__texto">TU NOMBRE</span></p>
         </div>
@@ -160,7 +169,7 @@
           </div>
           <p class="pack__marca">GRIFO × BREWDOG</p>
           <h2 class="pack__titulo" id="pack-02-titulo">ALCOHOL FREE MIX PACK</h2>
-          <p class="pack__desc">Las mismas ganas, sin alcohol. Cuatro AF de BrewDog para quien conduce, entrena o simplemente no le apetece.</p>
+          <p class="pack__desc">Las mismas ganas, sin alcohol. Cuatro AF de BrewDog, dos latas de cada, para quien conduce, entrena o simplemente no le apetece.</p>
         </div>
 
         <div data-aos="fade-up" data-aos-delay="120">
@@ -169,32 +178,32 @@
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="100">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Wingman AF</span>
-                <span class="pack__estilo">Session IPA sin alcohol</span>
+                <span class="pack__nombre" lang="en">Wingman AF</span>
+                <span class="pack__estilo">Session IPA sin alcohol · Rubia</span>
               </span>
               <span class="pack__alc">0,5 %</span>
             </li>
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="180">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Hazy Jane AF</span>
-                <span class="pack__estilo">NEIPA sin alcohol</span>
+                <span class="pack__nombre" lang="en">Hazy Jane AF</span>
+                <span class="pack__estilo">New England IPA sin alcohol</span>
               </span>
               <span class="pack__alc">0,5 %</span>
             </li>
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="260">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Punk AF</span>
-                <span class="pack__estilo">IPA sin alcohol</span>
+                <span class="pack__nombre" lang="en">Punk AF</span>
+                <span class="pack__estilo">IPA sin alcohol · Rubia</span>
               </span>
               <span class="pack__alc">0,5 %</span>
             </li>
             <li class="pack__fila" data-aos="fade-left" data-aos-delay="340">
               <span class="pack__cantidad">2×</span>
               <span class="pack__cerveza">
-                <span class="pack__nombre">Lost AF</span>
-                <span class="pack__estilo">Lager sin alcohol</span>
+                <span class="pack__nombre" lang="en">Lost AF</span>
+                <span class="pack__estilo">Lager sin alcohol · Rubia</span>
               </span>
               <span class="pack__alc">0,5 %</span>
             </li>
@@ -224,7 +233,8 @@
         </div>
 
         <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
-          <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor" data-precio>--,-- €</span></p>
+          <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor">20,90 €</span></p>
+          <p class="pack__precio-nota">17,90 € en tienda + 3,00 € por personalizar el packaging</p>
           <a class="pack__comprar boton-amarillo" href="tienda.html">
             <span class="pack__comprar-texto">COMPRAR PACK</span><span class="pack__comprar-flecha" aria-hidden="true">→</span>
           </a>
@@ -289,6 +299,6 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/comun.js?v=2"></script>
-  <script src="js/custom.js?v=4"></script>
+  <script src="js/custom.js?v=5"></script>
 </body>
 </html>

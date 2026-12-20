@@ -429,7 +429,7 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   border-bottom: 1px solid var(--negro);
 }
 /* Packaging personalizable: foto cuadrada centrada en su hueco y, encima,
-   el nombre del cliente en una pegatina como las de la caja ("2 x PUNK AF").
+   el nombre del cliente.
    container-type permite medir en cqw/cqh: el nombre escala con la foto */
 .pack__foto { container-type: size; }
 .packaging {
@@ -453,32 +453,35 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 .packaging[data-color="amarillo"] .packaging__foto--negro,
 .packaging[data-color="negro"] .packaging__foto--amarillo { opacity: 0; }
 
-/* Va justo después de "PARA", girado como la cara de la caja */
+/* Va justo después de "PARA", como si estuviera impreso en la caja: misma
+   letra (Monument Extended), mismo tamaño y color que "PARA", sobre su misma
+   línea base y girado como esa cara de la caja. Se mide en cqw (ancho de la
+   foto), así que acompaña a la foto a cualquier tamaño. --ancho es el hueco
+   libre hasta el borde de la caja: si el nombre no cabe, js/custom.js lo reduce */
 .packaging__nombre {
   position: absolute;
   max-width: var(--ancho);
   font-size: calc(var(--tam) * var(--escala, 1));
   rotate: var(--giro);
-  transform-origin: left center;
-  translate: 0 -50%;
+  transform-origin: 0 100%;
+  translate: 0 -100%;
 }
-.packaging--mix .packaging__nombre { --tam: 1.9cqw; --ancho: 13.6cqw; --giro: -9deg; top: 41.4%; left: 66.6%; }
-.packaging--af .packaging__nombre { --tam: 2.3cqw; --ancho: 20cqw; --giro: -13.5deg; top: 47.6%; left: 71.4%; }
+.packaging--mix .packaging__nombre { --tam: 2.15cqw; --ancho: 20cqw; --giro: -9.3deg; top: 41.6%; left: 66.4%; }
+.packaging--af .packaging__nombre { --tam: 2.5cqw; --ancho: 21cqw; --giro: -16.5deg; top: 48.9%; left: 71.1%; }
 .packaging__texto {
   display: block;
-  padding: 0.3em 0.75em 0.25em;
-  border: 0.12em solid var(--negro);
-  border-radius: 999px;
-  background: var(--amarillo);
   color: var(--negro);
   font-family: var(--fuente-titulo);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.74; /* la caja del texto mide lo que las mayúsculas */
   text-transform: uppercase;
   white-space: nowrap;
+  transition: color 0.5s ease;
 }
-.packaging__texto--pega { animation: pegatina 0.35s ease-out; }
-.packaging__nombre--vacio .packaging__texto { opacity: 0.55; }
+/* En la caja negra, "BREWDOG PARA" va en amarillo */
+.packaging[data-color="negro"] .packaging__texto { color: var(--amarillo); }
+.packaging__texto--estampa { animation: estampa 0.35s ease-out; }
+.packaging__nombre--vacio .packaging__texto { opacity: 0.35; }
 
 .pack__info {
   display: flex;
@@ -533,6 +536,8 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   font-weight: 700;
 }
 .pack__precio-valor { font-size: 36px; }
+/* Precio de la tienda + 3 € por la personalización */
+.pack__precio-nota { margin-top: -8px; font-size: 14px; }
 .pack__comprar {
   display: flex;
   align-items: center;
@@ -914,6 +919,7 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   .pack__fila { gap: calc(12 * var(--u)); padding: calc(14 * var(--u)) 0; }
   .pack__estilo { font-size: calc(16 * var(--u)); }
   .pack__precio-valor { font-size: calc(48 * var(--u)); }
+  .pack__precio-nota { margin-top: calc(-8 * var(--u)); font-size: max(12px, calc(16 * var(--u))); }
   .pack__comprar { padding: calc(21 * var(--u)) calc(34 * var(--u)); }
   .pack__comprar-flecha { font-size: calc(30 * var(--u)); }
   .pack__nota { font-size: calc(14 * var(--u)); }
@@ -933,8 +939,8 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 }
 
 /* ---------- 9. Animaciones (@keyframes) ---------- */
-/* El nombre aparece en la caja como una pegatina que se pega */
-@keyframes pegatina {
+/* El nombre aparece en la caja como si se estampara */
+@keyframes estampa {
   from { opacity: 0; scale: 1.3; }
   to { opacity: 1; scale: 1; }
 }
@@ -1010,7 +1016,7 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 
 /* ---------- 10. Movimiento reducido: todo queda quieto y legible ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .packaging__texto--pega { animation: none; }
+  .packaging__texto--estampa { animation: none; }
   *,
   *::before,
   *::after {
