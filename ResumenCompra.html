@@ -6,10 +6,9 @@
   <title>Resumen de compra · GRIFO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/sytyleformulario.css">
->
+  <link rel="stylesheet" href="css/sytyleformulario.css?v=7">
 </head>
 <body>
 
@@ -37,27 +36,30 @@
   <h1 class="pago-titulo">Resumen</h1>
 
   <div class="pasos" aria-hidden="true">
-    <span class="active"></span><span class="active"></span><span></span>
+    <span class="active"></span><span></span><span></span>
   </div>
   <div class="etiq">
-    <span>1. Datos personales</span>
-    <span>2. Resumen de compra</span>
-    <span>3. Metodo de pago</span>
+    <span>1. Resumen de compra</span>
+    <span>2. Datos personales</span>
+    <span>3. Método de pago</span>
   </div>
 
-  <p id="estado" class="estado" role="status">Cargando tu carrito…</p>
+  <div id="vacio" class="vacio" hidden>
+    <p>Tu carrito está vacío. Echa un vistazo a la tienda y vuelve cuando quieras.</p>
+    <a class="boton" href="tienda.html">Ir a la tienda</a>
+  </div>
 
   <section id="carrito" aria-label="Tu pedido" hidden>
     <div class="lineas__cabecera" aria-hidden="true">
       <span>Producto</span><span>Cantidad</span><span>Precio</span><span>Subtotal</span><span></span>
     </div>
+    <!-- Los packs se pintan en js/resumen.js -->
     <ul id="lineas" class="lineas"></ul>
-    <p id="aviso" class="estado estado--error" role="alert" hidden></p>
 
     <div class="resumen__pie">
       <form id="form-cupon" class="cupon" novalidate>
         <h2>¿Tienes un cupón?</h2>
-        <p>Añade el código del cupón para un descuento.</p>
+        <p>Agrega el código del cupón para un descuento.</p>
         <div class="cupon__campo">
           <input id="cupon" type="text" aria-label="Código del cupón" placeholder="Código" autocomplete="off">
           <button type="submit">Aplicar</button>
@@ -69,12 +71,11 @@
         <dl class="desglose">
           <div class="desglose__fila"><dt>Subtotal</dt><dd id="t-subtotal"></dd></div>
           <div class="desglose__fila" id="f-desc" hidden><dt>Descuento</dt><dd id="t-desc"></dd></div>
-          <div class="desglose__fila"><dt>Personalización</dt><dd id="t-pers"></dd></div>
-          <div class="desglose__fila" id="f-nac"><dt>Envío nacional</dt><dd id="t-nac"></dd></div>
-          <div class="desglose__fila" id="f-int"><dt>Envío internacional</dt><dd id="t-int"></dd></div>
-          <div class="desglose__fila"><dt>Impuestos</dt><dd id="t-iva"></dd></div>
+          <div class="desglose__fila"><dt><label><input type="radio" name="envio" value="nacional"> Envío nacional</label></dt><dd id="t-nac"></dd></div>
+          <div class="desglose__fila"><dt><label><input type="radio" name="envio" value="internacional"> Envío internacional</label></dt><dd id="t-int"></dd></div>
+          <div class="desglose__fila desglose__fila--iva"><dt>Impuestos</dt><dd id="t-iva"></dd></div>
         </dl>
-        <div class="total">
+        <div class="total" aria-live="polite">
           <p class="total__titulo">Total</p>
           <p class="total__valor" id="t-total"></p>
         </div>
@@ -82,8 +83,8 @@
     </div>
 
     <div class="acciones">
-      <a class="boton" href="custom.html">¿Quieres personalizar?</a>
-      <a class="boton" href="pago.html" id="continuar">Continuar</a>
+      <a class="boton" href="custom.html">¿Quieres personalizar tu pack?</a>
+      <a class="boton" href="datos.html" id="continuar">Continuar</a>
     </div>
   </section>
 </main>
@@ -137,8 +138,7 @@
 </footer>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/tienda.js"></script>
-<script src="js/api.js"></script>
-<script src="js/resumen.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/resumen.js?v=4"></script>
 </body>
 </html>

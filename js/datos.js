@@ -2,7 +2,7 @@ $(function () {
   const $form = $('#form-datos');
   if (!$form.length) { console.error('datos.js: no existe <form id="form-datos">. Revisa el HTML.'); return; }
   const CLAVE = 'grifo_datos';
-  const SIGUIENTE = 'ResumenCompra.html'; // página del resumen (respeta mayúsculas y minúsculas del nombre)
+  const SIGUIENTE = 'metodopago.html'; // después de los datos va el pago
   const irA = (url) => { window.location.href = url; };
   const val = (id) => ($('#' + id).val() || '').trim();
 

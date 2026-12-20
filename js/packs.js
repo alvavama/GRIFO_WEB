@@ -1,6 +1,6 @@
 /* =========================================================
    PACKS: datos, precios, carrito y detalle de un pack
-   Lo usan tienda.html y pack.html. Necesita jQuery, js/api.js
+   Lo usan tienda.html y pack.html. Necesita jQuery, js/carrito.js, js/api.js
    y, en pack.html, js/traducciones.js
    1. Packs y precios   2. Carrito   3. Detalle
    ========================================================= */
@@ -290,22 +290,10 @@ function crearImagenPack(pack) {
 }
 
 /* =============== 2. CARRITO ===============
-   Se guarda en sessionStorage, clave "carrito":
-   [{ id, nombre, precio, cantidad, imagen }]
+   Se lee y se guarda con js/carrito.js, que comparte con el resumen y el pago.
    Dura mientras se navega por la web: al recargar o cerrar la pestaña, empieza vacío */
-const CANTIDAD_MAXIMA = 10; // unidades de cada pack que se pueden comprar
-
 if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
   sessionStorage.removeItem("carrito");
-}
-
-function leerCarrito() {
-  try {
-    const carrito = JSON.parse(sessionStorage.getItem("carrito"));
-    return Array.isArray(carrito) ? carrito : [];
-  } catch (error) {
-    return [];
-  }
 }
 
 function anadirAlCarrito(pack, cantidad) {
@@ -326,10 +314,11 @@ function anadirAlCarrito(pack, cantidad) {
       precio: pack.precio,
       cantidad: anadidos,
       imagen: pack.imagen,
+      latas: pack.latas,
     });
   }
   try {
-    sessionStorage.setItem("carrito", JSON.stringify(carrito));
+    guardarCarrito(carrito);
     pintarCesta(true);
     const tope = anadidos < cantidad ? ` (máximo ${CANTIDAD_MAXIMA})` : "";
     avisar(`Añadido al carrito: ${anadidos} × ${pack.nombre}${tope}`);

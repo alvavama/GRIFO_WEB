@@ -1,6 +1,6 @@
 /* =========================================================
    TIENDA: lista de packs, buscador y filtros
-   Necesita jQuery, js/api.js (FILTROS, normalizarBusqueda) y js/packs.js
+   Necesita jQuery, AOS, js/api.js (FILTROS, normalizarBusqueda) y js/packs.js
    ========================================================= */
 const TIPOS = ["alcohol", "amargor", "color", "maridaje"];
 
@@ -81,6 +81,11 @@ async function pedirPacks() {
   return PACKS.filter((pack) => buscarPorNombre(pack).some((cerveza) => encontradas.has(cerveza.id)));
 }
 
+/* ---------- Aparición al bajar (AOS) ---------- */
+// Sin la librería, o si la persona prefiere menos movimiento, los packs salen sin animar
+const ANIMAR = window.AOS && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (ANIMAR) AOS.init({ duration: 800, easing: "ease-out-cubic", once: false }); // once: se repite al subir y volver a bajar
+
 /* ---------- Pintar ---------- */
 // Muestra solo uno de los estados ('cargando', 'vacio', 'error') o ninguno
 function mostrarEstado(nombre) {
@@ -104,7 +109,7 @@ function crearPack(pack) {
     );
   }
   // La foto repite el enlace del nombre: se oculta al teclado y a los lectores de pantalla
-  return $('<article class="pack">').append(
+  return $('<article class="pack">').attr("data-aos", ANIMAR ? "fade-up" : null).append(
     $('<a class="pack__imagen" tabindex="-1" aria-hidden="true">')
       .attr("href", url)
       .append(crearImagenPack(pack)),
@@ -119,6 +124,7 @@ async function cargarPacks() {
   try {
     const packs = await pedirPacks();
     $packs.empty().append(packs.map(crearPack));
+    if (ANIMAR) AOS.refreshHard(); // los packs acaban de crearse: AOS tiene que volver a buscarlos
     mostrarEstado(packs.length ? null : "vacio");
   } catch (error) {
     if (error.name === "AbortError") return; // la ha sustituido otra petición
