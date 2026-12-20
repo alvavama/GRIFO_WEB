@@ -57,7 +57,7 @@
             <p class="hero__lema">Dos casas, un mismo grifo.</p>
             <p class="hero__parrafo">Del 01/01 al 28/01 de 2027, GRIFO y BrewDog se juntan en Madrid para servir algo que no vas a encontrar en ningún otro sitio. Durante 4 semanas, cervezas de edición limitada, packs personalizados y barra compartida. Cuando se acaba, se acaba.</p>
           </div>
-          <a class="hero__boton btn-relleno btn-relleno--largo" href="custom.html">Pruébala</a>
+          <a class="hero__boton boton-amarillo" href="custom.html">Pruébala</a>
         </div>
       </div>
 
@@ -65,18 +65,16 @@
       <div class="hero__brewdog">
         <span class="linea linea--v" aria-hidden="true"></span>
 
-        <div class="hero__latas">
-          <div class="hero__lata hero__lata--1">
-            <img src="assets/img/home/hero-lata-1.webp" alt="Lata de BrewDog Cold Beer" width="800" height="800">
-          </div>
-          <img class="hero__lata hero__lata--2" src="assets/img/home/hero-lata-2.webp" alt="Lata de BrewDog Wingman Session IPA" width="447" height="447">
-        </div>
-
         <p class="hero__marca titulo-grande" aria-hidden="true">
           <span class="hero__vertical">BREWDOG</span>
         </p>
 
-        <img class="hero__lata hero__lata--3" src="assets/img/home/hero-lata-3.webp" alt="Lata de BrewDog" width="447" height="447">
+        <!-- Las tres latas miden lo mismo y quedan a la misma distancia entre sí y de los bordes -->
+        <div class="hero__latas">
+          <img class="hero__lata hero__lata--1" src="assets/img/home/hero-lata-1.webp" alt="Lata de BrewDog Cold Beer" width="288" height="669">
+          <img class="hero__lata hero__lata--2" src="assets/img/home/hero-lata-2.webp" alt="Lata de BrewDog Wingman Session IPA" width="146" height="384">
+          <img class="hero__lata hero__lata--3" src="assets/img/home/hero-lata-3.webp" alt="Lata de BrewDog Punk IPA" width="180" height="423">
+        </div>
       </div>
     </section>
 
@@ -85,31 +83,32 @@
       <h2 class="populares__titulo titulo-grande" id="populares-titulo" data-aos="fade-up">CERVEZAS POPULARES</h2>
 
       <div class="populares__cuerpo">
-        <!-- Carrusel de latas con Swiper (js/home.js) -->
+        <!-- Carrusel de latas con Swiper (js/home.js).
+             Estilo y graduación: los mismos que en la tienda (PunkAPI y js/packs.js) -->
         <div class="populares__fotos swiper" aria-label="Cervezas populares">
           <div class="swiper-wrapper">
             <article class="cerveza swiper-slide" aria-label="Punk IPA">
               <img class="cerveza__img cerveza__img--punk" src="assets/img/home/lata-punk-ipa.webp" alt="Lata de BrewDog Punk IPA" width="1200" height="1200">
               <div class="cerveza__ficha">
                 <p class="cerveza__estilo">IPA</p>
-                <p class="cerveza__abv">| 5,4% ABV |</p>
-                <a class="cerveza__ir btn-relleno" href="catalogo.html">Ir<span class="sr-only"> a Punk IPA</span></a>
+                <p class="cerveza__abv">| 5,6% ABV |</p>
+                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Punk IPA</span></a>
               </div>
             </article>
             <article class="cerveza swiper-slide" aria-label="Wingman">
               <img class="cerveza__img cerveza__img--wingman" src="assets/img/home/lata-wingman.webp" alt="Lata de BrewDog Wingman" width="800" height="800">
               <div class="cerveza__ficha">
-                <p class="cerveza__estilo">American IPA</p>
-                <p class="cerveza__abv">| 6,3% ABV |</p>
-                <a class="cerveza__ir btn-relleno" href="catalogo.html">Ir<span class="sr-only"> a Wingman</span></a>
+                <p class="cerveza__estilo">Session IPA</p>
+                <p class="cerveza__abv">| 4,3% ABV |</p>
+                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Wingman</span></a>
               </div>
             </article>
             <article class="cerveza swiper-slide" aria-label="Hazy Jane">
               <img class="cerveza__img cerveza__img--hazy" src="assets/img/home/lata-hazy-jane.webp" alt="Lata de BrewDog Double Hazy Jane" width="800" height="800">
               <div class="cerveza__ficha">
-                <p class="cerveza__estilo">IPA</p>
-                <p class="cerveza__abv">| 5,0% ABV |</p>
-                <a class="cerveza__ir btn-relleno" href="catalogo.html">Ir<span class="sr-only"> a Hazy Jane</span></a>
+                <p class="cerveza__estilo">New England IPA</p>
+                <p class="cerveza__abv">| 7,2% ABV |</p>
+                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Hazy Jane</span></a>
               </div>
             </article>
           </div>
@@ -223,7 +222,7 @@
             </li>
           </ul>
           <div class="listado-cervecerias__pie">
-            <button class="ver-todas btn-relleno" type="button">VER TODAS LAS CERVECERÍAS →</button>
+            <button class="ver-todas boton-amarillo" type="button">VER TODAS LAS CERVECERÍAS →</button>
           </div>
         </div>
       </div>
@@ -275,7 +274,7 @@
       <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
       <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
     </div>
-    <p class="pie__logo" aria-hidden="true">GRIFO</p>
+    <p class="pie__logo" aria-hidden="true"><span>GRIFO</span></p>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

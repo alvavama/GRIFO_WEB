@@ -52,56 +52,18 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   -webkit-text-stroke: 1px var(--contorno, var(--negro));
 }
 
-/* Botón con relleno circular (Pruébala, Ir, Comprar pack...).
-   Replica el "smart animate" de Figma: un círculo negro que espera
-   fuera del botón, a la izquierda, y crece hasta cubrirlo. */
-.btn-relleno {
-  --circulo-inicio: 85%;
-  --circulo-final: 200%;
-  --duracion: 0.3s;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* Botón amarillo (Pruébala, Ir, Comprar pack, Ver todas...):
+   el mismo hover que los botones de la tienda, fondo negro y texto amarillo */
+.boton-amarillo {
+  background: var(--amarillo);
   color: var(--negro);
   cursor: pointer;
-  transition: color var(--duracion) cubic-bezier(0.14, 0.68, 0.415, 0.99);
 }
-.btn-relleno::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 0;
-  width: var(--circulo-inicio);
-  aspect-ratio: 1;
-  border-radius: 50%;
+.boton-amarillo:hover,
+.boton-amarillo:focus-visible {
   background: var(--negro);
-  translate: -101% -50%;
-  transition:
-    width var(--duracion) cubic-bezier(0.14, 0.68, 0.415, 0.99),
-    translate var(--duracion) cubic-bezier(0.14, 0.68, 0.415, 0.99);
-}
-.btn-relleno:hover,
-.btn-relleno:focus-visible {
   color: var(--amarillo);
-  font-weight: 700;
 }
-.btn-relleno:hover::before,
-.btn-relleno:focus-visible::before {
-  width: var(--circulo-final);
-  translate: -40% -50%;
-}
-/* "Pruébala" es más ancho y su transición dura 0,8 s en el prototipo */
-.btn-relleno--largo {
-  --circulo-inicio: 34%;
-  --circulo-final: 140%;
-  --duracion: 0.8s;
-  border: 1px solid transparent;
-}
-.btn-relleno--largo:hover::before,
-.btn-relleno--largo:focus-visible::before { translate: -25% -50%; }
-.btn-relleno--largo:hover,
-.btn-relleno--largo:focus-visible { border-color: var(--amarillo); }
 
 /* Líneas finas que solo existen en escritorio */
 .linea { display: none; }
@@ -147,7 +109,7 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   justify-content: center;
   width: 100%;
   height: 56px;
-  background: var(--amarillo);
+  border: 1px solid var(--amarillo); /* sobre el panel negro, el botón se sigue viendo en hover */
   font-size: 24px;
 }
 
@@ -157,36 +119,23 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   overflow: hidden;
   background: var(--blanco);
 }
+.hero__marca {
+  font-size: 15vw;
+  text-align: center;
+}
+/* Las tres latas: misma altura y el mismo hueco entre ellas y con los bordes */
 .hero__latas {
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  gap: 8px;
+  justify-content: space-evenly;
+  margin-top: 32px;
 }
-.hero__lata--1 {
-  position: relative;
-  width: 25%;
-  aspect-ratio: 322 / 723;
-  overflow: hidden;
-}
-.hero__lata--1 img {
-  position: absolute;
-  top: -7.28%;
-  left: -72.68%;
-  width: 245.37%;
-  height: 109.35%;
+.hero__lata {
+  width: 24vw;
+  aspect-ratio: 43 / 100; /* proporción de una lata de 440 ml: las tres miden igual */
+  height: auto;
   max-width: none;
-}
-.hero__lata--2 { width: 52%; object-fit: cover; }
-.hero__lata--3 {
-  width: 50%;
-  margin: 24px auto 0;
-  object-fit: cover;
-}
-.hero__marca {
-  margin-top: 24px;
-  font-size: 15vw;
-  text-align: center;
+  object-fit: fill;
 }
 
 /* ---------- 4. Cervezas populares ---------- */
@@ -201,12 +150,14 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 /* Carrusel (Swiper con efecto fade) */
 .populares__fotos {
   position: relative;
+  padding-bottom: 0; /* catalogo-ficha.css le da 48px a todos los .swiper (flechas de la ficha) */
   aspect-ratio: 842 / 749;
   overflow: hidden;
   border-bottom: 1px solid var(--negro);
 }
-.cerveza {
+.populares__fotos .cerveza {
   position: relative;
+  height: 100%;
   overflow: hidden;
   background: var(--blanco);
 }
@@ -265,11 +216,8 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   border: 1px solid var(--negro);
   border-radius: 50%;
   background: transparent;
-  transition:
-    background-color 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992),
-    scale 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
 }
-.punto:hover { scale: 1.12; }
+.punto:hover,
 .punto--activo { background: var(--negro); }
 
 /* Nombre y descripción */
@@ -421,11 +369,13 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   background: transparent;
   font-size: 18px;
   text-align: left;
-  transition: background-color 0.3s ease-out;
 }
-.cerveceria:hover { background: rgb(255 239 59 / 0.45); }
-.cerveceria--activa,
-.cerveceria--activa:hover { background: var(--amarillo); }
+/* Mismo comportamiento que los selectores de la tienda */
+.cerveceria--activa { background: var(--amarillo); }
+.cerveceria:hover,
+.cerveceria:focus-visible { background: var(--negro); color: var(--amarillo); }
+.cerveceria:hover .cerveceria__barrio,
+.cerveceria:focus-visible .cerveceria__barrio { color: inherit; }
 .cerveceria__cabecera { display: flex; gap: 12px; font-weight: 700; }
 .cerveceria__barrio { color: rgb(0 0 0 / 0.7); }
 .cerveceria__desc { line-height: 1.4; }
@@ -533,6 +483,49 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 .pack__comprar-flecha { font-size: 24px; }
 .pack__nota { font-size: 14px; }
 
+/* ---------- Pie a pantalla completa ----------
+   El pie (catalogo-ficha.css) mide siempre el alto de la pantalla
+   (menos la cabecera fija, que queda por encima al llegar al final):
+   la palabra GRIFO del final ocupa el hueco que dejan las columnas
+   y se ajusta a él (unidades de contenedor: cqw de ancho, cqh de alto). */
+.pie {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--alto-cabecera));
+  min-height: calc(100svh - var(--alto-cabecera));
+}
+.pie__columnas,
+.pie__legal { flex: none; }
+.pie .pie__logo {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end; /* la palabra se apoya en el borde inferior, como en Figma */
+  justify-content: center;
+  min-height: 18vw;
+  height: auto;
+  padding: 0;
+  container-type: size;
+}
+.pie__logo span {
+  font-size: min(27cqw, 128cqh);
+  line-height: 0.78;
+}
+/* En móvil el pie se compacta en dos columnas para que quepa en una pantalla */
+@media (max-width: 767px) {
+  .pie__columnas { grid-template-columns: 1fr 1fr; }
+  .pie__columna { gap: 10px; padding: 16px var(--margen); }
+  .pie__columna:first-child,
+  .pie__columna:last-child { grid-column: 1 / -1; }
+  .pie__columna:nth-child(2) { border-right: 1px solid var(--negro); }
+  .pie__columna:last-child ul { columns: 2; column-gap: 16px; }
+  .pie__columna:last-child li { break-inside: avoid; }
+  .pie h2 { font-size: 20px; }
+  .pie li + li { margin-top: 6px; }
+  .pie__columna:last-child li,
+  .pie__columna:last-child li + li { margin: 0; padding-bottom: 6px; }
+  .pie__legal { padding: 12px var(--margen); font-size: 12px; }
+}
+
 /* ---------- 8. Escritorio ---------- */
 @media (hover: none), (max-width: 1023px) {
   .cerveza .cerveza__ficha { translate: 0 -100%; }
@@ -601,32 +594,6 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     overflow: visible;
   }
   .hero__brewdog .linea--v { left: calc(217 * var(--u)); }
-  .hero__latas { display: contents; }
-  .hero__lata--1 {
-    position: absolute;
-    top: calc(99 * var(--u));
-    left: calc(253 * var(--u));
-    width: calc(322 * var(--u));
-    height: calc(723 * var(--u));
-    aspect-ratio: auto;
-  }
-  .hero__lata--2 {
-    position: absolute;
-    top: calc(92 * var(--u));
-    left: calc(414 * var(--u));
-    width: calc(735 * var(--u));
-    height: calc(735 * var(--u));
-    max-width: none;
-  }
-  .hero__lata--3 {
-    position: absolute;
-    top: calc(99 * var(--u));
-    left: calc(659 * var(--u));
-    width: calc(737 * var(--u));
-    height: calc(737 * var(--u));
-    max-width: none;
-    margin: 0;
-  }
   .hero__marca {
     position: absolute;
     top: calc(42 * var(--u));
@@ -636,9 +603,20 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     justify-content: center;
     width: calc(88 * var(--u));
     height: calc(836 * var(--u));
-    margin-top: 0;
   }
   .hero__marca .hero__vertical { font-size: calc(125 * var(--u)); }
+  /* Hueco a la derecha de la línea (984 px de Figma): al acabar la animación
+     ocupa justo hasta el borde de la pantalla. Cada salto descubre una lata. */
+  .hero__latas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(218 * var(--u));
+    align-items: center;
+    margin-top: 0;
+  }
+  .hero__lata { width: calc(275 * var(--u)); }
 
   /* Cervezas populares */
   .populares__titulo {
@@ -864,11 +842,6 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   83.3%, 100% { width: calc(264 * var(--u)); }
 }
 
-/* La lata central se desliza un poco durante la primera mitad */
-@keyframes hero-lata {
-  0% { translate: 0 0; }
-  53.65%, 100% { translate: calc(-83 * var(--u)) calc(-16 * var(--u)); }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   /* El texto y el botón del hero suben al cargar */
@@ -879,7 +852,6 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     .hero__negro,
     .hero__brewdog { animation: hero-desliza 6s 0.6s both; }
     .hero__caja { animation: hero-encoge 6s 0.6s both; }
-    .hero__lata--2 { animation: hero-lata 6s linear 0.6s both; }
   }
 
   /* En móvil los paneles van apilados: las latas aparecen una tras otra */
