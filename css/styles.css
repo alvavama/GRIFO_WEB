@@ -222,23 +222,6 @@
       clip-path 0.45s cubic-bezier(0.136, 0.678, 0.407, 0.992),
       visibility 0s;
   }
-  .hamburguesa span {
-    transition:
-      rotate 0.3s ease-out,
-      translate 0.3s ease-out,
-      opacity 0.2s ease-out;
-  }
-  .hamburguesa[aria-expanded="true"] span:nth-child(1) {
-    translate: 0 8px;
-    rotate: 45deg;
-  }
-  .hamburguesa[aria-expanded="true"] span:nth-child(2) {
-    opacity: 0;
-  }
-  .hamburguesa[aria-expanded="true"] span:nth-child(3) {
-    translate: 0 -8px;
-    rotate: -45deg;
-  }
 
   /* --- Estado inicial de los elementos que entran con GSAP --- */
   .js-animado [data-revela] {

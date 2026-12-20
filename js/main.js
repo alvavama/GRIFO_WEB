@@ -64,32 +64,33 @@
     }
   }
 
-  /* ---------- Menú móvil ---------- */
-  const botonMenu = document.querySelector('.hamburguesa');
-  const menu = document.getElementById('menu-movil');
+  /* ---------- Menú móvil (jQuery) ---------- */
+  const $botonMenu = $('.hamburguesa');
+  const $menu = $('#menu-movil');
 
   function abrirMenu(abrir) {
-    if (!botonMenu || !menu) return;
-    botonMenu.setAttribute('aria-expanded', String(abrir));
-    botonMenu.querySelector('.sr-only').textContent = abrir ? 'Cerrar menú' : 'Abrir menú';
-    menu.classList.toggle('is-abierto', abrir);
+    $botonMenu.attr({
+      'aria-expanded': String(abrir),
+      'aria-label': abrir ? 'Cerrar menú' : 'Abrir menú'
+    });
+    $botonMenu.find('i').toggleClass('fa-bars', !abrir).toggleClass('fa-xmark', abrir);
+    $menu.toggleClass('is-abierto', abrir);
     if (lenis) abrir ? lenis.stop() : lenis.start();
   }
 
-  if (botonMenu && menu) {
-    botonMenu.addEventListener('click', function () {
-      abrirMenu(botonMenu.getAttribute('aria-expanded') !== 'true');
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menu.classList.contains('is-abierto')) {
-        abrirMenu(false);
-        botonMenu.focus();
-      }
-    });
-    window.matchMedia('(min-width: 64rem)').addEventListener('change', function (e) {
-      if (e.matches) abrirMenu(false);
-    });
-  }
+  $botonMenu.on('click', function () {
+    abrirMenu($botonMenu.attr('aria-expanded') !== 'true');
+  });
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape' && $menu.hasClass('is-abierto')) {
+      abrirMenu(false);
+      $botonMenu.trigger('focus');
+    }
+  });
+  // Al pasar a escritorio se cierra
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', function (e) {
+    if (e.matches) abrirMenu(false);
+  });
 
   /* ---------- Enlaces internos (#ancla) con Lenis ---------- */
   document.addEventListener('click', function (e) {

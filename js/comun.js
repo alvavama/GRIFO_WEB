@@ -8,6 +8,7 @@ $(function () {
       "aria-expanded": String(abrir),
       "aria-label": abrir ? "Cerrar menú" : "Abrir menú",
     });
+    $boton.find("i").toggleClass("fa-bars", !abrir).toggleClass("fa-xmark", abrir);
   }
 
   $boton.on("click", function () {

@@ -107,17 +107,16 @@ body {
 }
 .hamburguesa {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 1px solid var(--negro);
   background: none;
+  color: var(--negro);
+  font-size: 24px;
 }
-.hamburguesa span { width: 24px; height: 2px; background: var(--negro); }
 .menu-movil {
   display: none;
   border-bottom: 1px solid var(--negro);

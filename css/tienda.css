@@ -29,12 +29,12 @@ body { background: var(--blanco); color: var(--negro); }
 .boton-pack:focus-visible { background: var(--negro); color: var(--amarillo); }
 .boton-pack--negro { background: var(--negro); color: var(--blanco); }
 .boton-pack--negro:hover,
-.boton-pack--negro:focus-visible { background: var(--blanco); color: var(--negro); }
+.boton-pack--negro:focus-visible { background: var(--amarillo); color: var(--negro); }
 
 .aviso {
   position: fixed;
   right: var(--margen);
-  bottom: 24px;
+  bottom: 116px; /* en móvil, por encima de la cesta */
   left: var(--margen);
   z-index: 15;
   width: fit-content;
@@ -52,24 +52,60 @@ body { background: var(--blanco); color: var(--negro); }
 }
 .aviso--visible { visibility: visible; opacity: 1; transform: none; }
 
-/* Foto de un pack: --ancho es la parte de la celda que ocupa, como en Figma */
-.pack-foto { display: block; width: var(--ancho, 90%); }
-.pack-foto img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.pack-foto--latas {
-  display: grid;
-  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
-  gap: var(--hueco-y, 0) var(--hueco-x, 0);
+/* Cesta con el recuento. Solo se ve cuando hay algo añadido */
+.cesta {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9; /* por debajo de la cabecera y del aviso */
+  display: none;
+  width: 68px;
+  height: 68px;
+  padding: 6px;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+  pointer-events: none; /* no bloquea los botones que queden debajo */
 }
-.pack-foto--alcohol-free-mix-pack { --ancho: 90.3%; aspect-ratio: 1; }
-.pack-foto--mix-pack { --ancho: 92.3%; aspect-ratio: 515 / 625; }
-.pack-foto--mix-pack img { object-position: 39% 50%; }
-.pack-foto--wingman { --ancho: 82.6%; aspect-ratio: 480 / 575; }
-.pack-foto--punk-ipa { --ancho: 88%; --hueco-x: 2.84%; --hueco-y: 11.05%; aspect-ratio: 518 / 568; }
-.pack-foto--double-hazy-jane { --ancho: 84.4%; aspect-ratio: 471 / 625; }
-.pack-foto--cold-beer { --ancho: 72%; --hueco-x: 2.92%; aspect-ratio: 418 / 589; }
-.pack-foto--lost-lager { --ancho: 88.8%; --hueco-x: 2.1%; aspect-ratio: 523 / 621; }
-.pack-foto--black-heart { --ancho: 77%; aspect-ratio: 430 / 621; }
-.pack-foto--wingman-af { --ancho: 91.7%; aspect-ratio: 533 / 650; }
+.cesta--visible { display: block; }
+.cesta img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.cesta__cantidad {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: 14px;
+  background: var(--negro);
+  color: var(--amarillo);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+.cesta--salto { animation: cesta-salto 0.35s ease-out; }
+@keyframes cesta-salto {
+  40% { transform: translateY(-8px) scale(1.12); }
+}
+
+/* Foto de un pack: --ancho es la parte de la celda que ocupa y
+   --ratio su proporción, como en Figma. --escala iguala el tamaño de las latas cuando
+   una foto viene con menos margen que las demás */
+.pack-foto { display: block; width: calc(var(--ancho, 90%) * var(--escala, 1)); aspect-ratio: var(--ratio); }
+.pack-foto img { width: 100%; height: 100%; object-fit: contain; }
+.pack-foto--alcohol-free-mix-pack { --ancho: 90.3%; --ratio: 1; }
+.pack-foto--mix-pack { --ancho: 92.3%; --ratio: 515 / 625; }
+/* Recorta los márgenes vacíos de los lados de la foto */
+.pack-foto--mix-pack img { object-fit: cover; object-position: 39% 50%; }
+.pack-foto--wingman { --ancho: 82.6%; --ratio: 1011 / 1212; }
+.pack-foto--punk-ipa { --ancho: 88%; --escala: 0.92; --ratio: 1377 / 1511; }
+.pack-foto--double-hazy-jane { --ancho: 84.4%; --ratio: 1206 / 1600; }
+.pack-foto--cold-beer { --ancho: 72%; --escala: 0.92; --ratio: 419 / 590; }
+.pack-foto--jack-hammer { --ancho: 83%; --ratio: 446 / 582; }
+.pack-foto--hoppy-christmas { --ancho: 84%; --escala: 0.935; --ratio: 537 / 618; }
+.pack-foto--electric-india { --ancho: 84%; --escala: 0.935; --ratio: 533 / 612; }
+.pack-foto--lost-lager { --ancho: 88.8%; --ratio: 523 / 621; }
+.pack-foto--black-heart { --ancho: 77%; --ratio: 430 / 622; }
+.pack-foto--wingman-af { --ancho: 91.7%; --ratio: 556 / 650; }
 
 /* ---------- 2. Tienda ---------- */
 .portada-tienda {
@@ -77,23 +113,32 @@ body { background: var(--blanco); color: var(--negro); }
   z-index: 2; /* los desplegables se abren por encima de los packs */
   display: flex;
   flex-direction: column;
-  padding: 40px var(--margen);
+  padding: 28px var(--margen) 32px;
   background: var(--negro);
   color: var(--blanco);
 }
-.portada-tienda .filtros { scroll-margin-top: 24px; }
+/* Mismo tamaño que en el catálogo (.pagina-catalogo) */
+.portada-tienda .buscador,
+.portada-tienda .filtros,
+.portada-tienda .seleccion {
+  --texto: 15px;
+  --texto-grande: 18px;
+  --alto-boton: 50px;
+  scroll-margin-top: 24px;
+}
+.portada-tienda .filtros { margin-top: 16px; }
 .portada-tienda :focus-visible { outline-color: var(--blanco); }
 .portada-tienda h1 {
   color: var(--amarillo);
   font-family: var(--fuente-titulo);
-  font-size: 7.6vw;
+  font-size: 8.1vw;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.1;
   text-align: right;
 }
 .portada-tienda__desliza {
   align-self: flex-end;
-  margin: 24px 0 32px;
+  margin: 16px 0 24px;
   padding: 8px 32px;
   border: 1px solid #fff;
   color: #fff;
@@ -121,6 +166,7 @@ body { background: var(--blanco); color: var(--negro); }
 @media (prefers-reduced-motion: reduce) {
   .pack__imagen .pack-foto,
   .aviso { transition: none; }
+  .cesta--salto { animation: none; }
 }
 .pack__info {
   display: flex;
@@ -133,10 +179,19 @@ body { background: var(--blanco); color: var(--negro); }
 .pack__nombre a:hover { text-decoration: underline; }
 
 /* ---------- 3. Detalle ---------- */
-.detalle { border-bottom: 1px solid var(--negro); }
-.detalle__izquierda { position: relative; border-bottom: 1px solid var(--negro); }
-.detalle__volver { position: absolute; top: 20px; left: var(--margen); z-index: 1; }
-.detalle__imagen { display: flex; justify-content: center; padding: 88px 0 48px; }
+.detalle { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--negro); }
+.detalle__izquierda { display: contents; }
+/* Se queda fijo bajo la cabecera mientras se baja por la ficha. En móvil ocupa
+   las dos filas de la rejilla para acompañar también a la información */
+.detalle__volver {
+  position: sticky;
+  top: calc(var(--alto-cabecera) + 20px);
+  z-index: 1;
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: start;
+  margin: 20px var(--margen) 0;
+}
+.detalle__imagen { grid-area: 1 / 1; border-bottom: 1px solid var(--negro); display: flex; justify-content: center; padding: 88px 0 48px; }
 .detalle__imagen .pack-foto { max-width: 480px; }
 .detalle__derecha { min-width: 0; padding: 40px var(--margen) 64px; line-height: 1.4; }
 .detalle__nombre { font-size: 34px; font-weight: 700; line-height: 1.15; text-transform: uppercase; }
@@ -172,13 +227,13 @@ body { background: var(--blanco); color: var(--negro); }
 .compra__boton:focus-visible { background: var(--amarillo); color: var(--negro); }
 .compra__boton--claro { background: none; color: var(--negro); }
 .compra__boton--claro:hover,
-.compra__boton--claro:focus-visible { background: var(--negro); color: var(--amarillo); }
+.compra__boton--claro:focus-visible { background: var(--amarillo); color: var(--negro); }
 
 .bloque { display: grid; gap: 12px; margin-top: 40px; }
 .bloque h2 { font-size: inherit; font-weight: 700; }
 .bloque strong { font-weight: 600; }
-.bloque__lista li { padding-left: 1.4em; text-indent: -1.4em; }
-.bloque__lista li::before { content: "→ "; }
+.bloque__lista li { display: flex; align-items: baseline; gap: 0.6em; }
+.bloque__lista i { flex-shrink: 0; font-size: 0.85em; }
 .selector__botones { display: flex; flex-wrap: wrap; gap: 10px; }
 .selector__boton { min-height: 44px; padding: 8px 14px; border: 1px solid var(--negro); background: none; }
 .selector__boton:hover { background: var(--negro); color: var(--amarillo); }
@@ -210,6 +265,7 @@ body { background: var(--blanco); color: var(--negro); }
 
 /* ---------- 4. Tablet ---------- */
 @media (min-width: 768px) {
+  .aviso { bottom: 24px; }
   .packs { grid-template-columns: 1fr 1fr; }
   .linea__tramos { font-size: 14px; }
 }
@@ -220,30 +276,56 @@ body { background: var(--blanco); color: var(--negro); }
   .boton-pack { padding: calc(4 * var(--u)) calc(14 * var(--u)); }
 
   /* Tienda */
+  /* El título, "Desliza" y los filtros caben siempre en la primera pantalla. --v es
+     como --u, pero encoge en ventanas bajas: reparte entre el título y los huecos
+     (684 px) el alto que dejan libre la cabecera, "Desliza", el buscador y los
+     filtros (268 px) */
   .portada-tienda {
-    height: calc(999 * var(--u));
-    padding: calc(139 * var(--u)) calc(67 * var(--u)) 0;
+    --v: clamp(0.3 * var(--u), (100vh - 268 * var(--u)) / 684, var(--u));
+    min-height: min(calc(999 * var(--u)), calc(100vh - var(--alto-cabecera)));
+    padding: calc(80 * var(--v)) calc(67 * var(--u)) calc(40 * var(--v));
   }
-  .portada-tienda h1 { font-size: calc(110 * var(--u)); }
+  .portada-tienda h1 { font-size: calc(140 * var(--v)); }
   .portada-tienda__desliza {
-    margin: calc(14 * var(--u)) 0 0;
+    margin: calc(14 * var(--v)) 0 0;
     padding: calc(7 * var(--u)) calc(41 * var(--u));
     font-size: var(--texto);
   }
-  .portada-tienda .filtros { margin-top: calc(120 * var(--u)); }
+  .portada-tienda .buscador,
+  .portada-tienda .filtros,
+  .portada-tienda .seleccion {
+    --u: calc(100vw / 1728 * 0.85); /* la --escala del catálogo */
+    --texto: max(13px, calc(24 * var(--u)));
+  }
+  .portada-tienda .buscador { margin-top: calc(56 * var(--v)); }
+  .portada-tienda .filtros { margin-top: calc(32 * var(--v)); }
   .portada-tienda .seleccion { margin-top: calc(32 * var(--u)); }
 
   .packs { grid-template-columns: 589fr 558fr 581fr; }
-  .pack__imagen { aspect-ratio: auto; height: calc(868 * var(--u)); }
+  /* Una fila de tres packs cabe entera bajo la cabecera: la foto ocupa el alto que
+     deja libre la información */
+  .pack { height: max(340px, min(calc(880 * var(--u)), calc(100vh - var(--alto-cabecera)))); }
+  .pack__imagen { flex: 1; min-height: 0; aspect-ratio: auto; container-type: size; }
+  .pack__imagen .pack-foto { width: calc(min(var(--ancho), 88cqh * var(--ratio)) * var(--escala, 1)); }
   .pack__info {
-    gap: calc(15 * var(--u));
-    padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(38 * var(--u)) calc(126 * var(--u));
+    flex-flow: row wrap;
+    gap: calc(8 * var(--u)) calc(10 * var(--u));
+    padding: calc(16 * var(--u)) calc(8 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u));
+    font-size: max(13px, calc(20 * var(--u)));
+    line-height: 1.2;
   }
+  .pack__nombre,
+  .pack__datos { width: 100%; }
+  .pack__info .boton-pack { padding-inline: calc(8 * var(--u)); font-size: max(11px, calc(17 * var(--u))); }
 
   /* Detalle */
-  .detalle { display: grid; grid-template-columns: 1fr 1fr; }
-  .detalle__izquierda { border-right: 1px solid var(--negro); border-bottom: 0; }
-  .detalle__volver { top: calc(40 * var(--u)); left: calc(50 * var(--u)); }
+  .detalle { grid-template-columns: 1fr 1fr; }
+  .detalle__izquierda { display: grid; align-items: start; border-right: 1px solid var(--negro); }
+  .detalle__volver {
+    top: calc(var(--alto-cabecera) + 40 * var(--u));
+    grid-area: 1 / 1;
+    margin: calc(40 * var(--u)) calc(50 * var(--u)) 0;
+  }
   /* La foto acompaña al bajar por la información */
   .detalle__imagen {
     position: sticky;
@@ -252,9 +334,11 @@ body { background: var(--blanco); color: var(--negro); }
     height: calc(100vh - var(--alto-cabecera));
     max-height: calc(1266 * var(--u));
     padding: 0;
+    border-bottom: 0;
   }
   .detalle__imagen .pack-foto { width: min(calc(740 * var(--u)), 62vh); max-width: none; }
-  .detalle__imagen .pack-foto--latas { width: min(calc(620 * var(--u)), 48vh); }
+  .detalle__imagen .pack-foto--seis { width: calc(min(620 * var(--u), 48vh) * var(--escala, 1)); }
+  .detalle__imagen :is(.pack-foto--hoppy-christmas, .pack-foto--electric-india) { --escala: 0.89; }
   .detalle__derecha { padding: calc(149 * var(--u)) calc(108 * var(--u)) calc(120 * var(--u)) calc(73 * var(--u)); }
   .detalle__nombre { font-size: calc(64 * var(--u)); }
   .detalle__precio { font-size: calc(48 * var(--u)); }

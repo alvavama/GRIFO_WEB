@@ -12,10 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&amp;family=Unbounded:wght@900&amp;display=swap" rel="stylesheet">
 
+  <!-- Icono del menú: Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <!-- Lenis -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.css">
   <!-- Hoja de estilos propia (capas + @keyframes) -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 
   <!-- Tailwind CSS v4 (Play CDN) + sistema de diseño propio -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
@@ -44,7 +46,9 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
   <script src="js/custom.js" defer></script>
 </head>
 <body class="bg-blanco font-mono text-negro">
@@ -62,11 +66,8 @@
 
       <a href="custom.html" aria-current="page" class="btn-nav hidden items-center justify-center border border-negro lg:flex lg:h-50 lg:w-224 lg:fs-30">Custom</a>
 
-      <button type="button" class="hamburguesa flex size-11 flex-col items-center justify-center gap-1.5 border border-negro lg:hidden" aria-expanded="false" aria-controls="menu-movil">
-        <span class="block h-0.5 w-6 bg-negro"></span>
-        <span class="block h-0.5 w-6 bg-negro"></span>
-        <span class="block h-0.5 w-6 bg-negro"></span>
-        <span class="sr-only">Abrir menú</span>
+      <button type="button" class="hamburguesa flex size-11 items-center justify-center border border-negro text-2xl lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </nav>
 
