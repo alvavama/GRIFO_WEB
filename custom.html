@@ -15,7 +15,7 @@
   <!-- Swiper: mismas librerías que la home -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=8">
   <!-- Pie común a todas las páginas (el de la home) -->
   <link rel="stylesheet" href="css/pie.css?v=1">
 </head>
@@ -50,7 +50,9 @@
     </div>
 
     <!-- =============== PACK 01 · MIX PACK =============== -->
-    <section class="pack" id="pack-01" aria-labelledby="pack-01-titulo">
+    <!-- data-*: lo que se guarda en el carrito (mismo formato que la tienda, js/carrito.js).
+         El precio es el de la tienda + 3 € por la personalización -->
+    <section class="pack" id="pack-01" aria-labelledby="pack-01-titulo" data-id="mix-pack" data-nombre="Mix Pack" data-precio="24.9" data-latas="10">
       <div class="pack__foto" data-aos="fade-right">
         <!-- Packaging personalizable: dos fotos (una por color) y encima el
              nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
@@ -142,16 +144,31 @@
         <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
           <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor">24,90 €</span></p>
           <p class="pack__precio-nota">21,90 € en tienda + 3,00 € por personalizar el packaging</p>
-          <a class="pack__comprar boton-amarillo" href="tienda.html">
+          <!-- Cantidad y total, como en las fichas de la tienda (pack.html) -->
+          <div class="compra">
+            <div>
+              <p class="compra__titulo" id="titulo-cantidad-01">Cantidad</p>
+              <div class="compra__caja" role="group" aria-labelledby="titulo-cantidad-01">
+                <button class="compra__signo compra__menos" type="button" aria-label="Quitar uno">−</button>
+                <span class="compra__cantidad" aria-live="polite">1</span>
+                <button class="compra__signo compra__mas" type="button" aria-label="Añadir uno">+</button>
+              </div>
+            </div>
+            <div>
+              <p class="compra__titulo">Total</p>
+              <p class="compra__caja compra__total"></p>
+            </div>
+          </div>
+          <button class="pack__comprar boton-amarillo" type="button">
             <span class="pack__comprar-texto">COMPRAR PACK</span><span class="pack__comprar-flecha" aria-hidden="true">→</span>
-          </a>
+          </button>
           <p class="pack__nota">Envío en 24/48 h · Solo mayores de 18 años</p>
         </div>
       </article>
     </section>
 
     <!-- =============== PACK 02 · ALCOHOL FREE MIX PACK =============== -->
-    <section class="pack" id="pack-02" aria-labelledby="pack-02-titulo">
+    <section class="pack" id="pack-02" aria-labelledby="pack-02-titulo" data-id="alcohol-free-mix-pack" data-nombre="Alcohol Free Mix Pack" data-precio="20.9" data-latas="8">
       <div class="pack__foto" data-aos="fade-right">
         <!-- Packaging personalizable: dos fotos (una por color) y encima el
              nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
@@ -235,14 +252,37 @@
         <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
           <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor">20,90 €</span></p>
           <p class="pack__precio-nota">17,90 € en tienda + 3,00 € por personalizar el packaging</p>
-          <a class="pack__comprar boton-amarillo" href="tienda.html">
+          <!-- Cantidad y total, como en las fichas de la tienda (pack.html) -->
+          <div class="compra">
+            <div>
+              <p class="compra__titulo" id="titulo-cantidad-02">Cantidad</p>
+              <div class="compra__caja" role="group" aria-labelledby="titulo-cantidad-02">
+                <button class="compra__signo compra__menos" type="button" aria-label="Quitar uno">−</button>
+                <span class="compra__cantidad" aria-live="polite">1</span>
+                <button class="compra__signo compra__mas" type="button" aria-label="Añadir uno">+</button>
+              </div>
+            </div>
+            <div>
+              <p class="compra__titulo">Total</p>
+              <p class="compra__caja compra__total"></p>
+            </div>
+          </div>
+          <button class="pack__comprar boton-amarillo" type="button">
             <span class="pack__comprar-texto">COMPRAR PACK</span><span class="pack__comprar-flecha" aria-hidden="true">→</span>
-          </a>
+          </button>
           <p class="pack__nota">Envío en 24/48 h · Solo mayores de 18 años</p>
         </div>
       </article>
     </section>
   </main>
+
+  <!-- Aviso y cesta, igual que en la tienda: la cesta lleva al resumen de compra -->
+  <p class="aviso" id="aviso" role="status"></p>
+
+  <a class="cesta" id="cesta" href="ResumenCompra.html">
+    <img src="IMAGENES/icono%20cesta.png" alt="Ver resumen de compra. En la cesta:" width="1254" height="1254">
+    <span class="cesta__cantidad" id="cesta-cantidad"></span>
+  </a>
 
   <footer class="pie">
     <div class="pie__columnas">
@@ -299,6 +339,7 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/comun.js?v=2"></script>
-  <script src="js/custom.js?v=5"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/custom.js?v=6"></script>
 </body>
 </html>
