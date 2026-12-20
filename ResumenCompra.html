@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen de compra · GRIFO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" href="css/sytyleformulario.css">
+>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="cabecera__nav" aria-label="Principal">
+    <ul class="cabecera__enlaces">
+      <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
+      <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
+    </ul>
+    <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+    <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
+    <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <ul class="menu-movil" id="menu-movil">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="tienda.html">Tienda</a></li>
+    <li><a href="custom.html">Custom</a></li>
+  </ul>
+</header>
+
+<main class="resumen">
+  <h1 class="pago-titulo">Resumen</h1>
+
+  <div class="pasos" aria-hidden="true">
+    <span class="active"></span><span class="active"></span><span></span>
+  </div>
+  <div class="etiq">
+    <span>1. Datos personales</span>
+    <span>2. Resumen de compra</span>
+    <span>3. Metodo de pago</span>
+  </div>
+
+  <p id="estado" class="estado" role="status">Cargando tu carrito…</p>
+
+  <section id="carrito" aria-label="Tu pedido" hidden>
+    <div class="lineas__cabecera" aria-hidden="true">
+      <span>Producto</span><span>Cantidad</span><span>Precio</span><span>Subtotal</span><span></span>
+    </div>
+    <ul id="lineas" class="lineas"></ul>
+    <p id="aviso" class="estado estado--error" role="alert" hidden></p>
+
+    <div class="resumen__pie">
+      <form id="form-cupon" class="cupon" novalidate>
+        <h2>¿Tienes un cupón?</h2>
+        <p>Añade el código del cupón para un descuento.</p>
+        <div class="cupon__campo">
+          <input id="cupon" type="text" aria-label="Código del cupón" placeholder="Código" autocomplete="off">
+          <button type="submit">Aplicar</button>
+        </div>
+        <p id="cupon-msg" class="cupon__msg" role="status"></p>
+      </form>
+
+      <div class="resumen__totales">
+        <dl class="desglose">
+          <div class="desglose__fila"><dt>Subtotal</dt><dd id="t-subtotal"></dd></div>
+          <div class="desglose__fila" id="f-desc" hidden><dt>Descuento</dt><dd id="t-desc"></dd></div>
+          <div class="desglose__fila"><dt>Personalización</dt><dd id="t-pers"></dd></div>
+          <div class="desglose__fila" id="f-nac"><dt>Envío nacional</dt><dd id="t-nac"></dd></div>
+          <div class="desglose__fila" id="f-int"><dt>Envío internacional</dt><dd id="t-int"></dd></div>
+          <div class="desglose__fila"><dt>Impuestos</dt><dd id="t-iva"></dd></div>
+        </dl>
+        <div class="total">
+          <p class="total__titulo">Total</p>
+          <p class="total__valor" id="t-total"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <a class="boton" href="custom.html">¿Quieres personalizar?</a>
+      <a class="boton" href="pago.html" id="continuar">Continuar</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie__columnas">
+    <section class="pie__columna">
+      <h2>GRIFO</h2>
+      <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+      <form class="newsletter" novalidate>
+        <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
+        <button type="submit">SUSCRIBIRME</button>
+      </form>
+      <p class="newsletter-mensaje" role="status"></p>
+    </section>
+    <section class="pie__columna">
+      <h2>EXPLORA</h2>
+      <ul>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="tienda.html">Tienda</a></li>
+        <li><a href="catalogo.html">Marcas</a></li>
+        <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
+        <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+      </ul>
+    </section>
+    <section class="pie__columna">
+      <h2>AYUDA</h2>
+      <ul>
+        <li><a href="#">Envíos y devoluciones</a></li>
+        <li><a href="custom.html">Personalización</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="mailto:hola@grifo.es">Contacto</a></li>
+      </ul>
+    </section>
+    <section class="pie__columna">
+      <h2>CONTACTO</h2>
+      <ul>
+        <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
+        <li>Madrid, España</li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="pie__legal">
+    <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
+    <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
+  </div>
+  <p class="pie__logo" aria-hidden="true">GRIFO</p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/tienda.js"></script>
+<script src="js/api.js"></script>
+<script src="js/resumen.js"></script>
+</body>
+</html>

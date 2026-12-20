@@ -4,7 +4,6 @@ $(function () {
   const nombres = { apple: 'Apple Pay', google: 'Google Pay', bizum: 'Bizum', paypal: 'PayPal' };
   const soloDigitos = (v) => v.replace(/\D/g, '');
 
-  /* ---------- Menú móvil ---------- */
   const $menu = $('.menu-movil');
   const $burger = $('.hamburguesa');
   function cerrarMenu() {
@@ -19,7 +18,6 @@ $(function () {
   $(window).on('resize', function () { if (window.innerWidth >= 768) cerrarMenu(); });
   $(document).on('keydown', function (e) { if (e.key === 'Escape') cerrarMenu(); });
 
-  /* ---------- Selección de método ---------- */
   function mostrarMetodo(valor) {
     $('.metodo').each(function () {
       $(this).toggleClass('metodo--activo', $(this).find('input[name="metodo"]').val() === valor);
@@ -28,13 +26,11 @@ $(function () {
   }
   $form.on('change', 'input[name="metodo"]', function () { mostrarMetodo(this.value); });
 
-  // Botones de pago rápido: marcan el método y bajan al formulario
   $('.wallet').on('click', function () {
     $('input[name="metodo"][value="' + $(this).data('metodo') + '"]').prop('checked', true).trigger('change');
     $('html, body').animate({ scrollTop: $form.offset().top - 90 }, 300);
   });
 
-  /* ---------- Formato de campos ---------- */
   $('#numero').on('input', function () {
     this.value = soloDigitos(this.value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim();
   });
@@ -44,7 +40,6 @@ $(function () {
     if (e.key === 'Backspace' && !this.value) $('#mes').trigger('focus');
   });
 
-  /* ---------- Validación de tarjeta ---------- */
   function luhn(num) {
     let suma = 0, doble = false;
     for (let i = num.length - 1; i >= 0; i--) {
@@ -73,15 +68,13 @@ $(function () {
       marcar('fecha', !mes || mes > 12 || anio.length < 2 ? 'Indica mes y año (MM/AA).' :
                       venceEl <= new Date() ? 'La tarjeta está caducada.' : ''),
       marcar('cvv', $('#cvv').val().length >= 3 ? '' : 'Introduce los 3 o 4 dígitos del código.'),
-      marcar('titular', $.trim($('#titular').val()).length >= 3 ? '' : 'Escribe el nombre que aparece en la tarjeta.')
+      marcar('titular', ($('#titular').val() || '').trim().length >= 3 ? '' : 'Escribe el nombre que aparece en la tarjeta.')
     ].every(Boolean);
   }
-  // Al escribir en un campo, se limpia su error
   $('#numero, #mes, #anio, #cvv, #titular').on('input', function () {
     marcar(this.id === 'mes' || this.id === 'anio' ? 'fecha' : this.id, '');
   });
 
-  /* ---------- Envío del pago ---------- */
   $form.on('submit', function (e) {
     e.preventDefault();
     const metodo = $('input[name="metodo"]:checked').val();
@@ -100,18 +93,16 @@ $(function () {
     const $btn = $('.finalizar').prop('disabled', true);
     $mensaje.text(metodo === 'tarjeta' ? 'Procesando el pago…' : 'Abriendo ' + nombres[metodo] + '…');
 
-    // Sustituye este setTimeout por tu llamada real ($.ajax / $.post) a la pasarela de pago.
-    // Los datos de la tarjeta no deben pasar por tu servidor: usa los campos seguros de la pasarela.
+   
     setTimeout(function () {
       $btn.prop('disabled', false);
       $mensaje.text('Pedido confirmado. Te hemos enviado el resumen por email.');
     }, 1200);
   });
 
-  /* ---------- Newsletter del pie ---------- */
   $('.newsletter').on('submit', function (e) {
     e.preventDefault();
-    const email = $.trim($(this).find('input[type="email"]').val());
+    const email = ($(this).find('input[type="email"]').val() || '').trim();
     const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     $('.newsletter-mensaje').text(valido ? 'Listo, te hemos apuntado.' : 'Escribe un email válido.');
     if (valido) this.reset();
