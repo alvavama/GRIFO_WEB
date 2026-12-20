@@ -1,284 +1,868 @@
 /* =========================================================
-   GRIFO × BREWDOG — Hoja de estilos propia
-   Se organiza en capas para convivir con Tailwind v4:
-   el orden se declara igual que el de Tailwind para que
-   nuestras capas no pisen ni sean pisadas por accidente.
+   GRIFO × BREWDOG: home (index.html) y custom (custom.html)
+   Se carga después de catalogo-ficha.css, igual que tienda.css:
+   de ahí vienen las variables, la cabecera, el menú móvil y el pie.
+   Primero móvil; después escritorio (1024px), donde
+   1 unidad (--u) = 1 px del frame de Figma (1728 px de ancho).
+   1. Base               2. Botones y utilidades
+   3. Hero               4. Cervezas populares
+   5. Sobre nosotros     6. Cervecerías en Madrid
+   7. Custom (packs)     8. Escritorio
+   9. Animaciones (@keyframes)   10. Movimiento reducido
    ========================================================= */
-@layer theme, base, components, utilities;
 
-/* Monument Extended (Pangram Pangram, licencia de uso personal) */
-@font-face {
-  font-family: "Monument Extended";
-  src: url("../assets/fonts/MonumentExtended-Ultrabold.otf") format("opentype");
-  font-weight: 800 900;
-  font-style: normal;
-  font-display: swap;
+/* ---------- 1. Base ---------- */
+html, body { overflow-x: clip; }
+body {
+  background: var(--blanco);
+  color: var(--negro);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline-color: var(--negro); }
+::selection { background: var(--amarillo); color: var(--negro); }
+img { height: auto; user-select: none; }
+h2, h3 { font-size: inherit; font-weight: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-/* ---------------------------------------------------------
-   BASE
-   --------------------------------------------------------- */
-@layer base {
-  html {
-    background: #f7f6f2;
-    overflow-x: clip;
-  }
-
-  body {
-    overflow-x: clip;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  ::selection {
-    background: #ffef3b;
-    color: #000;
-  }
-
-  /* Foco visible y coherente con la identidad */
-  :where(a, button, input, [tabindex]):focus-visible {
-    outline: 3px solid #000;
-    outline-offset: 3px;
-    box-shadow: 0 0 0 6px #ffef3b;
-  }
-
-  img {
-    user-select: none;
-  }
+/* ---------- 2. Botones y utilidades ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* ---------------------------------------------------------
-   COMPONENTES
-   --------------------------------------------------------- */
-@layer components {
-  /* --- Texto solo con contorno --- */
-  .texto-contorno {
-    color: transparent;
-    -webkit-text-stroke: 1px currentColor;
-    -webkit-text-stroke-color: var(--contorno, #000);
-  }
+.titulo-grande {
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  line-height: 1;
+}
 
-  /* --- Botones del menú (hover = fondo negro, texto blanco en negrita) --- */
-  .btn-nav {
-    background-color: #f7f6f2;
-    transition:
-      background-color 0.3s ease-out,
-      color 0.3s ease-out,
-      font-weight 0.3s ease-out;
-  }
-  .btn-nav:hover,
-  .btn-nav:focus-visible,
-  .btn-nav[aria-current="page"] {
-    background-color: #000;
-    color: #f7f6f2;
-    font-weight: 700;
-  }
+/* Texto solo con contorno */
+.texto-contorno {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--contorno, var(--negro));
+}
 
-  /* --- Botón con relleno circular (Pruébala, Ir, Comprar pack...) ---
-     Replica el "smart animate" de Figma: un círculo negro que espera
-     fuera del botón, a la izquierda, y crece hasta cubrirlo. */
-  .btn-relleno {
-    --circulo-inicio: 85%;
-    --circulo-final: 200%;
-    --duracion: 0.3s;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    cursor: pointer;
-    transition: color var(--duracion) cubic-bezier(0.14, 0.68, 0.415, 0.99);
-  }
-  .btn-relleno::before {
-    content: "";
+/* Botón amarillo (Pruébala, Ir, Comprar pack, Ver todas...):
+   el mismo hover que los botones de la tienda, fondo negro y texto amarillo */
+.boton-amarillo {
+  background: var(--amarillo);
+  color: var(--negro);
+  cursor: pointer;
+}
+.boton-amarillo:hover,
+.boton-amarillo:focus-visible {
+  background: var(--negro);
+  color: var(--amarillo);
+}
+
+/* Líneas finas que solo existen en escritorio */
+.linea { display: none; }
+
+/* ---------- 3. Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--negro);
+}
+.hero__negro {
+  position: relative;
+  z-index: 1;
+  padding: 40px var(--margen);
+  background: var(--negro);
+}
+.hero__titulo {
+  color: var(--blanco);
+  font-size: 17vw;
+}
+.hero__titulo-texto,
+.hero__vertical { display: block; white-space: nowrap; }
+.hero__caja {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 32px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--blanco);
+}
+.hero__texto {
+  color: #fff;
+  line-height: 1.5;
+  text-align: center;
+}
+.hero__lema { font-size: 18px; font-weight: 700; }
+.hero__parrafo { margin-top: 24px; }
+.hero__boton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  border: 1px solid var(--amarillo); /* sobre el panel negro, el botón se sigue viendo en hover */
+  font-size: 24px;
+}
+
+.hero__brewdog {
+  position: relative;
+  padding: 40px var(--margen);
+  overflow: hidden;
+  background: var(--blanco);
+}
+.hero__marca {
+  font-size: 15vw;
+  text-align: center;
+}
+/* Las tres latas: misma altura y el mismo hueco entre ellas y con los bordes */
+.hero__latas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  margin-top: 32px;
+}
+.hero__lata {
+  width: 24vw;
+  aspect-ratio: 43 / 100; /* proporción de una lata de 440 ml: las tres miden igual */
+  height: auto;
+  max-width: none;
+  object-fit: fill;
+}
+
+/* ---------- 4. Cervezas populares ---------- */
+.populares { border-bottom: 1px solid var(--negro); }
+.populares__titulo {
+  padding: 24px var(--margen);
+  border-bottom: 1px solid var(--negro);
+  font-size: 8.5vw;
+  text-align: right;
+}
+
+/* Carrusel (Swiper con efecto fade) */
+.populares__fotos {
+  position: relative;
+  padding-bottom: 0; /* catalogo-ficha.css le da 48px a todos los .swiper (flechas de la ficha) */
+  aspect-ratio: 842 / 749;
+  overflow: hidden;
+  border-bottom: 1px solid var(--negro);
+}
+.populares__fotos .cerveza {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--blanco);
+}
+.cerveza__img {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+}
+.cerveza__img--punk { top: 6.81%; left: 11.88%; width: 79.81%; height: 89.72%; }
+.cerveza__img--wingman { top: -3.47%; left: 2.38%; width: 95.01%; height: 106.81%; }
+.cerveza__img--hazy { top: -2.67%; left: 2.61%; width: 95.01%; height: 106.81%; }
+
+/* La ficha sube al pasar el ratón por el carrusel */
+.cerveza__ficha {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 20.29%;
+  border-top: 1px solid var(--negro);
+  background: var(--blanco);
+  font-size: 14px;
+  transition: translate 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
+}
+.populares__fotos:hover .cerveza__ficha,
+.cerveza:focus-within .cerveza__ficha { translate: 0 -100%; }
+.cerveza__estilo { width: 39.67%; text-align: center; }
+.cerveza__abv { width: 20.55%; white-space: nowrap; }
+.cerveza__ir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30.17%;
+  height: 49.3%;
+  margin: 0 2.4% 0 auto;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+  font-size: 20px;
+}
+
+/* Puntos de posición: los crea la paginación de Swiper */
+.puntos {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+.punto {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--negro);
+  border-radius: 50%;
+  background: transparent;
+}
+.punto:hover,
+.punto--activo { background: var(--negro); }
+
+/* Nombre y descripción */
+.populares__info { position: relative; }
+.populares__cabecera {
+  padding: 20px var(--margen);
+  border-bottom: 1px solid var(--negro);
+}
+/* Ruleta vertical de nombres (el contenedor es un container de tamaño) */
+.nombres {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  container-type: size;
+  font-size: 20px;
+  text-align: right;
+}
+.ruleta {
+  --paso: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 50cqh;
+  line-height: 1;
+  translate: 0 calc(var(--paso) * -150cqh);
+  transition: translate 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
+}
+.ruleta > * { flex: none; height: 100cqh; }
+.ruleta--sin-transicion { transition: none; }
+
+.textos {
+  display: grid;
+  line-height: 1.5;
+  padding: 32px var(--margen);
+  text-align: justify;
+}
+.textos p {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992),
+    visibility 0.3s;
+}
+.textos .texto--oculto { visibility: hidden; opacity: 0; }
+
+/* ---------- 5. Sobre nosotros ---------- */
+.nosotros {
+  position: relative;
+  padding: 40px var(--margen);
+  overflow: hidden;
+  border-bottom: 1px solid var(--negro);
+  background: var(--amarillo);
+}
+.nosotros__grifo { font-size: 23vw; line-height: 0.8; }
+.nosotros__lema { margin-top: 16px; }
+
+/* Fotos: libro animado con @keyframes */
+.fotolibro {
+  position: relative;
+  aspect-ratio: 1205 / 393;
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid var(--negro);
+  container-type: inline-size;
+}
+.fotolibro img {
+  position: absolute;
+  left: -0.08%;
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  animation: fotolibro 1.5s steps(1, end) infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+.fotolibro .fotolibro__1 { top: -24.91%; left: -0.06%; width: 99.96%; height: 141.16%; }
+.fotolibro .fotolibro__2 { top: -61.83%; height: 274.05%; }
+.fotolibro .fotolibro__3 { top: -163.61%; height: 380.41%; }
+.fotolibro .fotolibro__4 { top: -252.3%; width: 105.56%; height: 485.5%; }
+.fotolibro .fotolibro__5 { top: -64.38%; height: 459.92%; }
+.fotolibro__marca {
+  position: absolute;
+  top: 43.77%;
+  left: 39.17%;
+  font-size: 5.86cqw;
+}
+
+.quienes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+}
+.quienes__titulo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.quienes hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--negro);
+}
+.quienes p { line-height: 1.4; }
+.nosotros__titulo {
+  margin-top: 40px;
+  font-size: 8.5vw;
+}
+
+/* ---------- 6. Cervecerías en Madrid ---------- */
+.mapa-seccion {
+  border-bottom: 1px solid var(--negro);
+  background: var(--blanco);
+}
+.mapa-seccion__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px var(--margen);
+  border-bottom: 1px solid var(--negro);
+}
+.mapa-seccion__titulo { font-size: 30px; }
+.mapa-seccion__subtitulo { line-height: 1.4; }
+
+.mapa {
+  position: relative;
+  aspect-ratio: 1306 / 1052;
+  overflow: hidden;
+  border-bottom: 1px solid var(--negro);
+  background: var(--negro);
+}
+.mapa__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.listado-cervecerias { display: flex; flex-direction: column; }
+.cerveceria {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 16px var(--margen);
+  border: 0;
+  border-bottom: 1px solid var(--negro);
+  background: transparent;
+  font-size: 18px;
+  text-align: left;
+}
+/* Mismo comportamiento que los selectores de la tienda */
+.cerveceria--activa { background: var(--amarillo); }
+.cerveceria:hover,
+.cerveceria:focus-visible { background: var(--negro); color: var(--amarillo); }
+.cerveceria:hover .cerveceria__barrio,
+.cerveceria:focus-visible .cerveceria__barrio { color: inherit; }
+.cerveceria__cabecera { display: flex; gap: 12px; font-weight: 700; }
+.cerveceria__barrio { color: rgb(0 0 0 / 0.7); }
+.cerveceria__desc { line-height: 1.4; }
+.listado-cervecerias__pie { padding: 24px var(--margen); }
+.ver-todas {
+  --duracion: 0.8s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- 7. Custom (packs) ---------- */
+.pack {
+  position: relative;
+  border-bottom: 1px solid var(--negro);
+}
+.pack__foto {
+  position: relative;
+  aspect-ratio: 1193 / 1195;
+  overflow: hidden;
+  border-bottom: 1px solid var(--negro);
+}
+.pack__img {
+  position: absolute;
+  max-width: none;
+}
+.pack__img--mix { top: 8.12%; left: 2.18%; width: 96.85%; height: 62.66%; object-fit: cover; }
+.pack__img--af { top: 11.55%; left: 6.12%; width: 89.07%; height: 71.72%; overflow: hidden; }
+.pack__img--af img {
+  position: absolute;
+  top: -13.36%;
+  left: -14.29%;
+  width: 128.55%;
+  height: 126.16%;
+  max-width: none;
+}
+.pack__info {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px var(--margen);
+}
+.pack__bloque { display: flex; flex-direction: column; gap: 16px; }
+.pack__etiquetas { display: flex; gap: 8px; }
+.etiqueta {
+  padding: 6px 12px;
+  border: 1px solid var(--negro);
+  font-size: 14px;
+}
+.etiqueta--negra {
+  background: var(--negro);
+  color: var(--amarillo);
+  font-weight: 700;
+}
+.pack__marca { font-weight: 700; }
+.pack__titulo { font-size: 36px; font-weight: 700; line-height: 1.1; }
+.pack__desc { font-size: 18px; line-height: 1.4; }
+.pack__lista-cabecera {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--negro);
+  font-weight: 700;
+}
+.pack__fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--negro);
+}
+.pack__cantidad { font-weight: 700; }
+.pack__cerveza {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pack__nombre { font-size: 18px; font-weight: 700; }
+.pack__estilo { font-size: 14px; }
+.pack__alc { font-size: 18px; }
+.pack__precio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.pack__precio-valor { font-size: 36px; }
+.pack__comprar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+  font-weight: 700;
+}
+.pack__comprar-texto { font-size: 20px; }
+.pack__comprar-flecha { font-size: 24px; }
+.pack__nota { font-size: 14px; }
+
+/* ---------- Pie (frame FOOTER de Figma) ----------
+   Columnas y textos vienen de catalogo-ficha.css. Aquí solo cambia la
+   última franja: GRIFO pequeño en contorno a la izquierda y el texto
+   legal a la derecha, en la misma fila. */
+.pie { border-bottom: 1px solid var(--negro); }
+.pie__final {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+}
+.pie__final .pie__legal { padding: 0; border: 0; }
+.pie .pie__logo {
+  height: auto;
+  padding: 0;
+  overflow: visible; /* catalogo-ficha.css lo recorta; aquí se ve entero */
+  font-size: 18vw;
+  line-height: 1;
+  text-align: left;
+  translate: 0 0.05em; /* compensa el hueco superior de la fuente: las letras quedan centradas */
+}
+
+/* ---------- 8. Escritorio ---------- */
+@media (hover: none), (max-width: 1023px) {
+  .cerveza .cerveza__ficha { translate: 0 -100%; }
+}
+
+@media (min-width: 1024px) {
+  .linea { position: absolute; display: block; }
+  .linea--v { top: 0; bottom: 0; border-left: 1px solid var(--negro); }
+  .linea--h { left: 0; right: 0; border-top: 1px solid var(--negro); }
+
+  /* Hero */
+  .hero { height: calc(920 * var(--u)); }
+  .hero__negro {
     position: absolute;
-    z-index: -1;
-    top: 50%;
+    top: 0;
+    bottom: 0;
     left: 0;
-    width: var(--circulo-inicio);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #000;
-    translate: -101% -50%;
-    transition:
-      width var(--duracion) cubic-bezier(0.14, 0.68, 0.415, 0.99),
-      translate var(--duracion) cubic-bezier(0.14, 0.68, 0.415, 0.99);
+    width: calc(1426 * var(--u));
+    padding: 0;
   }
-  .btn-relleno:hover,
-  .btn-relleno:focus-visible {
-    color: #ffef3b;
-    font-weight: 700;
-  }
-  .btn-relleno:hover::before,
-  .btn-relleno:focus-visible::before {
-    width: var(--circulo-final);
-    translate: -40% -50%;
-  }
-  /* "Pruébala" es más ancho y su transición dura 0,8 s en el prototipo */
-  .btn-relleno--largo {
-    border: 1px solid transparent;
-    --circulo-inicio: 34%;
-    --circulo-final: 140%;
-    --duracion: 0.8s;
-  }
-  .btn-relleno--largo:hover::before,
-  .btn-relleno--largo:focus-visible::before {
-    translate: -25% -50%;
-  }
-  .btn-relleno--largo:hover,
-  .btn-relleno--largo:focus-visible {
-    border-color: #ffef3b;
-  }
-
-  /* --- Tarjeta de cerveza popular: la ficha sube al pasar el ratón --- */
-  .cerveza-ficha {
-    transition: translate 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
-  }
-  /* Se activa desde todo el carrusel para que no baje al pasar a los puntos */
-  .populares-fotos:hover .cerveza-ficha,
-  .cerveza:focus-within .cerveza-ficha {
-    translate: 0 -100%;
-  }
-
-  /* --- Puntos de posición del carrusel --- */
-  .punto {
-    border: 1px solid #000;
-    border-radius: 50%;
-    background-color: transparent;
-    cursor: pointer;
-    transition:
-      background-color 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992),
-      scale 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
-  }
-  .punto:hover {
-    scale: 1.12;
-  }
-  .punto[aria-current="true"] {
-    background-color: #000;
-  }
-
-  @media (hover: none), (width < 64rem) {
-    .cerveza .cerveza-ficha {
-      translate: 0 -100%;
-    }
-  }
-
-  /* --- Ruleta vertical de nombres (el contenedor es un container de tamaño) --- */
-  .ruleta {
-    --paso: 0;
+  .hero__titulo {
+    position: absolute;
+    top: calc(43 * var(--u));
+    left: calc(1261 * var(--u));
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(121 * var(--u));
+    height: calc(836 * var(--u));
+  }
+  .hero__titulo-texto,
+  .hero__vertical {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+  .hero__titulo-texto { font-size: calc(173 * var(--u)); }
+  .hero__caja {
+    position: absolute;
+    top: calc(44 * var(--u));
+    right: calc(213 * var(--u));
+    gap: calc(20 * var(--u));
+    width: calc(1163 * var(--u));
+    height: calc(835 * var(--u));
+    margin-top: 0;
+    padding: calc(20 * var(--u));
+  }
+  /* El texto ocupa el hueco sobre el botón y se centra en él mientras la caja encoge */
+  .hero__texto {
+    display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 50cqh;
-    translate: 0 calc(var(--paso) * -150cqh);
-    transition: translate 0.3s cubic-bezier(0.136, 0.678, 0.407, 0.992);
+    justify-content: center;
+    min-height: 0;
   }
-  .ruleta > * {
-    height: 100cqh;
-    flex: none;
+  .hero__lema { font-size: calc(24 * var(--u)); }
+  .hero__parrafo { margin-top: calc(28 * var(--u)); font-size: calc(20 * var(--u)); }
+  .hero__boton { height: calc(75 * var(--u)); font-size: calc(32 * var(--u)); }
+
+  .hero__brewdog {
+    position: absolute;
+    top: 0;
+    left: calc(1426 * var(--u));
+    width: calc(1201 * var(--u));
+    height: calc(920 * var(--u));
+    padding: 0;
+    overflow: visible;
   }
-  .ruleta.sin-transicion {
-    transition: none;
+  .hero__brewdog .linea--v { left: calc(217 * var(--u)); }
+  .hero__marca {
+    position: absolute;
+    top: calc(42 * var(--u));
+    left: calc(62 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(88 * var(--u));
+    height: calc(836 * var(--u));
+  }
+  .hero__marca .hero__vertical { font-size: calc(125 * var(--u)); }
+  /* Hueco a la derecha de la línea (984 px de Figma): al acabar la animación
+     ocupa justo hasta el borde de la pantalla. Cada salto descubre una lata. */
+  .hero__latas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(218 * var(--u));
+    align-items: center;
+    margin-top: 0;
+  }
+  .hero__lata { width: calc(275 * var(--u)); }
+
+  /* Cervezas populares */
+  .populares__titulo {
+    height: calc(171 * var(--u));
+    padding: calc(50 * var(--u)) calc(51 * var(--u)) 0;
+    font-size: calc(101 * var(--u));
+  }
+  .populares__cuerpo { display: flex; height: calc(749 * var(--u)); }
+  .populares__fotos {
+    flex-shrink: 0;
+    width: calc(842 * var(--u));
+    height: calc(749 * var(--u));
+    aspect-ratio: auto;
+    border-right: 1px solid var(--negro);
+    border-bottom: 0;
+  }
+  .cerveza__ficha { font-size: calc(24 * var(--u)); }
+  .cerveza__ir { font-size: calc(32 * var(--u)); }
+  .puntos {
+    top: calc(50 * var(--u));
+    left: calc(49 * var(--u));
+    justify-content: space-between;
+    gap: 0;
+    width: calc(114 * var(--u));
+  }
+  .punto { width: calc(31 * var(--u)); height: calc(31 * var(--u)); }
+  .populares__info { flex: 1; height: calc(749 * var(--u)); }
+  .populares__cabecera { height: calc(131 * var(--u)); padding: 0; }
+  .nombres {
+    position: absolute;
+    top: calc(50 * var(--u));
+    right: calc(50 * var(--u));
+    width: calc(400 * var(--u));
+    height: calc(38 * var(--u));
+    font-size: calc(45 * var(--u));
+  }
+  .textos {
+    position: absolute;
+    top: calc(181 * var(--u));
+    left: calc(49 * var(--u));
+    align-items: center;
+    width: calc(789 * var(--u));
+    height: calc(379 * var(--u));
+    padding: 0;
+    font-size: calc(24 * var(--u));
+  }
+  .populares__info .linea--h { top: calc(610 * var(--u)); }
+
+  /* Sobre nosotros */
+  .nosotros { height: calc(1008 * var(--u)); padding: 0; }
+  .nosotros__grifo {
+    position: absolute;
+    top: calc(50 * var(--u));
+    left: calc(50 * var(--u));
+    font-size: calc(325 * var(--u));
+  }
+  .nosotros__lema {
+    position: absolute;
+    top: calc(328 * var(--u));
+    left: calc(50 * var(--u));
+    width: calc(1206 * var(--u));
+    margin-top: 0;
+    font-size: calc(24 * var(--u));
+  }
+  .fotolibro {
+    position: absolute;
+    top: calc(395 * var(--u));
+    left: calc(50 * var(--u));
+    width: calc(1205 * var(--u));
+    height: calc(393 * var(--u));
+    margin-top: 0;
+    aspect-ratio: auto;
+  }
+  .nosotros > .linea--v { left: calc(1306 * var(--u)); }
+  .nosotros > .linea--h { top: calc(838 * var(--u)); }
+  .quienes {
+    position: absolute;
+    top: calc(50 * var(--u));
+    left: calc(1357 * var(--u));
+    gap: calc(28 * var(--u));
+    width: calc(342 * var(--u));
+    margin-top: 0;
+  }
+  .quienes__titulo { font-size: calc(32 * var(--u)); }
+  .quienes p { font-size: calc(20 * var(--u)); }
+  .nosotros__titulo {
+    position: absolute;
+    top: calc(888 * var(--u));
+    left: calc(50 * var(--u));
+    width: calc(1210 * var(--u));
+    margin-top: 0;
+    font-size: calc(101 * var(--u));
+    text-align: center;
   }
 
-  /* --- Fotos "Sobre nosotros": libro animado con @keyframes --- */
-  .fotolibro img {
-    opacity: 0;
-    animation: fotolibro 1.5s steps(1, end) infinite;
-    animation-delay: calc(var(--i) * 0.3s);
+  /* Cervecerías */
+  .mapa-seccion__cabecera {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+    height: calc(170 * var(--u));
+    padding: calc(51 * var(--u)) calc(41 * var(--u)) 0 calc(49 * var(--u));
   }
-
-  /* --- Listado de cervecerías --- */
+  .mapa-seccion__titulo { font-size: calc(72 * var(--u)); }
+  .mapa-seccion__subtitulo {
+    width: calc(342 * var(--u));
+    margin-top: calc(10 * var(--u));
+    font-size: calc(24 * var(--u));
+  }
+  .mapa-seccion__cuerpo { display: flex; }
+  .mapa {
+    flex-shrink: 0;
+    width: calc(1306 * var(--u));
+    min-height: calc(1052 * var(--u));
+    aspect-ratio: auto;
+    border-right: 1px solid var(--negro);
+    border-bottom: 0;
+  }
+  .listado-cervecerias { flex-shrink: 0; width: calc(421 * var(--u)); }
   .cerveceria {
-    transition:
-      background-color 0.3s ease-out,
-      opacity 0.3s ease-out;
+    gap: calc(6 * var(--u));
+    padding: calc(20 * var(--u)) calc(40 * var(--u));
+    font-size: calc(24 * var(--u));
   }
-  .cerveceria:hover {
-    background-color: rgb(255 239 59 / 0.45);
+  .cerveceria__cabecera { gap: calc(14 * var(--u)); }
+  .listado-cervecerias__pie {
+    padding: calc(40 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)) calc(39 * var(--u));
   }
-  .cerveceria.is-activa {
-    background-color: #ffef3b;
-  }
-
-  /* --- Enlaces del pie con subrayado animado --- */
-  .enlace-pie {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-    transition: background-size 0.3s ease-out;
-  }
-  .enlace-pie:hover,
-  .enlace-pie:focus-visible {
-    background-size: 100% 2px;
+  .ver-todas {
+    padding: calc(16 * var(--u)) calc(26 * var(--u));
+    font-size: calc(18 * var(--u));
   }
 
-  /* --- Menú móvil --- */
-  .menu-movil {
-    transition:
-      clip-path 0.45s cubic-bezier(0.136, 0.678, 0.407, 0.992),
-      visibility 0s linear 0.45s;
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
+  /* Pie */
+  .pie__columna { min-height: calc(381 * var(--u)); }
+  .pie__final {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    height: calc(140 * var(--u));
+    padding: 0 calc(40 * var(--u));
   }
-  .menu-movil.is-abierto {
-    clip-path: inset(0 0 0 0);
-    visibility: visible;
-    transition:
-      clip-path 0.45s cubic-bezier(0.136, 0.678, 0.407, 0.992),
-      visibility 0s;
-  }
+  .pie .pie__logo { font-size: calc(118 * var(--u)); }
+  .pie__final .pie__legal { width: calc(858 * var(--u)); }
 
-  /* --- Estado inicial de los elementos que entran con GSAP --- */
-  .js-animado [data-revela] {
-    visibility: hidden;
+  /* Custom */
+  .pack { height: calc(1195 * var(--u)); }
+  .pack__foto {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(1193 * var(--u));
+    aspect-ratio: auto;
+    border-right: 1px solid var(--negro);
+    border-bottom: 0;
   }
+  .pack__info {
+    position: absolute;
+    top: calc(136 * var(--u));
+    left: calc(1240 * var(--u));
+    gap: calc(32 * var(--u));
+    width: calc(448 * var(--u));
+    padding: 0;
+  }
+  .pack__info--02 { top: calc(112 * var(--u)); }
+  .pack__bloque { gap: calc(16 * var(--u)); }
+  .pack__etiquetas { gap: calc(8 * var(--u)); }
+  .etiqueta { padding: calc(6 * var(--u)) calc(12 * var(--u)); font-size: calc(14 * var(--u)); }
+  .pack__marca,
+  .pack__cantidad,
+  .pack__lista-cabecera,
+  .pack__precio-etiqueta { font-size: calc(18 * var(--u)); }
+  .pack__titulo { font-size: calc(48 * var(--u)); }
+  .pack__desc,
+  .pack__nombre,
+  .pack__alc,
+  .pack__comprar-texto { font-size: calc(24 * var(--u)); }
+  .pack__lista-cabecera { padding-bottom: calc(12 * var(--u)); }
+  .pack__fila { gap: calc(12 * var(--u)); padding: calc(14 * var(--u)) 0; }
+  .pack__estilo { font-size: calc(16 * var(--u)); }
+  .pack__precio-valor { font-size: calc(48 * var(--u)); }
+  .pack__comprar { padding: calc(21 * var(--u)) calc(34 * var(--u)); }
+  .pack__comprar-flecha { font-size: calc(30 * var(--u)); }
+  .pack__nota { font-size: calc(14 * var(--u)); }
 }
 
-/* ---------------------------------------------------------
-   ANIMACIONES PROPIAS
-   --------------------------------------------------------- */
+/* ---------- 9. Animaciones (@keyframes) ---------- */
 @keyframes fotolibro {
-  0% {
-    opacity: 1;
+  0% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+
+/* Entrada genérica: sube y aparece */
+@keyframes aparece {
+  from { opacity: 0; translate: 0 40px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* HERO en escritorio. En Figma la animación dura 6 s y tiene tres "saltos":
+   los dos paneles se desplazan -285, -596 y -899 px mientras la caja del
+   texto encoge de 1163 a 878, 567 y 264 px. Entre salto y salto hay una pausa,
+   así que cada vez queda a la vista una lata más de BrewDog.
+   Las curvas son las del prototipo (cubic-bezier copiadas de Figma). */
+@keyframes hero-desliza {
+  0%, 11.9% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.02, 0.86, 0.58, 1);
   }
-  20%,
-  100% {
-    opacity: 0;
+  23.8%, 41.7% {
+    translate: calc(-285 * var(--u)) 0;
+    animation-timing-function: cubic-bezier(0.02, 0.86, 0.58, 1);
+  }
+  53.6%, 71.4% {
+    translate: calc(-596 * var(--u)) 0;
+    animation-timing-function: cubic-bezier(0.02, 0.86, 0.58, 1);
+  }
+  83.3%, 100% { translate: calc(-899 * var(--u)) 0; }
+}
+
+@keyframes hero-encoge {
+  0%, 11.9% {
+    width: calc(1163 * var(--u));
+    animation-timing-function: cubic-bezier(0.016, 1.096, 1, 0.984);
+  }
+  23.8%, 41.7% {
+    width: calc(878 * var(--u));
+    animation-timing-function: cubic-bezier(0.016, 1.096, 1, 0.984);
+  }
+  53.6%, 71.4% {
+    width: calc(567 * var(--u));
+    animation-timing-function: cubic-bezier(0.016, 1.096, 1, 0.984);
+  }
+  83.3%, 100% { width: calc(264 * var(--u)); }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  /* El texto y el botón del hero suben al cargar */
+  .hero__caja > * { animation: aparece 1s cubic-bezier(0.136, 0.678, 0.407, 0.992) 0.2s both; }
+  .hero__caja > :nth-child(2) { animation-delay: 0.32s; }
+
+  @media (min-width: 1024px) {
+    .hero__negro,
+    .hero__brewdog { animation: hero-desliza 6s 0.6s both; }
+    .hero__caja { animation: hero-encoge 6s 0.6s both; }
+  }
+
+  /* En móvil los paneles van apilados: las latas aparecen una tras otra */
+  @media (max-width: 1023px) {
+    .hero__lata { animation: aparece 0.8s cubic-bezier(0.136, 0.678, 0.407, 0.992) both; }
+    .hero__lata--1 { animation-delay: 0.3s; }
+    .hero__lata--2 { animation-delay: 0.6s; }
+    .hero__lata--3 { animation-delay: 0.9s; }
   }
 }
 
-@keyframes parpadeo {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.animate-parpadeo {
-  animation: parpadeo 1.6s ease-in-out infinite;
-}
-
-/* ---------------------------------------------------------
-   MOVIMIENTO REDUCIDO: todo queda quieto y legible
-   --------------------------------------------------------- */
+/* ---------- 10. Movimiento reducido: todo queda quieto y legible ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
-
   /* El libro de fotos se queda en la primera imagen */
-  .fotolibro img {
-    animation: none !important;
-    opacity: 0;
-  }
-  .fotolibro img:last-of-type {
-    opacity: 1;
-  }
-
-  .js-animado [data-revela] {
-    visibility: visible;
-  }
+  .fotolibro img { animation: none; opacity: 0; }
+  .fotolibro img:last-of-type { opacity: 1; }
 }

@@ -4,328 +4,286 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GRIFO × BrewDog — New in</title>
-  <meta name="description" content="Del 01/01 al 26/02 de 2027, GRIFO y BrewDog se juntan en Madrid: cervezas de edición limitada, packs personalizados y barra compartida.">
-  <script>document.documentElement.classList.add('js-animado');</script>
-
-  <!-- Tipografías: IBM Plex Mono (texto) y Unbounded (titular del mapa) -->
+  <meta name="description" content="Del 01/01 al 28/01 de 2027, GRIFO y BrewDog se juntan en Madrid: cervezas de edición limitada, packs personalizados y barra compartida.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&amp;family=Unbounded:wght@900&amp;display=swap" rel="stylesheet">
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
   <!-- Icono del menú: Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <!-- Lenis -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.css">
-  <!-- Hoja de estilos propia (capas + @keyframes) -->
-  <link rel="stylesheet" href="css/styles.css?v=2">
-
-  <!-- Tailwind CSS v4 (Play CDN) + sistema de diseño propio -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-  <style type="text/tailwindcss">
-    @theme {
-      --color-negro: #000000;
-      --color-amarillo: #ffef3b;
-      --color-blanco: #f7f6f2;
-      --font-display: "Monument Extended", "Unbounded", system-ui, sans-serif;
-      --font-titular: "Unbounded", system-ui, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-    }
-    /* Tamaño de letra en "píxeles de diseño" (ver nota de --spacing) */
-    @utility fs-* {
-      font-size: calc(var(--spacing) * --value(number));
-    }
-    /* A partir de lg, 1 unidad de espaciado = 1 px del frame de Figma (1728 px),
-       así lg:w-1426 o lg:fs-101 reproducen el diseño a cualquier ancho. */
-    @media (width >= 64rem) {
-      :root { --spacing: calc(100vw / 1728); }
-    }
-  </style>
-
-  <!-- GSAP + ScrollTrigger + CustomEase y Lenis -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js" defer></script>
-  <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-  <script src="js/main.js?v=2" defer></script>
-  <script src="js/home.js" defer></script>
+  <!-- AOS: animaciones al hacer scroll -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <!-- Swiper: carrusel de cervezas populares -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
-<body class="bg-blanco font-mono text-negro">
-  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-amarillo focus:px-4 focus:py-2">Saltar al contenido</a>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- =============== CABECERA / NAV_BAR =============== -->
-  <header id="cabecera" class="fixed inset-x-0 top-0 z-50 h-16 border-b border-negro bg-blanco lg:h-90">
-    <nav class="relative flex h-full items-center justify-between px-4 lg:px-50" aria-label="Principal">
-      <ul class="hidden lg:flex lg:gap-20">
-        <li><a href="catalogo.html" class="btn-nav flex items-center justify-center border border-negro lg:h-50 lg:w-224 lg:fs-30">Catálogo</a></li>
-        <li><a href="tienda.html" class="btn-nav flex items-center justify-center border border-negro lg:h-50 lg:w-224 lg:fs-30">Tienda</a></li>
+  <header class="cabecera">
+    <nav class="cabecera__nav" aria-label="Principal">
+      <ul class="cabecera__enlaces">
+        <li><a class="boton-nav" href="catalogo.html">Catálogo</a></li>
+        <li><a class="boton-nav" href="tienda.html">Tienda</a></li>
       </ul>
-
-      <a href="index.html" class="font-display text-3xl leading-none lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:fs-62" aria-label="GRIFO, inicio">GRIFO</a>
-
-      <a href="custom.html" class="btn-nav hidden items-center justify-center border border-negro lg:flex lg:h-50 lg:w-224 lg:fs-30">Custom</a>
-
-      <button type="button" class="hamburguesa flex size-11 items-center justify-center border border-negro text-2xl lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <a class="cabecera__logo" href="index.html" aria-label="GRIFO, inicio">GRIFO</a>
+      <a class="boton-nav boton-nav--custom" href="custom.html">Custom</a>
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
     </nav>
-
-    <!-- Menú desplegable en móvil -->
-    <div id="menu-movil" class="menu-movil absolute inset-x-0 top-full border-b border-negro bg-amarillo lg:hidden">
-      <ul class="flex flex-col divide-y divide-negro text-xl">
-        <li><a href="#populares" class="block px-5 py-4 hover:bg-negro hover:text-amarillo focus-visible:bg-negro focus-visible:text-amarillo">Cervezas populares</a></li>
-        <li><a href="#sobre-nosotros" class="block px-5 py-4 hover:bg-negro hover:text-amarillo focus-visible:bg-negro focus-visible:text-amarillo">Sobre nosotros</a></li>
-        <li><a href="#cervecerias" class="block px-5 py-4 hover:bg-negro hover:text-amarillo focus-visible:bg-negro focus-visible:text-amarillo">Cervecerías en Madrid</a></li>
-        <li><a href="catalogo.html" class="block px-5 py-4 hover:bg-negro hover:text-amarillo focus-visible:bg-negro focus-visible:text-amarillo">Catálogo</a></li>
-        <li><a href="tienda.html" class="block px-5 py-4 hover:bg-negro hover:text-amarillo focus-visible:bg-negro focus-visible:text-amarillo">Tienda</a></li>
-        <li><a href="custom.html" class="block px-5 py-4 font-bold hover:bg-negro hover:text-amarillo focus-visible:bg-negro focus-visible:text-amarillo">Custom</a></li>
-      </ul>
-    </div>
+    <ul class="menu-movil" id="menu-movil">
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a href="custom.html">Custom</a></li>
+    </ul>
   </header>
 
-  <main id="contenido" class="pt-16 lg:pt-90">
+  <main id="contenido">
 
-    <!-- =============== HERO =============== -->
-    <section id="inicio" class="hero relative overflow-hidden border-b border-negro lg:h-920" aria-labelledby="hero-titulo">
+    <!-- =============== HERO (animación con @keyframes en css/styles.css) =============== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
 
       <!-- Panel negro: NEW IN + caja con la propuesta -->
-      <div class="hero-negro relative z-10 bg-negro px-5 py-10 lg:absolute lg:inset-y-0 lg:left-0 lg:w-1426 lg:p-0">
-        <h1 id="hero-titulo" class="font-display text-[17vw] leading-none text-blanco lg:absolute lg:left-1261 lg:top-43 lg:flex lg:h-836 lg:w-121 lg:items-center lg:justify-center">
+      <div class="hero__negro">
+        <h1 class="hero__titulo titulo-grande" id="hero-titulo">
           <span class="sr-only">GRIFO × BrewDog: </span>
-          <span class="block whitespace-nowrap lg:rotate-180 lg:fs-173 lg:[writing-mode:vertical-rl]">NEW IN</span>
+          <span class="hero__titulo-texto">NEW IN</span>
         </h1>
 
-        <!-- El texto ocupa el hueco sobre el botón y se centra en él mientras la caja encoge -->
-        <div class="hero-caja mt-8 flex flex-col gap-10 overflow-hidden border border-blanco p-5 lg:absolute lg:top-44 lg:right-213 lg:mt-0 lg:h-835 lg:w-1163 lg:gap-20 lg:p-20">
-          <div class="text-center text-white lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center">
-            <p class="text-lg font-bold lg:fs-24">Dos casas, un mismo grifo.</p>
-            <p class="mt-6 text-base lg:mt-28 lg:fs-20">Del 01/01 al 26/02 de 2027, GRIFO y BrewDog se juntan en Madrid para servir algo que no vas a encontrar en ningún otro sitio. Durante 4 semanas, cervezas de edición limitada, packs personalizados y barra compartida. Cuando se acaba, se acaba.</p>
+        <div class="hero__caja">
+          <div class="hero__texto">
+            <p class="hero__lema">Dos casas, un mismo grifo.</p>
+            <p class="hero__parrafo">Del 01/01 al 28/01 de 2027, GRIFO y BrewDog se juntan en Madrid para servir algo que no vas a encontrar en ningún otro sitio. Durante 4 semanas, cervezas de edición limitada, packs personalizados y barra compartida. Cuando se acaba, se acaba.</p>
           </div>
-          <a href="custom.html" class="btn-relleno btn-relleno--largo flex h-14 w-full shrink-0 items-center justify-center bg-amarillo text-2xl lg:h-75 lg:fs-32">Pruébala</a>
+          <a class="hero__boton boton-amarillo" href="custom.html">Pruébala</a>
         </div>
       </div>
 
-      <!-- Panel BREWDOG: se descubre al hacer scroll -->
-      <div class="hero-brewdog relative overflow-hidden bg-blanco px-5 py-10 lg:absolute lg:top-0 lg:left-1426 lg:h-920 lg:w-1201 lg:overflow-visible lg:p-0">
-        <span class="hidden border-l border-negro lg:absolute lg:inset-y-0 lg:left-217 lg:block" aria-hidden="true"></span>
+      <!-- Panel BREWDOG: se descubre con la animación -->
+      <div class="hero__brewdog">
+        <span class="linea linea--v" aria-hidden="true"></span>
 
-        <div class="flex items-end justify-center gap-2 lg:contents">
-          <div class="hero-lata-1 relative aspect-[322/723] w-1/4 overflow-hidden lg:absolute lg:top-99 lg:left-253 lg:aspect-auto lg:h-723 lg:w-322">
-            <img src="assets/img/home/hero-lata-1.webp" alt="Lata de BrewDog Cold Beer" class="absolute top-[-7.28%] left-[-72.68%] h-[109.35%] w-[245.37%] max-w-none" width="800" height="800">
-          </div>
-          <img src="assets/img/home/hero-lata-2.webp" alt="Lata de BrewDog Wingman Session IPA" class="hero-lata-2 w-[52%] object-cover lg:absolute lg:top-92 lg:left-414 lg:size-735 lg:max-w-none" width="447" height="447">
-        </div>
-
-        <p class="mt-6 text-center font-display text-[15vw] leading-none text-negro lg:absolute lg:top-42 lg:left-62 lg:mt-0 lg:flex lg:h-836 lg:w-88 lg:items-center lg:justify-center" aria-hidden="true">
-          <span class="block whitespace-nowrap lg:rotate-180 lg:fs-125 lg:[writing-mode:vertical-rl]">BREWDOG</span>
+        <p class="hero__marca titulo-grande" aria-hidden="true">
+          <span class="hero__vertical">BREWDOG</span>
         </p>
 
-        <img src="assets/img/home/hero-lata-3.webp" alt="Lata de BrewDog" class="mx-auto mt-6 w-1/2 object-cover lg:absolute lg:top-99 lg:left-659 lg:mt-0 lg:size-737 lg:max-w-none" width="447" height="447">
+        <!-- Las tres latas miden lo mismo y quedan a la misma distancia entre sí y de los bordes -->
+        <div class="hero__latas">
+          <img class="hero__lata hero__lata--1" src="assets/img/home/hero-lata-1.webp" alt="Lata de BrewDog Cold Beer" width="288" height="669">
+          <img class="hero__lata hero__lata--2" src="assets/img/home/hero-lata-2.webp" alt="Lata de BrewDog Wingman Session IPA" width="146" height="384">
+          <img class="hero__lata hero__lata--3" src="assets/img/home/hero-lata-3.webp" alt="Lata de BrewDog Punk IPA" width="180" height="423">
+        </div>
       </div>
     </section>
 
     <!-- =============== CERVEZAS POPULARES =============== -->
-    <section id="populares" class="border-b border-negro" aria-labelledby="populares-titulo">
-      <h2 id="populares-titulo" class="border-b border-negro px-5 py-6 text-right font-display text-[8.5vw] leading-none lg:h-171 lg:px-51 lg:pt-50 lg:pb-0 lg:fs-101" data-revela>CERVEZAS POPULARES</h2>
+    <section class="populares" id="populares" aria-labelledby="populares-titulo">
+      <h2 class="populares__titulo titulo-grande" id="populares-titulo" data-aos="fade-up">CERVEZAS POPULARES</h2>
 
-      <div class="lg:flex lg:h-749">
-        <!-- Carrusel de latas (FOTOS_MODAL) -->
-        <div class="populares-fotos relative aspect-[842/749] overflow-hidden border-b border-negro lg:aspect-auto lg:h-749 lg:w-842 lg:shrink-0 lg:border-r lg:border-b-0" aria-roledescription="carrusel" aria-label="Cervezas populares">
-          <article class="cerveza absolute inset-0 bg-blanco" data-slide="0" aria-label="Punk IPA">
-            <img src="assets/img/home/lata-punk-ipa.webp" alt="Lata de BrewDog Punk IPA" class="absolute top-[6.81%] left-[11.88%] h-[89.72%] w-[79.81%] object-contain" width="1200" height="1200">
-            <div class="cerveza-ficha absolute top-full left-0 flex h-[20.29%] w-full items-center border-t border-negro bg-blanco text-sm lg:fs-24">
-              <p class="w-[39.67%] text-center">IPA</p>
-              <p class="w-[20.55%] whitespace-nowrap">| 5,4% ABV |</p>
-              <a href="catalogo.html" class="btn-relleno mr-[2.4%] ml-auto flex h-[49.3%] w-[30.17%] items-center justify-center border border-negro bg-amarillo text-xl lg:fs-32">Ir<span class="sr-only"> a Punk IPA</span></a>
-            </div>
-          </article>
-          <article class="cerveza absolute inset-0 bg-blanco" data-slide="1" aria-label="Wingman">
-            <img src="assets/img/home/lata-wingman.webp" alt="Lata de BrewDog Wingman" class="absolute top-[-3.47%] left-[2.38%] h-[106.81%] w-[95.01%] object-contain" width="800" height="800">
-            <div class="cerveza-ficha absolute top-full left-0 flex h-[20.29%] w-full items-center border-t border-negro bg-blanco text-sm lg:fs-24">
-              <p class="w-[39.67%] text-center">American IPA</p>
-              <p class="w-[20.55%] whitespace-nowrap">| 6,3% ABV |</p>
-              <a href="catalogo.html" class="btn-relleno mr-[2.4%] ml-auto flex h-[49.3%] w-[30.17%] items-center justify-center border border-negro bg-amarillo text-xl lg:fs-32">Ir<span class="sr-only"> a Wingman</span></a>
-            </div>
-          </article>
-          <article class="cerveza absolute inset-0 bg-blanco" data-slide="2" aria-label="Hazy Jane">
-            <img src="assets/img/home/lata-hazy-jane.webp" alt="Lata de BrewDog Double Hazy Jane" class="absolute top-[-2.67%] left-[2.61%] h-[106.81%] w-[95.01%] object-contain" width="800" height="800">
-            <div class="cerveza-ficha absolute top-full left-0 flex h-[20.29%] w-full items-center border-t border-negro bg-blanco text-sm lg:fs-24">
-              <p class="w-[39.67%] text-center">IPA</p>
-              <p class="w-[20.55%] whitespace-nowrap">| 5,0% ABV |</p>
-              <a href="catalogo.html" class="btn-relleno mr-[2.4%] ml-auto flex h-[49.3%] w-[30.17%] items-center justify-center border border-negro bg-amarillo text-xl lg:fs-32">Ir<span class="sr-only"> a Hazy Jane</span></a>
-            </div>
-          </article>
-
-          <!-- Puntos de posición (componente "Component 2" de Figma): uno relleno, dos solo contorno.
-               Arriba a la izquierda, sobre el fondo blanco de la foto, para que se lean con cualquier lata. -->
-          <div class="puntos absolute top-4 left-4 z-10 flex gap-2 lg:top-50 lg:left-49 lg:w-114 lg:justify-between lg:gap-0" role="group" aria-label="Elegir cerveza">
-            <button type="button" class="punto size-6 lg:size-31" data-ir="0" aria-label="Ver Punk IPA" aria-current="true"></button>
-            <button type="button" class="punto size-6 lg:size-31" data-ir="1" aria-label="Ver Wingman" aria-current="false"></button>
-            <button type="button" class="punto size-6 lg:size-31" data-ir="2" aria-label="Ver Hazy Jane" aria-current="false"></button>
+      <div class="populares__cuerpo">
+        <!-- Carrusel de latas con Swiper (js/home.js).
+             Estilo y graduación: los mismos que en la tienda (PunkAPI y js/packs.js) -->
+        <div class="populares__fotos swiper" aria-label="Cervezas populares">
+          <div class="swiper-wrapper">
+            <article class="cerveza swiper-slide" aria-label="Punk IPA">
+              <img class="cerveza__img cerveza__img--punk" src="assets/img/home/lata-punk-ipa.webp" alt="Lata de BrewDog Punk IPA" width="1200" height="1200">
+              <div class="cerveza__ficha">
+                <p class="cerveza__estilo">IPA</p>
+                <p class="cerveza__abv">| 5,6% ABV |</p>
+                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Punk IPA</span></a>
+              </div>
+            </article>
+            <article class="cerveza swiper-slide" aria-label="Wingman">
+              <img class="cerveza__img cerveza__img--wingman" src="assets/img/home/lata-wingman.webp" alt="Lata de BrewDog Wingman" width="800" height="800">
+              <div class="cerveza__ficha">
+                <p class="cerveza__estilo">Session IPA</p>
+                <p class="cerveza__abv">| 4,3% ABV |</p>
+                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Wingman</span></a>
+              </div>
+            </article>
+            <article class="cerveza swiper-slide" aria-label="Hazy Jane">
+              <img class="cerveza__img cerveza__img--hazy" src="assets/img/home/lata-hazy-jane.webp" alt="Lata de BrewDog Double Hazy Jane" width="800" height="800">
+              <div class="cerveza__ficha">
+                <p class="cerveza__estilo">New England IPA</p>
+                <p class="cerveza__abv">| 7,2% ABV |</p>
+                <a class="cerveza__ir boton-amarillo" href="catalogo.html">Ir<span class="sr-only"> a Hazy Jane</span></a>
+              </div>
+            </article>
           </div>
+
+          <!-- Puntos de posición: Swiper los crea dentro de este contenedor -->
+          <div class="puntos" role="group" aria-label="Elegir cerveza"></div>
         </div>
 
         <!-- Nombre + descripción -->
-        <div class="relative lg:h-749 lg:flex-1">
-          <div class="border-b border-negro px-5 py-5 lg:h-131 lg:p-0">
-            <h3 class="nombres h-6 w-full overflow-hidden text-right font-display text-xl [container-type:size] lg:absolute lg:top-50 lg:right-50 lg:h-38 lg:w-400 lg:fs-45" aria-live="polite">
-              <span class="ruleta leading-none" style="--paso: 3">
+        <div class="populares__info">
+          <div class="populares__cabecera">
+            <h3 class="nombres titulo-grande" aria-live="polite" aria-label="PUNK IPA">
+              <span class="ruleta" style="--paso: 3">
                 <span aria-hidden="true">PUNK IPA</span>
                 <span aria-hidden="true">HAZY JANE</span>
                 <span aria-hidden="true">WINGMAN</span>
-                <span>PUNK IPA</span>
+                <span aria-hidden="true">PUNK IPA</span>
               </span>
             </h3>
           </div>
 
-          <div class="textos grid px-5 py-8 text-justify text-base lg:absolute lg:top-181 lg:left-49 lg:h-379 lg:w-789 lg:items-center lg:p-0 lg:fs-24 [&>p]:col-start-1 [&>p]:row-start-1">
+          <div class="textos">
             <p data-texto="0">La cerveza con la que empezó todo, pero no como la conoces. Nuestra cerveza insignia renace… con muchísimo más lúpulo. Lúpulos frescos y un proceso de elaboración renovado dan como resultado una IPA más ligera, más atrevida y más luminosa: la evolución perfecta de la cerveza artesanal más vendida de Reino Unido.</p>
-            <p data-texto="1" class="invisible opacity-0">Un marco de una IPA de sesión, este es un viaje suave de frutas tropicales suaves, notas de pino y un fuerte aroma cítrico. Refrescante, infinitamente bebible y con una altitud de alcohol constante del 4,3 %, querrás mantener a Wingman a tu lado toda la noche. Preparar el control de tierra. Refresco entrante.</p>
-            <p data-texto="2" class="invisible opacity-0">Nueva Inglaterra desatonicó. Esta máquina de frutas de IPA contiene todo el sabor, pero menos el alcohol. Notas de piña, mango, fruta de hueso y un toque de mandarina para mezclarlo. Elaborado con avena y trigo y dejado sin filtrar para un golpe suave y jugoso.</p>
+            <p data-texto="1" class="texto--oculto">Un marco de una IPA de sesión, este es un viaje suave de frutas tropicales suaves, notas de pino y un fuerte aroma cítrico. Refrescante, infinitamente bebible y con una altitud de alcohol constante del 4,3 %, querrás mantener a Wingman a tu lado toda la noche. Preparar el control de tierra. Refresco entrante.</p>
+            <p data-texto="2" class="texto--oculto">Nueva Inglaterra desatonicó. Esta máquina de frutas de IPA contiene todo el sabor, pero menos el alcohol. Notas de piña, mango, fruta de hueso y un toque de mandarina para mezclarlo. Elaborado con avena y trigo y dejado sin filtrar para un golpe suave y jugoso.</p>
           </div>
 
-          <span class="hidden border-t border-negro lg:absolute lg:inset-x-0 lg:top-610 lg:block" aria-hidden="true"></span>
+          <span class="linea linea--h" aria-hidden="true"></span>
         </div>
       </div>
     </section>
 
     <!-- =============== SOBRE NOSOTROS =============== -->
-    <section id="sobre-nosotros" class="relative overflow-hidden border-b border-negro bg-amarillo px-5 py-10 lg:h-1008 lg:p-0" aria-labelledby="nosotros-titulo">
-      <p class="font-display text-[23vw] leading-[0.8] lg:absolute lg:top-50 lg:left-50 lg:fs-325" data-revela>GRIFO</p>
-      <p class="mt-4 text-base lg:absolute lg:top-328 lg:left-50 lg:mt-0 lg:w-1206 lg:fs-24" data-revela>nace de una premisa simple: “la buena cerveza merece ser entendida”.</p>
+    <section class="nosotros" id="sobre-nosotros" aria-labelledby="nosotros-titulo">
+      <p class="nosotros__grifo titulo-grande" data-aos="fade-up">GRIFO</p>
+      <p class="nosotros__lema" data-aos="fade-up">nace de una premisa simple: “la buena cerveza merece ser entendida”.</p>
 
-      <div class="fotolibro relative mt-6 aspect-[1205/393] overflow-hidden border border-negro [container-type:inline-size] lg:absolute lg:top-395 lg:left-50 lg:mt-0 lg:aspect-auto lg:h-393 lg:w-1205">
-        <img src="assets/img/home/nosotros-1.webp" alt="" class="absolute top-[-24.91%] left-[-0.06%] h-[141.16%] w-[99.96%] max-w-none object-cover" style="--i: 4" width="2400" height="1106">
-        <img src="assets/img/home/nosotros-2.webp" alt="" class="absolute top-[-61.83%] left-[-0.08%] h-[274.05%] w-full max-w-none object-cover" style="--i: 3" width="1044" height="934">
-        <img src="assets/img/home/nosotros-3.webp" alt="" class="absolute top-[-163.61%] left-[-0.08%] h-[380.41%] w-full max-w-none object-cover" style="--i: 2" width="736" height="913">
-        <img src="assets/img/home/nosotros-4.webp" alt="" class="absolute top-[-252.3%] left-[-0.08%] h-[485.5%] w-[105.56%] max-w-none object-cover" style="--i: 1" width="736" height="1104">
-        <img src="assets/img/home/nosotros-5.webp" alt="Barra de GRIFO con latas de cerveza artesana" class="absolute top-[-64.38%] left-[-0.08%] h-[459.92%] w-full max-w-none object-cover" style="--i: 0" width="800" height="1200">
-        <p class="texto-contorno absolute top-[43.77%] left-[39.17%] font-display text-[5.86cqw] leading-none" style="--contorno: #ffef3b" aria-hidden="true">GRIFO</p>
+      <div class="fotolibro">
+        <img class="fotolibro__1" src="assets/img/home/nosotros-1.webp" alt="" style="--i: 4" width="2400" height="1106">
+        <img class="fotolibro__2" src="assets/img/home/nosotros-2.webp" alt="" style="--i: 3" width="1044" height="934">
+        <img class="fotolibro__3" src="assets/img/home/nosotros-3.webp" alt="" style="--i: 2" width="736" height="913">
+        <img class="fotolibro__4" src="assets/img/home/nosotros-4.webp" alt="" style="--i: 1" width="736" height="1104">
+        <img class="fotolibro__5" src="assets/img/home/nosotros-5.webp" alt="Barra de GRIFO con latas de cerveza artesana" style="--i: 0" width="800" height="1200">
+        <p class="fotolibro__marca titulo-grande texto-contorno" style="--contorno: #ffef3b" aria-hidden="true">GRIFO</p>
       </div>
 
-      <span class="hidden border-l border-negro lg:absolute lg:inset-y-0 lg:left-1306 lg:block" aria-hidden="true"></span>
+      <span class="linea linea--v" aria-hidden="true"></span>
 
-      <div class="mt-10 flex flex-col gap-6 lg:absolute lg:top-50 lg:left-1357 lg:mt-0 lg:w-342 lg:gap-28" data-revela>
-        <h3 class="text-2xl font-bold tracking-[0.02em] whitespace-nowrap lg:fs-32">QUIÉNES SOMOS</h3>
-        <hr class="border-negro">
-        <p class="text-base leading-[1.4] lg:fs-20">Somos un punto de encuentro para quienes entienden la cerveza como algo más que una bebida.</p>
-        <p class="text-base leading-[1.4] lg:fs-20">Investigamos, catamos y compartimos información rigurosa sobre estilos, procesos, ingredientes y tendencias, pensada para cerveceros, profesionales y aficionados exigentes.</p>
-        <p class="text-base leading-[1.4] lg:fs-20">Además, distribuimos una selección muy cuidada de marcas en las que creemos: pocas, pero elegidas por su calidad, su carácter y la historia que hay detrás de cada lata.</p>
+      <div class="quienes" data-aos="fade-up">
+        <h3 class="quienes__titulo">QUIÉNES SOMOS</h3>
+        <hr>
+        <p>Somos un punto de encuentro para quienes entienden la cerveza como algo más que una bebida.</p>
+        <p>Investigamos, catamos y compartimos información rigurosa sobre estilos, procesos, ingredientes y tendencias, pensada para cerveceros, profesionales y aficionados exigentes.</p>
+        <p>Además, distribuimos una selección muy cuidada de marcas en las que creemos: pocas, pero elegidas por su calidad, su carácter y la historia que hay detrás de cada lata.</p>
       </div>
 
-      <span class="hidden border-t border-negro lg:absolute lg:inset-x-0 lg:top-838 lg:block" aria-hidden="true"></span>
-      <h2 id="nosotros-titulo" class="mt-10 font-display text-[8.5vw] leading-none lg:absolute lg:top-888 lg:left-50 lg:mt-0 lg:w-1210 lg:text-center lg:fs-101" data-revela>SOBRE NOSOTROS</h2>
+      <span class="linea linea--h" aria-hidden="true"></span>
+      <h2 class="nosotros__titulo titulo-grande" id="nosotros-titulo" data-aos="fade-up">SOBRE NOSOTROS</h2>
     </section>
 
     <!-- =============== MAPA DE CERVECERÍAS =============== -->
-    <section id="cervecerias" class="border-b border-negro bg-blanco" aria-labelledby="mapa-titulo">
-      <div class="flex flex-col gap-3 border-b border-negro px-5 py-6 lg:h-170 lg:flex-row lg:items-start lg:justify-between lg:gap-0 lg:pt-51 lg:pr-41 lg:pl-49 lg:pb-0" data-revela>
-        <h2 id="mapa-titulo" class="font-titular text-3xl font-black leading-none lg:fs-72">CERVECERÍAS EN MADRID</h2>
-        <p class="text-base leading-[1.4] lg:mt-10 lg:w-342 lg:fs-24">Nuestra ruta de cervecerías de interés</p>
+    <section class="mapa-seccion" id="cervecerias" aria-labelledby="mapa-titulo">
+      <div class="mapa-seccion__cabecera" data-aos="fade-up">
+        <h2 class="mapa-seccion__titulo titulo-grande" id="mapa-titulo">CERVECERÍAS EN MADRID</h2>
+        <p class="mapa-seccion__subtitulo">Nuestra ruta de cervecerías de interés</p>
       </div>
 
-      <div class="lg:flex">
+      <div class="mapa-seccion__cuerpo">
         <!-- MAPA: iframe de Google Maps con la cervecería activa (sin clave de API) -->
-        <div class="mapa relative aspect-[1306/1052] overflow-hidden border-b border-negro bg-negro lg:aspect-auto lg:min-h-1052 lg:w-1306 lg:shrink-0 lg:border-r lg:border-b-0">
-          <iframe class="mapa-iframe absolute inset-0 size-full border-0" src="https://maps.google.com/maps?q=F%C3%A1brica%20Maravillas%2C%20Calle%20de%20Valverde%2029%2C%20Madrid&amp;z=16&amp;hl=es&amp;output=embed" title="Mapa de Google: Fábrica Maravillas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="mapa">
+          <iframe class="mapa__iframe" src="https://maps.google.com/maps?q=F%C3%A1brica%20Maravillas%2C%20Calle%20de%20Valverde%2029%2C%20Madrid&amp;z=16&amp;hl=es&amp;output=embed" title="Mapa de Google: Fábrica Maravillas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
 
         <!-- LISTADO -->
-        <div class="flex flex-col lg:w-421 lg:shrink-0">
-          <ul class="listado">
-            <li>
-              <button type="button" class="cerveceria is-activa flex w-full flex-col items-start gap-1 border-b border-negro px-5 py-4 text-left text-lg lg:gap-6 lg:px-40 lg:py-20 lg:fs-24" data-q="Fábrica Maravillas, Calle de Valverde 29, Madrid" aria-pressed="true">
-                <span class="flex gap-3 font-bold lg:gap-14"><span>01</span><span class="cerveceria-nombre">FÁBRICA MARAVILLAS</span></span>
-                <span class="text-negro/70">Malasaña</span>
-                <span class="leading-[1.4]">Fábrica y taproom con cerveza recién hecha.</span>
+        <div class="listado-cervecerias">
+          <ul>
+            <li data-aos="fade-left">
+              <button class="cerveceria cerveceria--activa" type="button" data-q="Fábrica Maravillas, Calle de Valverde 29, Madrid" aria-pressed="true">
+                <span class="cerveceria__cabecera"><span>01</span><span class="cerveceria__nombre">FÁBRICA MARAVILLAS</span></span>
+                <span class="cerveceria__barrio">Malasaña</span>
+                <span class="cerveceria__desc">Fábrica y taproom con cerveza recién hecha.</span>
               </button>
             </li>
-            <li>
-              <button type="button" class="cerveceria flex w-full flex-col items-start gap-1 border-b border-negro px-5 py-4 text-left text-lg lg:gap-6 lg:px-40 lg:py-20 lg:fs-24" data-q="Cervecería Santa Bárbara, Plaza de Santa Bárbara, Madrid" aria-pressed="false">
-                <span class="flex gap-3 font-bold lg:gap-14"><span>02</span><span class="cerveceria-nombre">SANTA BÁRBARA</span></span>
-                <span class="text-negro/70">Alonso Martínez</span>
-                <span class="leading-[1.4]">Clásica cervecería madrileña de toda la vida.</span>
+            <li data-aos="fade-left" data-aos-delay="100">
+              <button class="cerveceria" type="button" data-q="Cervecería Santa Bárbara, Plaza de Santa Bárbara, Madrid" aria-pressed="false">
+                <span class="cerveceria__cabecera"><span>02</span><span class="cerveceria__nombre">SANTA BÁRBARA</span></span>
+                <span class="cerveceria__barrio">Alonso Martínez</span>
+                <span class="cerveceria__desc">Clásica cervecería madrileña de toda la vida.</span>
               </button>
             </li>
-            <li>
-              <button type="button" class="cerveceria flex w-full flex-col items-start gap-1 border-b border-negro px-5 py-4 text-left text-lg lg:gap-6 lg:px-40 lg:py-20 lg:fs-24" data-q="Beer Station, Cuesta de Santo Domingo, Madrid" aria-pressed="false">
-                <span class="flex gap-3 font-bold lg:gap-14"><span>03</span><span class="cerveceria-nombre">BEER STATION</span></span>
-                <span class="text-negro/70">Santo Domingo</span>
-                <span class="leading-[1.4]">Tienda y barra con cientos de referencias.</span>
+            <li data-aos="fade-left" data-aos-delay="200">
+              <button class="cerveceria" type="button" data-q="Beer Station, Cuesta de Santo Domingo, Madrid" aria-pressed="false">
+                <span class="cerveceria__cabecera"><span>03</span><span class="cerveceria__nombre">BEER STATION</span></span>
+                <span class="cerveceria__barrio">Santo Domingo</span>
+                <span class="cerveceria__desc">Tienda y barra con cientos de referencias.</span>
               </button>
             </li>
-            <li>
-              <button type="button" class="cerveceria flex w-full flex-col items-start gap-1 border-b border-negro px-5 py-4 text-left text-lg lg:gap-6 lg:px-40 lg:py-20 lg:fs-24" data-q="Irreale, La Latina, Madrid" aria-pressed="false">
-                <span class="flex gap-3 font-bold lg:gap-14"><span>04</span><span class="cerveceria-nombre">IRREALE</span></span>
-                <span class="text-negro/70">La Latina</span>
-                <span class="leading-[1.4]">Grifos rotativos de artesanas europeas.</span>
+            <li data-aos="fade-left" data-aos-delay="300">
+              <button class="cerveceria" type="button" data-q="Irreale, La Latina, Madrid" aria-pressed="false">
+                <span class="cerveceria__cabecera"><span>04</span><span class="cerveceria__nombre">IRREALE</span></span>
+                <span class="cerveceria__barrio">La Latina</span>
+                <span class="cerveceria__desc">Grifos rotativos de artesanas europeas.</span>
               </button>
             </li>
-            <li>
-              <button type="button" class="cerveceria flex w-full flex-col items-start gap-1 border-b border-negro px-5 py-4 text-left text-lg lg:gap-6 lg:px-40 lg:py-20 lg:fs-24" data-q="El Pedal, Calle de Argumosa, Lavapiés, Madrid" aria-pressed="false">
-                <span class="flex gap-3 font-bold lg:gap-14"><span>05</span><span class="cerveceria-nombre">EL PEDAL</span></span>
-                <span class="text-negro/70">Lavapiés</span>
-                <span class="leading-[1.4]">Bar de barrio con artesanas nacionales.</span>
+            <li data-aos="fade-left" data-aos-delay="400">
+              <button class="cerveceria" type="button" data-q="El Pedal, Calle de Argumosa, Lavapiés, Madrid" aria-pressed="false">
+                <span class="cerveceria__cabecera"><span>05</span><span class="cerveceria__nombre">EL PEDAL</span></span>
+                <span class="cerveceria__barrio">Lavapiés</span>
+                <span class="cerveceria__desc">Bar de barrio con artesanas nacionales.</span>
               </button>
             </li>
           </ul>
-          <div class="px-5 py-6 lg:py-40 lg:pr-20 lg:pl-39">
-            <button type="button" class="ver-todas btn-relleno inline-flex items-center justify-center whitespace-nowrap border border-negro bg-amarillo px-5 py-3 font-bold [--duracion:0.8s] lg:px-26 lg:py-16 lg:fs-18">VER TODAS LAS CERVECERÍAS →</button>
+          <div class="listado-cervecerias__pie">
+            <button class="ver-todas boton-amarillo" type="button">VER TODAS LAS CERVECERÍAS →</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =============== FOOTER =============== -->
-  <footer class="relative overflow-hidden bg-amarillo" aria-label="Pie de página">
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4">
-      <div class="flex flex-col gap-4 border-b border-negro p-6 sm:border-r lg:gap-20 lg:border-b-0 lg:p-40">
-        <p class="text-2xl font-bold lg:fs-32">GRIFO</p>
-        <p class="text-lg leading-[1.4] lg:fs-24">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
-        <form class="newsletter flex w-full" novalidate>
-          <label for="email-newsletter" class="sr-only">Tu email</label>
-          <input id="email-newsletter" name="email" type="email" required placeholder="Tu email" autocomplete="email" class="min-w-0 flex-1 border border-negro bg-blanco px-3 py-3 text-base placeholder:text-negro/50 lg:pl-14 lg:fs-18">
-          <button type="submit" class="shrink-0 border border-negro bg-negro px-3 py-3 font-bold text-amarillo transition-colors duration-300 hover:bg-blanco hover:text-negro focus-visible:bg-blanco focus-visible:text-negro lg:px-14 lg:fs-18">SUSCRIBIRME</button>
+  <footer class="pie">
+    <div class="pie__columnas">
+      <section class="pie__columna">
+        <h2>GRIFO</h2>
+        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <form class="newsletter" novalidate>
+          <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
+          <button type="submit">SUSCRIBIRME</button>
         </form>
-        <p class="newsletter-mensaje text-sm font-bold" role="status" aria-live="polite"></p>
-      </div>
-      <nav class="flex flex-col gap-4 border-b border-negro p-6 lg:gap-20 lg:border-r lg:border-b-0 lg:p-40" aria-label="Explora">
-        <p class="text-2xl font-bold lg:fs-32">EXPLORA</p>
-        <ul class="flex flex-col gap-2 text-lg lg:gap-10 lg:fs-24">
-          <li><a class="enlace-pie" href="catalogo.html">Catálogo</a></li>
-          <li><a class="enlace-pie" href="tienda.html">Tienda</a></li>
-          <li><a class="enlace-pie" href="catalogo.html">Marcas</a></li>
-          <li><a class="enlace-pie" href="#cervecerias">Mapa de cervecerías</a></li>
-          <li><a class="enlace-pie" href="#sobre-nosotros">Sobre nosotros</a></li>
+        <p class="newsletter-mensaje" role="status"></p>
+      </section>
+      <section class="pie__columna">
+        <h2>EXPLORA</h2>
+        <ul>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="catalogo.html">Marcas</a></li>
+          <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
+          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
         </ul>
-      </nav>
-      <nav class="flex flex-col gap-4 border-b border-negro p-6 sm:border-r lg:gap-20 lg:border-b-0 lg:p-40" aria-label="Ayuda">
-        <p class="text-2xl font-bold lg:fs-32">AYUDA</p>
-        <ul class="flex flex-col gap-2 text-lg lg:gap-10 lg:fs-24">
-          <li><a class="enlace-pie" href="#">Envíos y devoluciones</a></li>
-          <li><a class="enlace-pie" href="custom.html">Personalización</a></li>
-          <li><a class="enlace-pie" href="#">Preguntas frecuentes</a></li>
-          <li><a class="enlace-pie" href="mailto:hola@grifo.es">Contacto</a></li>
+      </section>
+      <section class="pie__columna">
+        <h2>AYUDA</h2>
+        <ul>
+          <li><a href="#">Envíos y devoluciones</a></li>
+          <li><a href="custom.html">Personalización</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="mailto:hola@grifo.es">Contacto</a></li>
         </ul>
-      </nav>
-      <div class="flex flex-col gap-4 border-b border-negro p-6 lg:gap-20 lg:border-b-0 lg:p-40">
-        <p class="text-2xl font-bold lg:fs-32">CONTACTO</p>
-        <ul class="flex flex-col gap-2 text-lg lg:gap-10 lg:fs-24">
-          <li><a class="enlace-pie" href="mailto:hola@grifo.es">hola@grifo.es</a></li>
+      </section>
+      <section class="pie__columna">
+        <h2>CONTACTO</h2>
+        <ul>
+          <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
           <li>Madrid, España</li>
-          <li><a class="enlace-pie" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
-          <li><a class="enlace-pie" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></li>
-          <li><a class="enlace-pie" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
         </ul>
+      </section>
+    </div>
+    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
+    <div class="pie__final">
+      <p class="pie__logo" aria-hidden="true">GRIFO</p>
+      <div class="pie__legal">
+        <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
+        <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
       </div>
     </div>
-    <div class="flex flex-col gap-1.5 border-t border-negro px-6 pt-5 pb-6 text-sm lg:px-40 lg:pt-20 lg:pb-24 lg:fs-24">
-      <p class="whitespace-pre-wrap">© 2026 GRIFO  ·  Aviso legal  ·  Privacidad  ·  Cookies</p>
-      <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
-    </div>
-    <p class="texto-contorno border-t border-negro pt-2 text-center font-display text-[27vw] leading-[0.95] lg:h-347 lg:pt-21 lg:fs-466" aria-hidden="true">GRIFO</p>
   </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/comun.js?v=2"></script>
+  <script src="js/home.js?v=2"></script>
 </body>
 </html>
