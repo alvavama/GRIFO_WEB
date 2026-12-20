@@ -1,6 +1,7 @@
 /* =========================================================
    GRIFO — CUSTOM (packs)
-   Necesita jQuery, AOS y js/comun.js (menú y newsletter)
+   Mismas librerías que la home: jQuery, AOS y Swiper (+ js/comun.js
+   para el menú y la newsletter). Animaciones de CSS con @keyframes.
    En Figma esta página solo anima los botones del menú, así que
    añadimos entradas suaves con AOS, coherentes con la home y la tienda:
    · la foto del pack entra desde la izquierda
@@ -11,4 +12,78 @@
 $(function () {
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   AOS.init({ duration: 800, easing: "ease-out-cubic", once: false, offset: 80, disable: reducido });
+
+  /* ---------- Botón VOLVER ----------
+     Lleva a la página desde la que se entró en Custom (un pack de la
+     tienda, la home, el resumen de compra...). Igual que en las fichas,
+     usamos history.back() para que la tienda conserve sus filtros.
+     Si se abrió Custom directamente, el enlace va a la tienda. */
+  const $volver = $("#volver");
+  let anterior = null;
+  try {
+    const url = new URL(document.referrer);
+    if (url.origin === location.origin && url.pathname !== location.pathname) anterior = url.href;
+  } catch (error) {
+    // sin referrer (página abierta directamente o en local con file://)
+  }
+  // Así el enlace también apunta a la página anterior (abrir en pestaña nueva, etc.)
+  if (anterior) $volver.attr("href", anterior);
+
+  $volver.on("click", function (evento) {
+    // Abriendo los .html en local (file://) el navegador no da referrer:
+    // si hay historial, volvemos atrás igualmente
+    const hayHistorial = location.protocol === "file:" && history.length > 1;
+    // Si se ha pulsado un ancla de la página (#...), atrás solo quitaría el ancla
+    if ((anterior && !location.hash) || (hayHistorial && !location.hash)) {
+      evento.preventDefault();
+      history.back();
+    }
+  });
+
+  /* ---------- Personalización del packaging ----------
+     Cada pack tiene su campo de nombre y sus dos colores:
+     · lo que se escribe aparece en la caja tras "BREWDOG PARA"
+     · el color cambia entre las dos fotos del pack (fundido en CSS) */
+  $(".pack").each(function () {
+    const $pack = $(this);
+    const $packaging = $pack.find(".packaging");
+    const $nombre = $pack.find(".packaging__nombre");
+    const $texto = $pack.find(".packaging__texto");
+    const $input = $pack.find(".personaliza__input");
+
+    // Si el nombre es largo, la letra se hace más pequeña para que quepa en su hueco
+    function ajustar() {
+      $nombre.css({ "--escala": 1, "max-width": "none" });
+      const natural = $nombre[0].offsetWidth; // lo que mediría sin límite
+      $nombre.css("max-width", "");
+      const hueco = $nombre[0].offsetWidth; // lo que mide como mucho (--ancho)
+      if (natural > hueco) $nombre.css("--escala", (hueco / natural).toFixed(3));
+    }
+
+    function escribir() {
+      const valor = $input.val().trim();
+      const estabaVacio = $nombre.hasClass("packaging__nombre--vacio");
+      $texto.text(valor || "TU NOMBRE");
+      $nombre.toggleClass("packaging__nombre--vacio", !valor);
+      // Al empezar a escribir, el nombre se estampa en la caja
+      if (valor && estabaVacio) {
+        $texto.removeClass("packaging__texto--estampa");
+        void $texto[0].offsetWidth; // reinicia la animación
+        $texto.addClass("packaging__texto--estampa");
+      }
+      ajustar();
+    }
+
+    $input.on("input", escribir);
+    $pack.find('input[type="radio"]').on("change", function () {
+      $packaging.attr("data-color", this.value);
+    });
+
+    // Al volver con "atrás" el navegador puede recordar lo escrito y el color
+    $packaging.attr("data-color", $pack.find('input[type="radio"]:checked').val());
+    $nombre.addClass("packaging__nombre--vacio");
+    escribir();
+    $(window).on("resize", ajustar);
+    if (document.fonts) document.fonts.ready.then(ajustar);
+  });
 });

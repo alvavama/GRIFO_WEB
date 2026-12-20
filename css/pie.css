@@ -1,0 +1,140 @@
+/* =========================================================
+   GRIFO — PIE COMÚN (frame FOOTER de Figma)
+   El mismo pie de la home en todas las páginas. Se carga después
+   de la hoja de cada página, así que estas reglas mandan sobre las
+   del pie que hay en catalogo-ficha.css y sytyleformulario.css.
+   Primero móvil; después tablet (768px) y escritorio (1024px,
+   donde 1 --u = 1 px del diseño de Figma, que mide 1728 px).
+   ========================================================= */
+.pie {
+  overflow: hidden;
+  border-bottom: 1px solid var(--negro);
+  background: var(--amarillo);
+  color: var(--negro);
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+}
+.pie :focus-visible { outline: 3px solid var(--negro); outline-offset: 3px; }
+
+/* Cuatro columnas: GRIFO + newsletter, Explora, Ayuda y Contacto */
+.pie__columnas { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+.pie__columna {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+  border-right: 0;
+  border-bottom: 1px solid var(--negro);
+}
+.pie h2 { font-family: var(--fuente-texto); font-size: 24px; font-weight: 700; }
+.pie__texto { line-height: 1.4; }
+.pie li + li { margin-top: 10px; }
+.pie a:hover { text-decoration: underline; }
+
+.pie .newsletter { display: flex; }
+.pie .newsletter input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--negro);
+  background: var(--blanco);
+  color: var(--negro);
+  font: inherit;
+}
+.pie .newsletter input::placeholder { color: var(--negro); opacity: 0.55; }
+.pie .newsletter button {
+  padding: 12px 14px;
+  border: 1px solid var(--negro);
+  background: var(--negro);
+  color: var(--amarillo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pie .newsletter button:hover { background: var(--blanco); color: var(--negro); }
+.newsletter-mensaje:empty { display: none; }
+
+/* Última franja: GRIFO en contorno + texto legal */
+.pie__final {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+}
+.pie .pie__legal {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+.pie .pie__logo {
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  color: transparent;
+  font-family: var(--fuente-titulo);
+  font-size: 18vw;
+  font-weight: 800;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px var(--negro);
+  translate: 0 0.05em; /* compensa el hueco superior de la fuente: las letras quedan centradas */
+}
+
+/* Móvil (< 768px): el contenido del pie centrado en horizontal */
+@media (max-width: 767px) {
+  .pie__columna,
+  .pie__final {
+    align-items: center;
+    text-align: center;
+  }
+  .pie .newsletter { width: 100%; }
+  .pie .pie__logo { text-align: center; }
+}
+
+/* Tablet: dos columnas */
+@media (min-width: 768px) {
+  .pie { font-size: 17px; }
+  .pie__columnas { grid-template-columns: 1fr 1fr; }
+  .pie__columna { border-right: 0; border-bottom: 1px solid var(--negro); }
+  .pie__columna:nth-child(odd) { border-right: 1px solid var(--negro); }
+}
+
+/* Escritorio: medidas del frame de Figma */
+@media (min-width: 1024px) {
+  .pie {
+    --u: calc(100vw / 1728);
+    font-size: max(14px, calc(24 * var(--u)));
+  }
+  .pie__columnas { grid-template-columns: repeat(4, 1fr); }
+  .pie__columna {
+    gap: calc(20 * var(--u));
+    min-height: calc(381 * var(--u));
+    padding: calc(40 * var(--u));
+  }
+  .pie__columna:not(:last-child) { border-right: 1px solid var(--negro); }
+  .pie h2 { font-size: calc(32 * var(--u)); }
+  .pie li + li { margin-top: calc(10 * var(--u)); }
+  .pie .newsletter input,
+  .pie .newsletter button {
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    font-size: max(11px, calc(18 * var(--u)));
+  }
+  .pie__final {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    height: calc(140 * var(--u));
+    padding: 0 calc(40 * var(--u));
+  }
+  .pie .pie__logo { font-size: calc(118 * var(--u)); }
+  .pie .pie__legal {
+    gap: calc(6 * var(--u));
+    width: calc(858 * var(--u));
+    font-size: inherit;
+  }
+}
