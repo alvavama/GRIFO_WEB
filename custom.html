@@ -15,7 +15,7 @@
   <!-- Swiper: mismas librerías que la home -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=6">
   <!-- Pie común a todas las páginas (el de la home) -->
   <link rel="stylesheet" href="css/pie.css?v=1">
 </head>
@@ -52,7 +52,13 @@
     <!-- =============== PACK 01 · MIX PACK =============== -->
     <section class="pack" id="pack-01" aria-labelledby="pack-01-titulo">
       <div class="pack__foto" data-aos="fade-right">
-        <img class="pack__img pack__img--mix" src="assets/img/custom/mix-pack.webp" alt="Caja Mix Pack GRIFO × BrewDog con latas de Wingman, Hazy Jane, Punk IPA y Elvis Juice" width="2000" height="1296">
+        <!-- Packaging personalizable: dos fotos (una por color) y encima el
+             nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
+        <div class="packaging packaging--mix" data-color="amarillo">
+          <img class="packaging__foto packaging__foto--amarillo" src="assets/img/custom/mix-amarillo.webp" alt="Caja Mix Pack GRIFO × BrewDog en amarillo" width="1250" height="1250">
+          <img class="packaging__foto packaging__foto--negro" src="assets/img/custom/mix-negro.webp" alt="Caja Mix Pack GRIFO × BrewDog en negro" width="1250" height="1250" loading="lazy">
+          <p class="packaging__nombre" aria-hidden="true"><span class="packaging__texto">TU NOMBRE</span></p>
+        </div>
       </div>
       <article class="pack__info">
         <div class="pack__bloque" data-aos="fade-up">
@@ -103,6 +109,28 @@
           </ul>
         </div>
 
+        <!-- Personalización: nombre en el packaging y color de la caja -->
+        <div class="personaliza" data-aos="fade-up" data-aos-delay="180">
+          <p class="personaliza__titulo">PERSONALIZA TU PACKAGING</p>
+          <div class="personaliza__campo">
+            <label class="personaliza__etiqueta" for="nombre-01">Brewdog para...</label>
+            <input class="personaliza__input" id="nombre-01" name="nombre-01" type="text" maxlength="14" placeholder="Tu nombre" autocomplete="given-name" spellcheck="false">
+          </div>
+          <fieldset class="personaliza__colores">
+            <legend class="personaliza__etiqueta">Color del pack</legend>
+            <label class="color">
+              <input type="radio" name="color-01" value="amarillo" checked>
+              <span class="color__muestra color__muestra--amarillo" aria-hidden="true"></span>
+              <span>Amarillo</span>
+            </label>
+            <label class="color">
+              <input type="radio" name="color-01" value="negro">
+              <span class="color__muestra color__muestra--negro" aria-hidden="true"></span>
+              <span>Negro</span>
+            </label>
+          </fieldset>
+        </div>
+
         <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
           <p class="pack__precio"><span class="pack__precio-etiqueta">PRECIO</span><span class="pack__precio-valor" data-precio>--,-- €</span></p>
           <a class="pack__comprar boton-amarillo" href="tienda.html">
@@ -116,8 +144,12 @@
     <!-- =============== PACK 02 · ALCOHOL FREE MIX PACK =============== -->
     <section class="pack" id="pack-02" aria-labelledby="pack-02-titulo">
       <div class="pack__foto" data-aos="fade-right">
-        <div class="pack__img pack__img--af">
-          <img src="assets/img/custom/alcohol-free-pack.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog con latas de Wingman AF, Hazy Jane AF, Punk AF y Lost AF" width="2000" height="1583">
+        <!-- Packaging personalizable: dos fotos (una por color) y encima el
+             nombre del cliente, justo después de "BREWDOG PARA" (js/custom.js) -->
+        <div class="packaging packaging--af" data-color="amarillo">
+          <img class="packaging__foto packaging__foto--amarillo" src="assets/img/custom/af-amarillo.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en amarillo" width="600" height="600">
+          <img class="packaging__foto packaging__foto--negro" src="assets/img/custom/af-negro.webp" alt="Caja Alcohol Free Mix Pack GRIFO × BrewDog en negro" width="600" height="600" loading="lazy">
+          <p class="packaging__nombre" aria-hidden="true"><span class="packaging__texto">TU NOMBRE</span></p>
         </div>
       </div>
       <article class="pack__info pack__info--02">
@@ -167,6 +199,28 @@
               <span class="pack__alc">0,5 %</span>
             </li>
           </ul>
+        </div>
+
+        <!-- Personalización: nombre en el packaging y color de la caja -->
+        <div class="personaliza" data-aos="fade-up" data-aos-delay="180">
+          <p class="personaliza__titulo">PERSONALIZA TU PACKAGING</p>
+          <div class="personaliza__campo">
+            <label class="personaliza__etiqueta" for="nombre-02">Brewdog para...</label>
+            <input class="personaliza__input" id="nombre-02" name="nombre-02" type="text" maxlength="14" placeholder="Tu nombre" autocomplete="given-name" spellcheck="false">
+          </div>
+          <fieldset class="personaliza__colores">
+            <legend class="personaliza__etiqueta">Color del pack</legend>
+            <label class="color">
+              <input type="radio" name="color-02" value="amarillo" checked>
+              <span class="color__muestra color__muestra--amarillo" aria-hidden="true"></span>
+              <span>Amarillo</span>
+            </label>
+            <label class="color">
+              <input type="radio" name="color-02" value="negro">
+              <span class="color__muestra color__muestra--negro" aria-hidden="true"></span>
+              <span>Negro</span>
+            </label>
+          </fieldset>
         </div>
 
         <div class="pack__bloque" data-aos="fade-up" data-aos-delay="240">
@@ -235,6 +289,6 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/comun.js?v=2"></script>
-  <script src="js/custom.js?v=3"></script>
+  <script src="js/custom.js?v=4"></script>
 </body>
 </html>

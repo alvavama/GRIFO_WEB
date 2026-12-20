@@ -428,20 +428,58 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   overflow: hidden;
   border-bottom: 1px solid var(--negro);
 }
-.pack__img {
+/* Packaging personalizable: foto cuadrada centrada en su hueco y, encima,
+   el nombre del cliente en una pegatina como las de la caja ("2 x PUNK AF").
+   container-type permite medir en cqw/cqh: el nombre escala con la foto */
+.pack__foto { container-type: size; }
+.packaging {
   position: absolute;
-  max-width: none;
+  inset: 0;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  margin: auto;
+  container-type: inline-size;
 }
-.pack__img--mix { top: 8.12%; left: 2.18%; width: 96.85%; height: 62.66%; object-fit: cover; }
-.pack__img--af { top: 11.55%; left: 6.12%; width: 89.07%; height: 71.72%; overflow: hidden; }
-.pack__img--af img {
+.packaging__foto {
   position: absolute;
-  top: -13.36%;
-  left: -14.29%;
-  width: 128.55%;
-  height: 126.16%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
+  object-fit: contain;
+  transition: opacity 0.5s ease;
 }
+/* Solo se ve la foto del color elegido (fundido entre las dos) */
+.packaging[data-color="amarillo"] .packaging__foto--negro,
+.packaging[data-color="negro"] .packaging__foto--amarillo { opacity: 0; }
+
+/* Va justo después de "PARA", girado como la cara de la caja */
+.packaging__nombre {
+  position: absolute;
+  max-width: var(--ancho);
+  font-size: calc(var(--tam) * var(--escala, 1));
+  rotate: var(--giro);
+  transform-origin: left center;
+  translate: 0 -50%;
+}
+.packaging--mix .packaging__nombre { --tam: 1.9cqw; --ancho: 13.6cqw; --giro: -9deg; top: 41.4%; left: 66.6%; }
+.packaging--af .packaging__nombre { --tam: 2.3cqw; --ancho: 20cqw; --giro: -13.5deg; top: 47.6%; left: 71.4%; }
+.packaging__texto {
+  display: block;
+  padding: 0.3em 0.75em 0.25em;
+  border: 0.12em solid var(--negro);
+  border-radius: 999px;
+  background: var(--amarillo);
+  color: var(--negro);
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.packaging__texto--pega { animation: pegatina 0.35s ease-out; }
+.packaging__nombre--vacio .packaging__texto { opacity: 0.55; }
+
 .pack__info {
   display: flex;
   flex-direction: column;
@@ -507,6 +545,57 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 .pack__comprar-texto { font-size: 20px; }
 .pack__comprar-flecha { font-size: 24px; }
 .pack__nota { font-size: 14px; }
+
+/* Personaliza: nombre y color del packaging */
+.personaliza { display: flex; flex-direction: column; gap: 16px; }
+.personaliza__titulo { font-weight: 700; }
+.personaliza__campo { display: flex; flex-direction: column; gap: 8px; }
+.personaliza__etiqueta { font-size: 14px; }
+.personaliza__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--negro);
+  background: var(--blanco);
+  color: var(--negro);
+  text-transform: uppercase;
+}
+.personaliza__input::placeholder { color: var(--negro); opacity: 0.5; text-transform: none; }
+.personaliza__input:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 0; }
+.personaliza__colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.personaliza__colores legend { width: 100%; margin-bottom: 8px; padding: 0; }
+.color {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--negro);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.color input { position: absolute; opacity: 0; pointer-events: none; }
+.color__muestra {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--negro);
+  border-radius: 50%;
+}
+.color__muestra--amarillo { background: var(--amarillo); }
+.color__muestra--negro { background: var(--negro); }
+.color:has(input:checked) { background: var(--negro); color: var(--amarillo); }
+.color:has(input:checked) .color__muestra { border-color: var(--amarillo); }
+.color:has(input:focus-visible) { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+@media (hover: hover) {
+  .color:hover { background: var(--amarillo); color: var(--negro); }
+  .color:has(input:checked):hover { background: var(--negro); color: var(--amarillo); }
+}
 
 /* ---------- Pie ----------
    El pie es igual en todas las páginas: está en css/pie.css */
@@ -789,7 +878,9 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     left: calc(50 * var(--u));
     padding: calc(4 * var(--u)) calc(14 * var(--u));
   }
-  .pack { height: calc(1195 * var(--u)); }
+  /* La altura de Figma es el mínimo: con la personalización la columna
+     de información puede necesitar algo más */
+  .pack { min-height: calc(1195 * var(--u)); }
   .pack__foto {
     position: absolute;
     top: 0;
@@ -801,14 +892,12 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
     border-bottom: 0;
   }
   .pack__info {
-    position: absolute;
-    top: calc(136 * var(--u));
-    left: calc(1240 * var(--u));
     gap: calc(32 * var(--u));
     width: calc(448 * var(--u));
-    padding: 0;
+    margin-left: calc(1240 * var(--u));
+    padding: calc(136 * var(--u)) 0 calc(96 * var(--u));
   }
-  .pack__info--02 { top: calc(112 * var(--u)); }
+  .pack__info--02 { padding-top: calc(112 * var(--u)); }
   .pack__bloque { gap: calc(16 * var(--u)); }
   .pack__etiquetas { gap: calc(8 * var(--u)); }
   .etiqueta { padding: calc(6 * var(--u)) calc(12 * var(--u)); font-size: calc(14 * var(--u)); }
@@ -828,9 +917,28 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   .pack__comprar { padding: calc(21 * var(--u)) calc(34 * var(--u)); }
   .pack__comprar-flecha { font-size: calc(30 * var(--u)); }
   .pack__nota { font-size: calc(14 * var(--u)); }
+  .personaliza { gap: calc(16 * var(--u)); }
+  .personaliza__titulo { font-size: calc(18 * var(--u)); }
+  .personaliza__campo { gap: calc(8 * var(--u)); }
+  .personaliza__etiqueta { font-size: max(12px, calc(16 * var(--u))); }
+  .personaliza__input { padding: calc(14 * var(--u)) calc(16 * var(--u)); font-size: max(14px, calc(20 * var(--u))); }
+  .personaliza__colores { gap: calc(8 * var(--u)) calc(16 * var(--u)); }
+  .personaliza__colores legend { margin-bottom: calc(8 * var(--u)); }
+  .color {
+    gap: calc(10 * var(--u));
+    padding: calc(6 * var(--u)) calc(16 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+    font-size: max(13px, calc(18 * var(--u)));
+  }
+  .color__muestra { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
 }
 
 /* ---------- 9. Animaciones (@keyframes) ---------- */
+/* El nombre aparece en la caja como una pegatina que se pega */
+@keyframes pegatina {
+  from { opacity: 0; scale: 1.3; }
+  to { opacity: 1; scale: 1; }
+}
+
 @keyframes fotolibro {
   0% { opacity: 1; }
   20%, 100% { opacity: 0; }
@@ -902,6 +1010,7 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 
 /* ---------- 10. Movimiento reducido: todo queda quieto y legible ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .packaging__texto--pega { animation: none; }
   *,
   *::before,
   *::after {

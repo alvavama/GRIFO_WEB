@@ -39,4 +39,51 @@ $(function () {
       history.back();
     }
   });
+
+  /* ---------- Personalización del packaging ----------
+     Cada pack tiene su campo de nombre y sus dos colores:
+     · lo que se escribe aparece en la caja tras "BREWDOG PARA"
+     · el color cambia entre las dos fotos del pack (fundido en CSS) */
+  $(".pack").each(function () {
+    const $pack = $(this);
+    const $packaging = $pack.find(".packaging");
+    const $nombre = $pack.find(".packaging__nombre");
+    const $texto = $pack.find(".packaging__texto");
+    const $input = $pack.find(".personaliza__input");
+
+    // Si el nombre es largo, la letra se hace más pequeña para que quepa en su hueco
+    function ajustar() {
+      $nombre.css({ "--escala": 1, "max-width": "none" });
+      const natural = $nombre[0].offsetWidth; // lo que mediría sin límite
+      $nombre.css("max-width", "");
+      const hueco = $nombre[0].offsetWidth; // lo que mide como mucho (--ancho)
+      if (natural > hueco) $nombre.css("--escala", (hueco / natural).toFixed(3));
+    }
+
+    function escribir() {
+      const valor = $input.val().trim();
+      const estabaVacio = $nombre.hasClass("packaging__nombre--vacio");
+      $texto.text(valor || "TU NOMBRE");
+      $nombre.toggleClass("packaging__nombre--vacio", !valor);
+      // Al empezar a escribir, el nombre "se pega" en la caja
+      if (valor && estabaVacio) {
+        $texto.removeClass("packaging__texto--pega");
+        void $texto[0].offsetWidth; // reinicia la animación
+        $texto.addClass("packaging__texto--pega");
+      }
+      ajustar();
+    }
+
+    $input.on("input", escribir);
+    $pack.find('input[type="radio"]').on("change", function () {
+      $packaging.attr("data-color", this.value);
+    });
+
+    // Al volver con "atrás" el navegador puede recordar lo escrito y el color
+    $packaging.attr("data-color", $pack.find('input[type="radio"]:checked').val());
+    $nombre.addClass("packaging__nombre--vacio");
+    escribir();
+    $(window).on("resize", ajustar);
+    if (document.fonts) document.fonts.ready.then(ajustar);
+  });
 });
