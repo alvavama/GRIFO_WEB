@@ -1,0 +1,238 @@
+@font-face {
+  font-family: "Monument Extended";
+  src: url("../assets/fonts/MonumentExtended-Ultrabold.otf") format("opentype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Monument Extended";
+  src: url("../assets/fonts/MonumentExtended-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --amarillo:#FFEF3B;
+   --blanco:#F7F6F2;
+   --negro:#111;
+
+
+  --fuente-titulo: "Monument Extended", system-ui, sans-serif;
+  --fuente-texto: "IBM Plex Mono", ui-monospace, monospace;
+
+  --alto-cabecera: 64px;
+  --margen: 20px;
+  --texto: 16px;
+  --texto-grande: 20px;
+  --alto-boton: 56px;
+}
+:root{
+
+
+
+
+}
+
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--alto-cabecera);
+  border-bottom: 1px solid var(--negro);
+  background: var(--blanco);
+  color: var(--negro);
+}
+.cabecera :focus-visible,
+.pie :focus-visible,
+.portada :focus-visible { outline-color: var(--negro); }
+.cabecera__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 var(--margen);
+}
+.cabecera__enlaces,
+.boton-nav--custom { display: none; }
+.cabecera__logo {
+  font-family: var(--fuente-titulo);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+.boton-nav {
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--negro);
+}
+.boton-nav:hover,
+.boton-nav:focus-visible,
+.boton-nav[aria-current] {
+  background: var(--negro);
+  color: var(--blanco);
+  font-weight: 700;
+}
+.hamburguesa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--negro);
+  background: none;
+  color: var(--negro);
+  font-size: 24px;
+}
+.menu-movil {
+  display: none;
+  border-bottom: 1px solid var(--negro);
+  background: var(--amarillo);
+  font-size: 20px;
+}
+.menu-movil--abierto { display: block; }
+.menu-movil li { border-top: 1px solid var(--negro); }
+.menu-movil a { display: block; padding: 16px var(--margen); }
+.menu-movil a:hover,
+.menu-movil a:focus-visible,
+.menu-movil a[aria-current] {
+  background: var(--negro);
+  color: var(--amarillo);
+}
+
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background-color: var(--blanco);
+  color: var(--negro);
+}
+
+main {
+  max-width: 900px;
+  margin: 65px auto 90px;
+  padding: 0 25px;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 35px;
+  font-family: var(--fuente-titulo);
+  color: var(--negro);
+}
+
+.pasos {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+  margin: 20px 0 12px;
+}
+
+.pasos span {
+  height: 9px;
+  flex: 1;
+  background: rgb(195, 194, 194);
+}
+
+.pasos span.active {
+  background: var(--amarillo);
+}
+
+.etiq {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 45px;
+}
+
+h2 {
+  font-family: var(--fuente-titulo);
+  font-size: 15px;
+  margin: 35px 0 20px;
+  color: var(--negro);
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campoextenso {
+   display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.campoextenso label {
+  font-size: 12px;
+;
+}
+
+
+.campo label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--negro);
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--negro);
+  border-width: 2px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.continuar {
+  display: block;
+  margin: 40px auto 0;
+  padding: 18px 45px;
+  background: var(--amarillo);
+  color: var(--negro);
+  border: 1px solid var(--negro);
+  font-family: var(--fuente-texto);
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.continuar:hover {
+  background: var(--negro);
+  color: var(--amarillo);
+}
