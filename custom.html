@@ -12,8 +12,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <!-- AOS: animaciones al hacer scroll -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <!-- Swiper: mismas librerías que la home -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/catalogo-ficha.css?v=2">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -39,6 +41,11 @@
   </header>
 
   <main id="contenido">
+    <!-- Volver: como en las fichas de la tienda (pack.html). Lleva a la página
+         de la que venías; si no hay ninguna, a la tienda (js/custom.js) -->
+    <div class="volver-fijo">
+      <a class="boton-volver" id="volver" href="tienda.html">VOLVER</a>
+    </div>
 
     <!-- =============== PACK 01 · MIX PACK =============== -->
     <section class="pack" id="pack-01" aria-labelledby="pack-01-titulo">
@@ -224,7 +231,8 @@
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/comun.js?v=2"></script>
-  <script src="js/custom.js?v=2"></script>
+  <script src="js/custom.js?v=3"></script>
 </body>
 </html>

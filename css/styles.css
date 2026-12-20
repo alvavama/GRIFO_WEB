@@ -393,6 +393,31 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
 }
 
 /* ---------- 7. Custom (packs) ---------- */
+/* Botón VOLVER: mismo aspecto que .boton-pack de las fichas de la tienda.
+   La capa mide 0 de alto para no empujar los packs y se queda fija bajo
+   la cabecera mientras se baja por la página */
+.volver-fijo {
+  position: sticky;
+  top: var(--alto-cabecera);
+  z-index: 5;
+  height: 0;
+}
+.boton-volver {
+  position: absolute;
+  top: 20px;
+  left: var(--margen);
+  display: block;
+  width: max-content;
+  padding: 8px 14px;
+  border: 1px solid var(--negro);
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: var(--texto);
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s;
+}
+.boton-volver:hover,
+.boton-volver:focus-visible { background: var(--negro); color: var(--amarillo); }
 .pack {
   position: relative;
   border-bottom: 1px solid var(--negro);
@@ -802,6 +827,11 @@ h2, h3 { font-size: inherit; font-weight: inherit; }
   .pie__final .pie__legal { width: calc(858 * var(--u)); }
 
   /* Custom */
+  .boton-volver {
+    top: calc(40 * var(--u));
+    left: calc(50 * var(--u));
+    padding: calc(4 * var(--u)) calc(14 * var(--u));
+  }
   .pack { height: calc(1195 * var(--u)); }
   .pack__foto {
     position: absolute;
