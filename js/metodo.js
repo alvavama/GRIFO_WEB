@@ -1,6 +1,9 @@
 $(function () {
   const $form = $('#form-pago');
   const $mensaje = $('#mensaje');
+  const PAGINA_FINAL = 'finalizar.html';
+  const ESPERA_FINAL = 2200; // ms que se ve "Pedido confirmado" antes de cambiar de página
+  const DIGITOS_TARJETA = 16;
   const nombres = { apple: 'Apple Pay', google: 'Google Pay', bizum: 'Bizum', paypal: 'PayPal' };
   const soloDigitos = (v) => v.replace(/\D/g, '');
 
@@ -37,7 +40,7 @@ $(function () {
   });
 
   $('#numero').on('input', function () {
-    this.value = soloDigitos(this.value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim();
+    this.value = soloDigitos(this.value).slice(0, DIGITOS_TARJETA).replace(/(.{4})/g, '$1 ').trim();
   });
   $('#mes, #anio, #cvv').on('input', function () { this.value = soloDigitos(this.value); });
   $('#mes').on('input', function () { if (this.value.length === 2) $('#anio').trigger('focus'); });
@@ -45,16 +48,6 @@ $(function () {
     if (e.key === 'Backspace' && !this.value) $('#mes').trigger('focus');
   });
 
-  function luhn(num) {
-    let suma = 0, doble = false;
-    for (let i = num.length - 1; i >= 0; i--) {
-      let n = +num[i];
-      if (doble && (n *= 2) > 9) n -= 9;
-      suma += n;
-      doble = !doble;
-    }
-    return suma % 10 === 0;
-  }
   function marcar(campo, texto) {
     $('.error[data-para="' + campo + '"]').text(texto);
     const $campo = campo === 'fecha' ? $('.fecha') : $('#' + campo);
@@ -69,7 +62,7 @@ $(function () {
     const venceEl = new Date(2000 + +anio, mes, 1); // primer día del mes siguiente
 
     return [
-      marcar('numero', num.length >= 13 && luhn(num) ? '' : 'El número de tarjeta no es válido.'),
+      marcar('numero', num.length === DIGITOS_TARJETA ? '' : 'El número de tarjeta tiene ' + DIGITOS_TARJETA + ' dígitos.'),
       marcar('fecha', !mes || mes > 12 || anio.length < 2 ? 'Indica mes y año (MM/AA).' :
                       venceEl <= new Date() ? 'La tarjeta está caducada.' : ''),
       marcar('cvv', $('#cvv').val().length >= 3 ? '' : 'Introduce los 3 o 4 dígitos del código.'),
@@ -99,14 +92,16 @@ $(function () {
       return;
     }
 
-    const $btn = $('.finalizar').prop('disabled', true);
+    $('button.finalizar').prop('disabled', true);
     $mensaje.text(metodo === 'tarjeta' ? 'Procesando el pago…' : 'Abriendo ' + nombres[metodo] + '…');
 
-   
     setTimeout(function () {
       vaciarCarrito();
-      $btn.hide();
+      sessionStorage.setItem('pedido', 'confirmado'); // lo comprueba js/finalizar.js
+      $('.pago__botones').hide();
       $mensaje.text('Pedido confirmado. Te hemos enviado el resumen por email.');
+      // replace: con "atrás" no se vuelve a un pago ya hecho
+      setTimeout(function () { window.location.replace(PAGINA_FINAL); }, ESPERA_FINAL);
     }, 1200);
   });
 

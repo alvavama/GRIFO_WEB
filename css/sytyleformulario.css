@@ -14,11 +14,17 @@
 :root {
   --amarillo: #FFEF3B;
   --blanco: #F7F6F2;
-  --negro: #111;
+  --negro: #000;
   --fuente-titulo: "Monument Extended", system-ui, sans-serif;
   --fuente-texto: "IBM Plex Mono", ui-monospace, monospace;
   --alto-cabecera: 64px;
   --margen: 20px;
+  --u: calc(100vw / 1728); /* 1 px del diseño de Figma, que mide 1728 px de ancho */
+
+  /* Botones: los mismos tamaños que en el catálogo */
+  --alto-boton: max(50px, 67 * var(--u));
+  --ancho-boton: max(220px, 400 * var(--u));
+  --texto-boton: max(15px, 20.4 * var(--u));
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -104,26 +110,50 @@ button, input { font-family: inherit; }
   .hamburguesa, .menu-movil { display: none; }
 }
 
-.pago {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: calc(var(--alto-cabecera) + 24px) var(--margen) 80px;
+/* ---------- Resumen, datos y pago: mismo margen, título, pasos y botones ---------- */
+.resumen,
+.datos,
+.pago { padding: calc(var(--alto-cabecera) + max(24px, 64 * var(--u))) max(20px, 36 * var(--u)) max(56px, 110 * var(--u)); }
+.boton,
+.finalizar,
+.recibo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alto-boton);
+  padding: 8px 24px;
+  border: 1px solid var(--negro);
+  background: var(--amarillo);
+  color: var(--negro);
+  font-size: var(--texto-boton);
+  text-align: center;
+  cursor: pointer;
 }
+.boton,
+.finalizar { flex: 0 1 var(--ancho-boton); }
+.boton:hover,
+.boton:focus-visible,
+.finalizar:hover,
+.finalizar:focus-visible { border-color: var(--amarillo); background: var(--negro); color: var(--amarillo); font-weight: 700; }
+.finalizar[disabled] { opacity: .6; cursor: wait; }
+.pago__botones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 32px; }
 .pago-titulo,
 .pago-sub {
   font-family: var(--fuente-titulo);
   font-weight: 800;
   line-height: 1;
 }
-.pago-titulo { font-size: clamp(32px, 8vw, 110px); }
-.pago-sub { margin-top: 56px; font-size: clamp(32px, 7vw, 100px); }
+.pago-titulo { font-size: max(30px, 96 * var(--u)); }
+.pago-sub { margin-top: max(40px, 48 * var(--u)); font-size: max(30px, 77 * var(--u)); }
 .pago-intro { max-width: 62ch; margin-top: 24px; line-height: 1.5; color: #6d6d6d; }
 
 
-.pasos { display: flex; gap: 24px; margin-top: 40px; }
-.pasos span { flex: 1; height: 12px; background: #c3c2c2; }
+.pasos,
+.etiq { display: flex; gap: max(8px, 54 * var(--u)); }
+.pasos { margin-top: max(20px, 48 * var(--u)); }
+.pasos span { flex: 1; height: max(10px, 14 * var(--u)); background: #c3c2c2; }
 .pasos span.active { background: var(--amarillo); }
-.etiq { display: flex; gap: 24px; margin-top: 12px; font-size: 13px; color: #8a8a8a; }
+.etiq { margin-top: max(8px, 10 * var(--u)); color: #8a8a8a; font-size: max(11px, 14 * var(--u)); }
 .etiq span { flex: 1; }
 
 .rapido {
@@ -133,18 +163,9 @@ button, input { font-family: inherit; }
   max-width: 1100px;
   margin: 56px auto 0;
 }
-.wallet {
-  height: 64px;
-  border: 1px solid var(--negro);
-  background: var(--blanco);
-  color: var(--negro);
-  font-family: var(--fuente-titulo);
-  font-size: 20px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.wallet:hover,
-.wallet:focus-visible { background: var(--amarillo); }
+.wallet { padding: 0; border: 0; background: none; cursor: pointer; }
+.wallet img { display: block; width: 100%; height: auto; }
+.wallet:hover { opacity: 0.8; }
 
 .separador {
   display: flex;
@@ -158,7 +179,7 @@ button, input { font-family: inherit; }
 .separador::after { content: ""; flex: 1; height: 1px; background: #bdbdbd; }
 
 .metodos { margin-top: 48px; }
-.metodo { border: 1px solid var(--negro); }
+.metodo { position: relative; border: 1px solid var(--negro); }
 .metodo + .metodo { border-top: 0; }
 .metodo:first-child { border-radius: 40px 40px 0 0; }
 .metodo__cabecera { display: flex; align-items: center; gap: 18px; padding: 22px 28px; cursor: pointer; }
@@ -195,11 +216,13 @@ button, input { font-family: inherit; }
 .campo input[aria-invalid="true"],
 .fecha[data-invalido="true"] { border-color: #c0261b; }
 .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
-.fecha { display: flex; align-items: center; gap: 8px; padding: 0 22px; }
-.fecha input { width: 56px; padding: 18px 0; text-align: center; border-radius: 0; }
+.fecha { display: flex; align-items: center; gap: 6px; min-height: 57px; padding: 0 22px; }
+.fecha input { width: 36px; padding: 5px 0; border-radius: 0; background: #d9d9d9; text-align: center; }
+.campo .fecha input::placeholder { color: var(--negro); }
 .fecha input:focus { border-color: transparent; }
 .fecha:focus-within { border-color: var(--negro); }
-.fecha__barra { color: #8a8a8a; }
+.fecha__texto { flex: 1; color: #a5a5a5; }
+.fecha__barra { font-size: 24px; font-weight: 200; }
 .error { padding-left: 22px; font-size: 13px; color: #c0261b; }
 .error:empty { display: none; }
 .guardar { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; color: #6d6d6d; cursor: pointer; }
@@ -208,19 +231,6 @@ button, input { font-family: inherit; }
 .mensaje { margin-top: 32px; text-align: center; }
 .mensaje:empty { display: none; }
 .mensaje--error { color: #c0261b; }
-.finalizar {
-  display: block;
-  width: min(100%, 560px);
-  margin: 40px auto 0;
-  padding: 22px;
-  border: 1px solid var(--amarillo);
-  background: var(--amarillo);
-  color: var(--negro);
-  font-size: 26px;
-  cursor: pointer;
-}
-.finalizar:hover { background: var(--negro); border-color: var(--negro); color: var(--amarillo); }
-.finalizar[disabled] { opacity: .6; cursor: wait; }
 
 .pie { overflow: hidden; background: var(--amarillo); color: var(--negro); }
 .pie__columnas { display: grid; }
@@ -282,12 +292,8 @@ button, input { font-family: inherit; }
 }
 
 @media (max-width: 767px) {
-  .pago-titulo { font-size: 30px; }
-  .pago-sub { font-size: 30px; margin-top: 40px; }
-  .pasos, .etiq { gap: 8px; }
-  .etiq { font-size: 10px; }
+  .finalizar { flex: 1 1 100%; }
   .rapido { grid-template-columns: 1fr; margin-top: 40px; }
-  .wallet { height: 72px; font-size: 34px; }
   .separador { font-size: 16px; gap: 16px; margin-top: 40px; }
   .metodos { margin-top: 32px; }
   .metodo:first-child { border-radius: 24px 24px 0 0; }
@@ -295,21 +301,14 @@ button, input { font-family: inherit; }
   .metodo__nombre { font-size: 20px; }
   .metodo__panel { padding: 0 20px 24px; }
   .fila { grid-template-columns: 1fr; }
-  .finalizar { font-size: 20px; }
   .pie__columnas { grid-template-columns: 1fr 1fr; }
   .pie__columna:nth-child(odd) { border-right: 1px solid var(--negro); }
   .pie__logo { font-size: 27vw; }
 }
-@media (prefers-reduced-motion: reduce) { .wallet:hover { transform: none; } }
 
 
-.datos {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: calc(var(--alto-cabecera) + 24px) var(--margen) 80px;
-}
+.datos form { max-width: 900px; margin: 0 auto; }
 .datos h2 { margin: 40px 0 20px; font-family: var(--fuente-titulo); font-size: 16px; font-weight: 800; }
-.datos .etiq { margin-bottom: 0; }
 
 .formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .datos .campo label { font-size: 13px; font-weight: 700; }
@@ -334,41 +333,29 @@ button, input { font-family: inherit; }
 .datos .checkbox { display: flex; align-items: flex-start; gap: 10px; margin-top: 25px; font-size: 12px; line-height: 1.5; cursor: pointer; }
 .datos .checkbox input { flex: none; width: 16px; height: 16px; margin-top: 1px; accent-color: var(--negro); }
 
-.continuar {
-  display: block;
-  margin: 40px auto 0;
-  padding: 18px 45px;
-  border: 1px solid var(--negro);
-  background: var(--amarillo);
-  color: var(--negro);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.continuar:hover,
-.continuar:focus-visible { background: var(--negro); color: var(--amarillo); }
 
 @media (max-width: 599px) {
   .formulario { grid-template-columns: 1fr; }
-  .continuar { width: 100%; }
 }
 /* ---------- Resumen de compra ----------
-   --u es 1 px del marco de Figma (1728 px) y encoge con la ventana. Los productos van a ese
-   tamaño; cupón, totales y botones son más compactos para verse juntos en una pantalla */
+   Medidas de Figma en --u, con un mínimo en px para que se lea en móvil */
 .resumen [hidden] { display: none !important; }
 .resumen {
-  --u: min(1px, 100vw / 1728);
   --gris-linea: #777;
   background: #000;
   color: var(--blanco);
-  padding: calc(var(--alto-cabecera) + max(20px, 28 * var(--u))) max(16px, 36 * var(--u)) max(56px, 96 * var(--u));
 }
-.resumen > * { max-width: 1656px; margin-left: auto; margin-right: auto; }
-.resumen .pago-titulo { font-size: max(40px, 120 * var(--u)); }
-.resumen .pasos { gap: max(8px, 52 * var(--u)); margin-top: max(16px, 36 * var(--u)); }
-.resumen .pasos span { height: 12px; background: #323130; }
+.resumen .pasos span { background: #323130; }
 .resumen .pasos span.active { background: var(--amarillo); }
-.resumen .etiq { gap: max(8px, 52 * var(--u)); margin-top: 8px; color: rgb(247 246 242 / 0.7); }
+.resumen .etiq { color: rgb(247 246 242 / 0.7); }
+/* Un poco más pequeño que en Figma (1 = tamaño exacto) */
+.lineas,
+.lineas__cabecera,
+.resumen__pie,
+.rapido,
+.separador { --u: calc(100vw / 1728 * 0.8); }
+.resumen__totales,
+.metodos { --u: max(0.54px, 100vw / 1728 * 0.68); }
 
 .vacio { margin-top: 64px; font-size: 20px; line-height: 1.4; }
 .vacio .boton { max-width: 400px; margin-top: 32px; }
@@ -381,8 +368,8 @@ button, input { font-family: inherit; }
   align-items: center;
   font-size: max(17px, 32 * var(--u));
 }
-.lineas__cabecera { margin-top: max(32px, 72 * var(--u)); padding-bottom: 20px; border-bottom: 1px solid var(--gris-linea); }
-.lineas__cabecera span:first-child { padding-left: 0; }
+.lineas__cabecera { margin-top: max(32px, 136 * var(--u)); padding-bottom: 20px; border-bottom: 1px solid var(--gris-linea); }
+.lineas__cabecera span:first-child { padding-left: calc(59 * var(--u)); }
 .linea { padding: calc(36 * var(--u)) 0; border-bottom: 1px solid var(--gris-linea); }
 .linea__producto { display: flex; align-items: center; gap: max(16px, 40 * var(--u)); min-width: 0; padding-right: 16px; }
 .linea__foto { flex: none; width: max(96px, 207 * var(--u)); aspect-ratio: 1; padding: 4px; background: var(--blanco); }
@@ -406,46 +393,46 @@ button, input { font-family: inherit; }
   display: grid;
   grid-template-columns: minmax(0, 484fr) minmax(0, 1116fr);
   align-items: start;
-  margin-top: max(32px, 64 * var(--u));
+  margin-top: max(32px, 69 * var(--u));
   padding-right: calc(56 * var(--u));
 }
-.cupon { padding: calc(20 * var(--u)) 24px 0 0; }
-.cupon h2 { font-family: var(--fuente-texto); font-size: max(20px, 30 * var(--u)); font-weight: 400; }
-.cupon p { max-width: 300px; margin-top: 12px; font-size: max(14px, 17 * var(--u)); line-height: 1.3; }
-.cupon__campo { display: flex; gap: 8px; margin-top: 20px; }
-.cupon input { flex: 0 1 288px; min-width: 0; height: 46px; padding: 0 12px; border: 0; border-radius: 9px; background: var(--blanco); color: #000; font-size: 16px; }
-.cupon button { height: 46px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--amarillo); color: #000; font-size: 16px; cursor: pointer; }
-.cupon button:hover { background: var(--blanco); }
+.cupon { padding: calc(91 * var(--u)) 16px 0 calc(18 * var(--u)); }
+.cupon h2 { font-family: var(--fuente-texto); font-size: max(20px, 36 * var(--u)); font-weight: 400; }
+.cupon p { max-width: max(260px, 299 * var(--u)); margin: 10px 0 0 calc(5 * var(--u)); font-size: max(14px, 20 * var(--u)); line-height: 1.3; }
+.cupon__campo { display: flex; width: max(220px, 288 * var(--u)); max-width: 100%; height: max(44px, 49 * var(--u)); margin: max(16px, 70 * var(--u)) 0 0 calc(11 * var(--u)); background: var(--blanco); }
+.cupon input { flex: 1; min-width: 0; padding: 0 0 0 12px; border: 0; background: none; color: #000; font-size: 16px; font-weight: 600; }
+.cupon input::placeholder { color: rgb(0 0 0 / 0.73); }
+.cupon button { padding: 0 12px; border: 0; background: none; color: #000; font-size: max(14px, 16 * var(--u)); cursor: pointer; }
+.cupon button:hover { background: var(--amarillo); }
 .cupon__msg { min-height: 1.4em; }
 .cupon__msg--error { color: #ff8a80; }
 
-.desglose { display: grid; gap: max(12px, 22 * var(--u)); padding: max(20px, 30 * var(--u)) max(16px, 28 * var(--u)); border: 1px solid var(--blanco); font-size: max(16px, 26 * var(--u)); }
-.desglose__fila { display: grid; grid-template-columns: minmax(0, 1fr) max(104px, 170 * var(--u)); gap: 16px; }
+.desglose {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: calc(474 * var(--u));
+  padding: max(20px, 33 * var(--u)) max(16px, 21 * var(--u)) max(20px, 46 * var(--u));
+  border: 2px solid var(--blanco);
+  font-size: max(16px, 32 * var(--u));
+}
+.desglose__fila { display: grid; grid-template-columns: minmax(0, 1fr) max(104px, 189 * var(--u)); gap: 16px; }
+.desglose__fila--iva { margin-top: calc(20 * var(--u)); }
 .desglose__fila dt { font-weight: 200; }
 .desglose__fila dd { white-space: nowrap; }
 .desglose__fila label { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-.desglose__fila input { flex: none; width: 16px; height: 16px; accent-color: var(--amarillo); cursor: pointer; }
+.desglose__fila input { flex: none; order: 1; width: 16px; height: 16px; accent-color: var(--amarillo); cursor: pointer; }
 .desglose__fila:has(input:not(:checked)) dd { opacity: 0.5; text-decoration: line-through; }
-.total { display: flex; align-items: center; justify-content: space-between; margin-top: max(14px, 20 * var(--u)); padding: max(14px, 22 * var(--u)) max(16px, 28 * var(--u)); border: 1px solid var(--blanco); }
-.total__titulo { font-size: max(18px, 26 * var(--u)); font-weight: 600; }
-.total__valor { font-size: max(28px, 44 * var(--u)); font-weight: 700; }
+.total { margin-top: max(20px, 35 * var(--u)); border: 2px solid var(--blanco); }
+.total__titulo { display: flex; align-items: center; min-height: max(44px, 61 * var(--u)); padding: 0 max(16px, 19 * var(--u)); border-bottom: 2px solid var(--blanco); font-size: max(18px, 24 * var(--u)); font-weight: 600; }
+.total__valor { display: flex; align-items: center; min-height: max(72px, 135 * var(--u)); padding: 0 max(16px, 49 * var(--u)); font-size: max(28px, 48 * var(--u)); font-weight: 700; }
 
-.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px max(16px, 48 * var(--u)); margin-top: max(28px, 52 * var(--u)); }
-.boton {
-  display: flex;
-  flex: 0 1 500px;
-  align-items: center;
-  justify-content: center;
-  min-height: max(54px, 66 * var(--u));
-  padding: 8px 16px;
-  background: var(--amarillo);
-  color: #000;
-  font-size: max(17px, 24 * var(--u));
-  text-align: center;
-}
-.boton:hover { background: var(--blanco); }
+.acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: max(24px, 40 * var(--u)); }
+.resumen .boton { border-color: var(--amarillo); }
 
-.total-pago { margin-top: 40px; font-size: 22px; text-align: center; }
+
+.total-pago { margin-top: 32px; font-size: 20px; text-align: center; }
 
 @media (max-width: 767px) {
   .lineas__cabecera { display: none; }
@@ -463,7 +450,99 @@ button, input { font-family: inherit; }
   .borrar { grid-area: borrar; }
   .resumen__pie { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; padding-right: 0; }
   .cupon { padding: 0; }
-  .cupon__campo { margin-top: 16px; }
-  .cupon input { flex: 1; }
+  .cupon p,
+  .cupon__campo { margin-left: 0; }
+  .cupon__campo { width: 100%; margin-top: 16px; }
   .boton { flex-basis: 100%; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .boton-nav { width: 116px; font-size: 18px; }
+  .cabecera__logo { font-size: 38px; }
+  .lineas__cabecera,
+  .linea { grid-template-columns: minmax(0, 1fr) 125px 125px 90px 44px; font-size: 15px; }
+  .cantidad button { width: 34px; }
+}
+
+/* ---------- Compra confirmada ---------- */
+.confirmada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: calc(var(--alto-cabecera) + 32px) var(--margen) 32px;
+  background: #000 url("../IMAGENES/IMF%20FINALIZAR%20COMPRA.png") center / cover no-repeat;
+  color: var(--amarillo);
+  text-align: center;
+}
+.confirmada img { width: max(72px, 92 * var(--u)); height: auto; }
+.confirmada h1 { margin-top: max(20px, 24 * var(--u)); font-size: max(34px, 76 * var(--u)); font-weight: 600; letter-spacing: -0.04em; line-height: 1.3; }
+.confirmada p { margin-top: max(16px, 24 * var(--u)); font-size: max(17px, 28 * var(--u)); }
+.recibo { gap: 1em; margin-top: max(32px, 45 * var(--u)); border: 2px solid var(--amarillo); }
+.recibo:hover,
+.recibo:focus-visible { background: var(--negro); color: var(--blanco); font-weight: 600; }
+
+/* ---------- Escritorio: medidas de Figma ---------- */
+@media (min-width: 1024px) {
+  :root { --alto-cabecera: calc(90 * var(--u)); }
+
+  /* Cabecera y pie, iguales que en el resto de la web */
+  .cabecera__nav { padding: 0 calc(50 * var(--u)); }
+  .cabecera__enlaces { gap: calc(20 * var(--u)); }
+  .cabecera__logo { font-size: calc(62 * var(--u)); }
+  .boton-nav { width: calc(224 * var(--u)); height: calc(50 * var(--u)); font-size: calc(30 * var(--u)); }
+  .pie { font-size: max(14px, 24 * var(--u)); }
+  .pie__columna { gap: calc(20 * var(--u)); padding: calc(40 * var(--u)); }
+  .pie h2 { font-size: calc(32 * var(--u)); }
+  .pie li + li { margin-top: calc(10 * var(--u)); }
+  .newsletter input,
+  .newsletter button { padding: calc(12 * var(--u)) calc(14 * var(--u)); font-size: max(11px, 18 * var(--u)); }
+  .pie__legal { gap: calc(6 * var(--u)); padding: calc(20 * var(--u)) calc(40 * var(--u)) calc(24 * var(--u)); font-size: inherit; }
+  .pie__logo { height: calc(153 * var(--u)); padding-top: calc(21 * var(--u)); font-size: calc(466 * var(--u)); }
+
+  .resumen__totales { width: 85%; margin-left: auto; }
+
+  /* Método de pago */
+  .rapido {
+    grid-template-columns: repeat(2, calc(494 * var(--u)));
+    gap: calc(200 * var(--u));
+    max-width: none;
+    justify-content: center;
+    margin: calc(90 * var(--u)) 0 0;
+  }
+  .separador { gap: calc(52 * var(--u)); margin-top: calc(70 * var(--u)); font-size: calc(32 * var(--u)); font-weight: 300; }
+  .pago-intro { max-width: calc(1000 * var(--u)); color: var(--negro); font-size: max(14px, 20 * var(--u)); font-weight: 200; line-height: 1.3; }
+  .metodos { width: calc(1432 * var(--u)); margin: calc(60 * var(--u)) auto 0; }
+
+  .metodo:first-child { border-radius: calc(40 * var(--u)) calc(40 * var(--u)) 0 0; }
+  .metodo__cabecera { gap: 0; min-height: calc(82 * var(--u)); padding: 0 0 0 calc(70 * var(--u)); }
+  .metodo__cabecera input { position: absolute; top: 50%; left: calc(24 * var(--u)); width: max(14px, 18 * var(--u)); height: max(14px, 18 * var(--u)); transform: translateY(-50%); }
+  .metodo__nombre { font-size: calc(32 * var(--u)); }
+  .metodo__cabecera:has(small) { min-height: calc(92 * var(--u)); }
+  .metodo__nombre small { font-size: max(11px, 13 * var(--u)); font-weight: 200; color: var(--negro); }
+  .metodo__panel { padding: 0 0 calc(24 * var(--u)) calc(70 * var(--u)); }
+  .metodo__aviso { font-size: max(13px, 18 * var(--u)); }
+
+  .metodo:first-child.metodo--activo { min-height: calc(432 * var(--u)); }
+  .metodo:first-child .metodo__cabecera { padding-left: calc(99 * var(--u)); }
+  .metodo:first-child .metodo__cabecera input { left: calc(49 * var(--u)); }
+  .metodo:first-child .metodo__nombre { font-size: max(15px, 24 * var(--u)); font-weight: 500; }
+  .metodo:first-child .metodo__panel { width: calc(1248 * var(--u)); padding-left: calc(99 * var(--u)); }
+  .campo--completo { margin-top: calc(18 * var(--u)); }
+  .campo--completo:first-child { margin-top: calc(4 * var(--u)); }
+  .fila + .campo--completo { margin-top: calc(33 * var(--u)); }
+  .fila { gap: calc(46 * var(--u)); width: calc(1086 * var(--u)); margin: calc(18 * var(--u)) 0 0 calc(9 * var(--u)); }
+  .pago .campo > input,
+  .pago .fecha { height: max(36px, 62 * var(--u)); min-height: 0; padding: 0 calc(21 * var(--u)); border-radius: calc(28 * var(--u)); font-size: max(14px, 20 * var(--u)); }
+  .pago .fila .campo > input,
+  .pago .fecha__texto,
+  .pago .fecha input { font-size: max(13px, 14 * var(--u)); }
+  .pago .fecha { padding-right: calc(66 * var(--u)); }
+  .campo input::placeholder { font-weight: 300; }
+  .guardar { margin: calc(12 * var(--u)) 0 0 calc(34 * var(--u)); font-size: max(13px, 16 * var(--u)); font-weight: 300; }
+
+  .total-pago { margin-top: calc(28 * var(--u)); font-size: max(15px, 24 * var(--u)); }
+  .mensaje { margin-top: calc(20 * var(--u)); font-size: max(15px, 22 * var(--u)); }
+  .pago__botones { margin-top: calc(28 * var(--u)); }
 }
