@@ -86,7 +86,7 @@ $(function () {
   $('.newsletter').on('submit', function (e) {
     e.preventDefault();
     const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(($(this).find('input[type="email"]').val() || '').trim());
-    $('.newsletter-mensaje').text(valido ? 'Listo, te hemos apuntado.' : 'Escribe un email válido.');
+    $('.newsletter-mensaje').text(valido ? '¡Gracias! Te avisaremos de lo próximo que salga del grifo.' : 'Escribe un email válido.');
     if (valido) this.reset();
   });
 });

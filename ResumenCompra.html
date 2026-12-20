@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <link rel="stylesheet" href="css/sytyleformulario.css?v=15">
+  <!-- Pie común a todas las páginas -->
+  <link rel="stylesheet" href="css/pie.css?v=2">
 </head>
 <body>
 
@@ -89,56 +91,59 @@
   </section>
 </main>
 
-<footer class="pie">
-  <div class="pie__columnas">
-    <section class="pie__columna">
-      <h2>GRIFO</h2>
-      <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
-      <form class="newsletter" novalidate>
-        <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
-        <button type="submit">SUSCRIBIRME</button>
-      </form>
-      <p class="newsletter-mensaje" role="status"></p>
-    </section>
-    <section class="pie__columna">
-      <h2>EXPLORA</h2>
-      <ul>
-        <li><a href="catalogo.html">Catálogo</a></li>
-        <li><a href="tienda.html">Tienda</a></li>
-        <li><a href="catalogo.html">Marcas</a></li>
-        <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
-        <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
-      </ul>
-    </section>
-    <section class="pie__columna">
-      <h2>AYUDA</h2>
-      <ul>
-        <li><a href="#">Envíos y devoluciones</a></li>
-        <li><a href="custom.html">Personalización</a></li>
-        <li><a href="#">Preguntas frecuentes</a></li>
-        <li><a href="mailto:hola@grifo.es">Contacto</a></li>
-      </ul>
-    </section>
-    <section class="pie__columna">
-      <h2>CONTACTO</h2>
-      <ul>
-        <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
-        <li>Madrid, España</li>
-        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
-        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></li>
-        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-      </ul>
-    </section>
-  </div>
-  <div class="pie__legal">
-    <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
-    <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
-  </div>
-  <p class="pie__logo" aria-hidden="true">GRIFO</p>
-</footer>
+  <footer class="pie">
+    <div class="pie__columnas">
+      <section class="pie__columna">
+        <h2>GRIFO</h2>
+        <p class="pie__texto">Información cervecera para quien sabe lo que bebe. Y unas pocas marcas que merecen la pena.</p>
+        <form class="newsletter" novalidate>
+          <input type="email" name="email" aria-label="Tu email" placeholder="Tu email" autocomplete="email" required>
+          <button type="submit">SUSCRIBIRME</button>
+        </form>
+        <p class="newsletter-mensaje" role="status"></p>
+      </section>
+      <section class="pie__columna">
+        <h2>EXPLORA</h2>
+        <ul>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="catalogo.html">Marcas</a></li>
+          <li><a href="index.html#cervecerias">Mapa de cervecerías</a></li>
+          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+        </ul>
+      </section>
+      <section class="pie__columna">
+        <h2>AYUDA</h2>
+        <ul>
+          <li><a href="#">Envíos y devoluciones</a></li>
+          <li><a href="custom.html">Personalización</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="mailto:hola@grifo.es">Contacto</a></li>
+        </ul>
+      </section>
+      <section class="pie__columna">
+        <h2>CONTACTO</h2>
+        <ul>
+          <li><a href="mailto:hola@grifo.es">hola@grifo.es</a></li>
+          <li>Madrid, España</li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </section>
+    </div>
+    <!-- Última franja del frame FOOTER: GRIFO en contorno + texto legal -->
+    <div class="pie__final">
+      <p class="pie__logo" aria-hidden="true">GRIFO</p>
+      <div class="pie__legal">
+        <p>© 2026 GRIFO &nbsp;·&nbsp; Aviso legal &nbsp;·&nbsp; Privacidad &nbsp;·&nbsp; Cookies</p>
+        <p>Bebe con moderación. Venta prohibida a menores de 18 años.</p>
+      </div>
+    </div>
+  </footer>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="js/carrito.js?v=3"></script>
-<script src="js/resumen.js?v=4"></script>
+<script src="js/resumen.js?v=5"></script>
 </body>
 </html>

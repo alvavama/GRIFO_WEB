@@ -109,7 +109,7 @@ $(function () {
     e.preventDefault();
     const email = ($(this).find('input[type="email"]').val() || '').trim();
     const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    $('.newsletter-mensaje').text(valido ? 'Listo, te hemos apuntado.' : 'Escribe un email válido.');
+    $('.newsletter-mensaje').text(valido ? '¡Gracias! Te avisaremos de lo próximo que salga del grifo.' : 'Escribe un email válido.');
     if (valido) this.reset();
   });
 });

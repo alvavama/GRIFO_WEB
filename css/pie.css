@@ -13,6 +13,7 @@
   color: var(--negro);
   font-family: var(--fuente-texto);
   font-size: 16px;
+  -webkit-font-smoothing: antialiased;
 }
 .pie :focus-visible { outline: 3px solid var(--negro); outline-offset: 3px; }
 
@@ -91,6 +92,7 @@
     align-items: center;
     text-align: center;
   }
+  .pie .pie__columna { border-right: 0; }
   .pie .newsletter { width: 100%; }
   .pie .pie__logo { text-align: center; }
 }
